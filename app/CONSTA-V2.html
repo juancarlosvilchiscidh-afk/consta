@@ -1,0 +1,2830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="CONSTA V2: registro fechado de hechos, mediciones y cadena de custodia. Documenta, no concluye.">
+
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2214%22%20fill%3D%22%230e1726%22/%3E%3Cpath%20d%3D%22M50%204%20L89%2026%20L89%2074%20L50%2096%20L11%2074%20L11%2026%20Z%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%223.2%22/%3E%3Cpath%20d%3D%22M50%2011%20L83%2030%20L83%2070%20L50%2089%20L17%2070%20L17%2030%20Z%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%220.9%22%20opacity%3D%22.5%22/%3E%3Cpath%20d%3D%22M44.89%2056.09%20A6.00%206.96%200%200%201%2044.38%2050.01%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M44.73%2049.13%20A6.00%206.96%200%200%201%2049.63%2045.51%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M50.47%2045.51%20A6.00%206.96%200%200%201%2055.11%2056.09%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M42.75%2058.36%20A8.64%2010.03%200%200%201%2041.83%2049.64%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M42.30%2048.35%20A8.64%2010.03%200%200%201%2049.25%2042.92%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M50.45%2042.89%20A8.64%2010.03%200%200%201%2057.25%2058.36%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M40.70%2060.77%20A11.29%2013.09%200%200%201%2039.23%2049.42%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M39.81%2047.72%20A11.29%2013.09%200%200%201%2048.72%2040.35%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M50.30%2040.27%20A11.29%2013.09%200%200%201%2059.30%2060.77%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M38.73%2063.31%20A13.93%2016.16%200%200%201%2036.61%2049.35%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M37.27%2047.23%20A13.93%2016.16%200%200%201%2048.06%2037.80%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M50.00%2037.64%20A13.93%2016.16%200%200%201%2061.27%2063.31%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M36.85%2065.96%20A16.58%2019.23%200%200%201%2033.95%2049.44%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M34.69%2046.90%20A16.58%2019.23%200%200%201%2047.26%2035.29%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M49.57%2035.04%20A16.58%2019.23%200%200%201%2063.15%2065.96%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M35.06%2068.74%20A19.22%2022.30%200%200%201%2031.27%2049.69%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M32.06%2046.72%20A19.22%2022.30%200%200%201%2046.33%2032.82%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M48.99%2032.44%20A19.22%2022.30%200%200%201%2064.94%2068.74%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M33.37%2071.63%20A21.87%2025.36%200%200%201%2028.57%2050.10%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M29.39%2046.69%20A21.87%2025.36%200%200%201%2045.27%2030.40%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M48.28%2029.87%20A21.87%2025.36%200%200%201%2066.63%2071.63%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M31.79%2074.64%20A24.51%2028.43%200%200%201%2025.86%2050.67%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M26.69%2046.83%20A24.51%2028.43%200%200%201%2044.07%2028.02%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M47.44%2027.34%20A24.51%2028.43%200%200%201%2068.21%2074.64%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M30.30%2077.75%20A27.15%2031.50%200%200%201%2023.14%2051.41%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M23.96%2047.12%20A27.15%2031.50%200%200%201%2042.74%2025.71%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M46.46%2024.83%20A27.15%2031.50%200%200%201%2069.70%2077.75%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M28.93%2080.96%20A29.80%2034.57%200%200%201%2020.42%2052.30%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M21.22%2047.57%20A29.80%2034.57%200%200%201%2041.29%2023.46%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M45.34%2022.37%20A29.80%2034.57%200%200%201%2071.07%2080.96%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M27.67%2084.27%20A32.44%2037.63%200%200%201%2017.71%2053.36%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M18.45%2048.18%20A32.44%2037.63%200%200%201%2039.71%2021.28%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M44.09%2019.96%20A32.44%2037.63%200%200%201%2072.33%2084.27%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%221.94%22%20opacity%3D%220.92%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M42.26%2064.90%20C%2031.94%2077.80%2C%2034.52%2085.54%2C%2044.84%2090.70%22%20fill%3D%22none%22%20stroke%3D%22%2322d3ee%22%20stroke-width%3D%222.06%22%20opacity%3D%22.9%22%20stroke-linecap%3D%22round%22/%3E%3Ctext%20x%3D%2250%22%20y%3D%2284%22%20text-anchor%3D%22middle%22%20font-family%3D%22%27Courier%20New%27%2Cmonospace%22%20font-size%3D%2216%22%20font-weight%3D%22900%22%20fill%3D%22%2322d3ee%22%20letter-spacing%3D%221%22%3EC%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#1a101e">
+<title>CONSTA V2 · constancia de patrones</title>
+<style>
+:root{
+  --fondo:#0d1319; --fondo2:#0a0f14; --panel:#141d26; --panel2:#1a2632; --panel3:#20303e;
+  --borde:#253444; --borde2:#33485c;
+  --texto:#e8eff6; --tenue:#92a7ba; --tenue2:#6f8397;
+  --acento:#6cb9d8; --acento-osc:#0b2a37; --verde:#82d3a5; --verde-osc:#12301f;
+  --ambar:#e0b070; --ambar-osc:#33270f; --rojo:#e79494; --rojo-osc:#331b1b;
+  --radio:14px; --radio-s:9px;
+  --sombra:0 12px 30px rgba(0,0,0,.22);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--fondo);color:var(--texto);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:16.5px;line-height:1.55;-webkit-text-size-adjust:100%}
+body{padding-bottom:88px;background:
+  radial-gradient(1200px 340px at 50% -120px,rgba(108,185,216,.13),transparent 70%),
+  var(--fondo)}
+::selection{background:rgba(108,185,216,.35)}
+.fijo{position:sticky;top:0;z-index:40;backdrop-filter:blur(10px)}
+header{background:rgba(16,24,33,.94);border-bottom:1px solid var(--borde);padding:13px 16px 10px}
+.encabezado{max-width:1080px;margin:0 auto;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+h1{margin:0;font-size:20px;letter-spacing:.2px;font-weight:650;white-space:nowrap}
+h1 span{color:var(--acento)}
+h1 b{font-weight:600;color:var(--tenue);font-size:13px;letter-spacing:.12em;border:1px solid var(--borde2);
+  padding:1px 7px;border-radius:20px;margin-left:7px;vertical-align:2px}
+.sub{color:var(--tenue);font-size:12.5px;margin:0}
+.aviso-fijo{background:linear-gradient(90deg,rgba(224,176,112,.12),rgba(224,176,112,.04) 55%,transparent);
+  border-top:1px solid rgba(224,176,112,.25);border-bottom:1px solid rgba(224,176,112,.18);
+  padding:7px 16px;font-size:12.5px;color:#e7c99b;line-height:1.4}
+.aviso-fijo strong{color:#f3d9b1;letter-spacing:.09em;font-size:10.5px;text-transform:uppercase;margin-right:7px}
+.aviso-fijo span{display:block;max-width:1080px;margin:0 auto}
+main{padding:20px 16px 8px;max-width:1080px;margin:0 auto}
+section{display:none;animation:entrar .18s ease-out}
+section.on{display:block}
+@keyframes entrar{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font-size:20px;margin:8px 0 4px;font-weight:650;letter-spacing:.1px}
+h2 + .mini{max-width:760px}
+h3{font-size:14px;margin:20px 0 8px;color:var(--acento);font-weight:650;text-transform:uppercase;letter-spacing:.11em}
+p{margin:8px 0}
+.mini{font-size:12.5px;color:var(--tenue);line-height:1.5}
+.tarjeta{background:linear-gradient(180deg,rgba(26,38,50,.75),rgba(20,29,38,.9));
+  border:1px solid var(--borde);border-radius:var(--radio);padding:16px;margin:12px 0;box-shadow:var(--sombra)}
+.tarjeta.plana{background:var(--panel);box-shadow:none}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(154px,1fr));gap:11px;margin:12px 0}
+.kpi{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--borde);
+  border-radius:var(--radio);padding:14px 15px;min-height:96px;display:flex;flex-direction:column;justify-content:space-between}
+.kpi .num{font-size:29px;font-weight:700;line-height:1.05;color:var(--texto);letter-spacing:-.02em}
+.kpi .num.chico{font-size:20px;line-height:1.25;font-weight:650}
+.kpi .etq{font-size:11px;color:var(--tenue);text-transform:uppercase;letter-spacing:.09em;margin-top:8px;line-height:1.35}
+.kpi .extra{font-size:12px;color:var(--tenue2);margin-top:4px}
+.fila{display:flex;gap:12px;flex-wrap:wrap}
+.fila > *{flex:1 1 210px;min-width:0}
+label{display:block;font-size:12.5px;color:var(--tenue);margin:11px 0 5px;font-weight:500}
+label .op{color:var(--tenue2);font-weight:400}
+input,select,textarea{width:100%;background:#0a1117;color:var(--texto);border:1px solid var(--borde2);
+  border-radius:var(--radio-s);padding:11px 12px;font-size:15.5px;font-family:inherit;min-height:45px}
+input[type="file"]{padding:9px;font-size:13px;color:var(--tenue);background:#0b1219;border-style:dashed}
+input[type="range"]{padding:0;min-height:34px;accent-color:var(--acento)}
+input[type="checkbox"]{width:19px;height:19px;min-height:0;accent-color:var(--acento);vertical-align:-3px;margin-right:8px}
+textarea{min-height:94px;resize:vertical}
+select{appearance:auto}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible,
+  a:focus-visible,.zona:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+button{font-family:inherit;cursor:pointer}
+button.accion{width:100%;background:linear-gradient(180deg,#7ac5e2,#5aa9c9);color:#062430;border:0;
+  border-radius:10px;padding:14px;font-size:16px;font-weight:750;margin-top:14px;letter-spacing:.01em}
+button.accion:hover{filter:brightness(1.06)}
+button.suave{width:auto;background:transparent;color:var(--texto);border:1px solid var(--borde2);
+  border-radius:10px;padding:11px 16px;font-size:14.5px;margin-top:10px}
+button.suave:hover{background:var(--panel2)}
+button.peligro{color:#f2c4c4;border-color:#6b3737}
+button.mini-boton{background:transparent;border:1px solid var(--borde);color:var(--tenue);
+  border-radius:7px;padding:4px 9px;font-size:11.5px;margin:0}
+button.mini-boton:hover{color:var(--texto);border-color:var(--borde2)}
+.aviso{border-left:3px solid var(--acento);background:rgba(19,36,48,.75);padding:11px 13px;
+  border-radius:8px;margin:12px 0;font-size:13.5px;line-height:1.55}
+.aviso.calido{border-left-color:var(--ambar);background:rgba(51,39,15,.55)}
+.aviso.bien{border-left-color:var(--verde);background:rgba(18,48,31,.55)}
+.aviso.mal{border-left-color:var(--rojo);background:rgba(51,27,27,.55)}
+.aviso b{color:var(--texto)}
+.et{display:inline-block;padding:2.5px 9px;border-radius:20px;font-size:11px;font-weight:700;
+  letter-spacing:.03em;white-space:nowrap;border:1px solid transparent}
+.et-ok{background:rgba(130,211,165,.13);color:#a9e8c4;border-color:rgba(130,211,165,.28)}
+.et-warn{background:rgba(224,176,112,.13);color:#f0ce9a;border-color:rgba(224,176,112,.28)}
+.et-bad{background:rgba(231,148,148,.13);color:#f0b5b5;border-color:rgba(231,148,148,.28)}
+.et-neu{background:rgba(108,185,216,.1);color:#a9d9ea;border-color:rgba(108,185,216,.25)}
+.et-pend{background:rgba(146,167,186,.1);color:#b9c9d8;border-color:rgba(146,167,186,.22)}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:12px}
+.hash{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:11px;
+  letter-spacing:-.01em;word-break:break-all;color:#abc0d2}
+.tabla-scroll{overflow:auto;border:1px solid var(--borde);border-radius:10px;margin:10px 0;max-height:520px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--borde);vertical-align:top}
+th{color:var(--tenue);font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;font-weight:650;
+  position:sticky;top:0;background:#111a22;z-index:1;white-space:nowrap}
+tbody tr:hover{background:rgba(108,185,216,.035)}
+tbody tr:last-child td{border-bottom:0}
+td .mini{font-size:11.5px}
+.celda-texto{max-width:290px;white-space:pre-wrap;line-height:1.45}
+.celda-corta{max-width:210px;white-space:pre-wrap;line-height:1.45}
+.vacio{padding:20px;border:1px dashed var(--borde2);border-radius:10px;color:var(--tenue);
+  text-align:center;font-size:13.5px;margin:10px 0}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:16px;align-items:start}
+@media(max-width:780px){.dos{grid-template-columns:1fr}}
+.silueta-caja{background:radial-gradient(280px 280px at 50% 40%,rgba(108,185,216,.055),transparent 70%);
+  border:1px solid var(--borde);border-radius:var(--radio);padding:10px 8px 6px;margin:8px 0}
+svg.silueta{width:100%;max-width:260px;height:auto;display:block;margin:0 auto;touch-action:manipulation}
+svg.silueta .zona{fill:#1b2836;stroke:#3a5064;stroke-width:1.2;transition:fill .14s,border-color .14s}
+svg.silueta .zona:hover{fill:#254257;stroke:var(--borde2)}
+svg.silueta .zona.sel{fill:rgba(108,185,216,.36)!important;stroke:#9bdcf2;stroke-width:2.4}
+svg.silueta .zona[tabindex]{cursor:pointer}
+.leyenda{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px;justify-content:center}
+.leyenda .item{font-size:11px;color:var(--tenue);border:1px solid var(--borde);border-radius:20px;
+  padding:2px 8px;background:rgba(20,29,38,.6)}
+.leyenda .item b{color:var(--texto)}
+.barras{display:grid;gap:8px;margin:10px 0}
+.barra{display:grid;grid-template-columns:88px 1fr 64px;gap:9px;align-items:center;font-size:12px;color:var(--tenue)}
+.barra .pista{height:10px;background:#0a1117;border:1px solid var(--borde);border-radius:20px;overflow:hidden}
+.barra .relleno{height:100%;background:linear-gradient(90deg,#3d7f97,#6cb9d8);border-radius:20px}
+.barra .cuenta{text-align:right;color:var(--texto);font-variant-numeric:tabular-nums}
+details.ficha{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--borde);
+  border-radius:12px;margin:10px 0;overflow:hidden}
+details.ficha summary{padding:13px 15px;cursor:pointer;list-style:none;display:flex;gap:10px;
+  align-items:center;justify-content:space-between;flex-wrap:wrap}
+details.ficha summary::-webkit-details-marker{display:none}
+details.ficha summary .titulo{font-weight:650;font-size:14.5px}
+details.ficha summary .flecha{color:var(--tenue);font-size:11px;transition:transform .15s}
+details.ficha[open] summary .flecha{transform:rotate(90deg)}
+details.ficha .cuerpo{padding:0 15px 15px;border-top:1px solid var(--borde)}
+.literal{white-space:pre-wrap;background:#0a1117;border:1px solid var(--borde);border-radius:9px;
+  padding:11px 12px;font-size:13px;line-height:1.55;margin:8px 0;color:#d6e2ee;max-height:280px;overflow:auto}
+.elementos{display:grid;gap:8px;margin:8px 0}
+.elemento{display:grid;grid-template-columns:minmax(0,1fr) 118px;gap:9px;align-items:start;
+  border:1px solid var(--borde);border-radius:9px;padding:9px 10px;background:rgba(10,17,23,.35)}
+.elemento .desc{font-size:13px;line-height:1.45}
+.elemento select{min-height:36px;padding:6px 8px;font-size:12.5px}
+.aparato{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--borde);
+  border-radius:var(--radio);padding:14px;display:flex;flex-direction:column;gap:2px}
+.aparato h4{margin:0 0 3px;font-size:14.5px;font-weight:650}
+.aparato .sirve{font-size:12.5px;color:var(--tenue);line-height:1.45;margin:4px 0 6px}
+.foto-caja{display:flex;gap:10px;align-items:center;margin-top:8px}
+.foto-caja img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid var(--borde2);background:#0a1117}
+.foto-caja .sinfoto{width:64px;height:64px;border-radius:8px;border:1px dashed var(--borde2);
+  display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--tenue2);text-align:center;padding:4px}
+.autoridad{border:1px solid var(--borde);border-radius:11px;padding:12px 13px;background:rgba(20,29,38,.55)}
+.autoridad .nom{font-weight:650;font-size:14px}
+.autoridad .datos{font-size:12.5px;color:var(--tenue);line-height:1.5;margin-top:3px}
+.pasos{list-style:none;padding:0;margin:8px 0}
+.pasos li{padding:10px 12px;border-left:2px solid var(--acento);background:rgba(108,185,216,.05);
+  margin:6px 0;border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.5}
+.pasos li strong{color:var(--acento)}
+.nota-firma{font-size:11.5px;color:var(--tenue2);margin-top:12px;line-height:1.5;border-top:1px solid var(--borde);padding-top:10px}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(16,24,33,.97);backdrop-filter:blur(12px);
+  border-top:1px solid var(--borde);display:flex;gap:4px;padding:8px max(8px,calc((100vw - 1080px)/2));z-index:45;overflow-x:auto}
+nav button{flex:1 0 auto;min-width:78px;background:transparent;border:1px solid transparent;color:var(--tenue);
+  padding:9px 9px;border-radius:10px;font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--panel2);border-color:rgba(108,185,216,.45);color:var(--texto);font-weight:650}
+nav button:hover{color:var(--texto)}
+.oculto{display:none!important}
+.derecha{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px}
+hr{border:0;border-top:1px solid var(--borde);margin:16px 0}
+#svg-mapa svg.silueta{max-width:205px}
+@media(max-width:620px){
+  body{padding-bottom:118px}
+  nav{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:6px 8px}
+  nav button{min-width:0;padding:8px 4px;font-size:10.5px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{
+  body{background:#fff;color:#000;padding:0}
+  .fijo,nav{position:static;display:block;background:#fff}
+  .aviso-fijo{border:1px solid #999;color:#000;background:#fff}
+  nav{display:none}
+  section{display:block!important;page-break-inside:avoid}
+  .tarjeta,.kpi,.aparato,details.ficha{background:#fff;border-color:#bbb;box-shadow:none;color:#000}
+  h2,h3,.kpi .num,.et{color:#000}
+  table{font-size:10px}
+}
+/* ===== Paletas de color ===== */
+:root{
+  --entrada:color-mix(in srgb,#000 28%,var(--fondo));
+  --fondo2:color-mix(in srgb,#000 20%,var(--fondo));
+  --panel:color-mix(in srgb,var(--texto) 7%,var(--fondo));
+  --panel2:color-mix(in srgb,var(--texto) 11%,var(--fondo));
+  --panel3:color-mix(in srgb,var(--texto) 15%,var(--fondo));
+  --borde:color-mix(in srgb,var(--texto) 15%,var(--fondo));
+  --borde2:color-mix(in srgb,var(--texto) 26%,var(--fondo));
+  --tenue:color-mix(in srgb,var(--texto) 62%,var(--fondo));
+  --tenue2:color-mix(in srgb,var(--texto) 46%,var(--fondo));
+  --acento-osc:color-mix(in srgb,var(--acento) 20%,var(--fondo));
+}
+header{background:color-mix(in srgb,var(--fondo) 94%,transparent)}
+nav{background:color-mix(in srgb,var(--fondo) 97%,transparent)}
+body{background:radial-gradient(1200px 340px at 50% -120px,color-mix(in srgb,var(--acento) 13%,transparent),transparent 70%),var(--fondo)}
+input,select,textarea{background:var(--entrada)}
+input[type="file"]{background:var(--entrada)}
+th{background:var(--panel)}
+.literal,.barra .pista{background:var(--entrada)}
+::selection{background:color-mix(in srgb,var(--acento) 35%,transparent)}
+.silueta-caja{background:radial-gradient(280px 280px at 50% 40%,color-mix(in srgb,var(--acento) 6%,transparent),transparent 70%)}
+svg.silueta .zona{fill:var(--panel2);stroke:var(--borde2)}
+svg.silueta .zona:hover{fill:var(--panel3);stroke:var(--borde2)}
+svg.silueta .zona.sel{fill:color-mix(in srgb,var(--acento) 36%,transparent)!important;stroke:var(--acento)}
+svg.silueta .zona.hueco{fill:transparent;stroke:transparent}
+svg.silueta .zona.hueco:hover{fill:var(--panel3);stroke:var(--borde2)}
+svg.silueta .zona.hueco.sel{fill:color-mix(in srgb,var(--acento) 36%,transparent)!important;stroke:var(--acento)}
+.leyenda .item{background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.elemento{background:color-mix(in srgb,var(--entrada) 60%,transparent)}
+.autoridad{background:color-mix(in srgb,var(--panel) 65%,transparent)}
+.pasos li{background:color-mix(in srgb,var(--acento) 6%,transparent)}
+.aviso{background:color-mix(in srgb,var(--acento) 9%,var(--panel))}
+.barra .relleno{background:linear-gradient(90deg,var(--acento-osc),var(--acento))}
+button.accion{background:linear-gradient(180deg,color-mix(in srgb,var(--acento) 86%,#fff),var(--acento));color:var(--acento-osc)}
+nav button.on{border-color:color-mix(in srgb,var(--acento) 45%,transparent)}
+tbody tr:hover{background:color-mix(in srgb,var(--acento) 4%,transparent)}
+.paleta-barra{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:1080px;margin:9px auto 0;font-size:12px;color:var(--tenue)}
+.paleta-barra .grupo{display:flex;align-items:center;gap:6px}
+.paleta-barra > label{display:inline-block;margin:0;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--tenue)}
+.paleta-barra select{width:auto;min-height:30px;padding:4px 8px;font-size:12px;background:var(--entrada)}
+.paleta-barra label{display:inline-flex;align-items:center;gap:5px;margin:0;font-size:11.5px;color:var(--tenue)}
+.paleta-barra input[type="color"]{width:34px;height:28px;min-height:0;padding:2px;border-radius:7px;background:var(--entrada);border:1px solid var(--borde2);cursor:pointer}
+
+/* ===== LA MARCA, 12 de diciembre de 2026 ===== */
+.marca-caja{display:flex;align-items:center;gap:12px}
+.marca-simbolo{color:var(--acento);flex:0 0 auto}
+.marca-simbolo circle,.marca-simbolo path{vector-effect:non-scaling-stroke}
+.pie-marca{margin-top:26px;padding-top:14px;border-top:1px solid rgba(201,138,58,.3);
+  display:flex;align-items:center;gap:10px;color:var(--texto);opacity:.8;font-size:12px;letter-spacing:.08em}
+.pie-marca .lema{opacity:.7}
+</style>
+</head>
+<body>
+<div class="fijo">
+  <header>
+    <div class="encabezado">
+      <div class="marca-caja"><svg class="marca-simbolo" width="46" height="46" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="14" fill="none"/><path d="M50 4 L89 26 L89 74 L50 96 L11 74 L11 26 Z" fill="none" stroke="#22d3ee" stroke-width="3.2"/><path d="M50 11 L83 30 L83 70 L50 89 L17 70 L17 30 Z" fill="none" stroke="#22d3ee" stroke-width="0.9" opacity=".5"/><path d="M44.89 56.09 A6.00 6.96 0 0 1 44.38 50.01" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M44.73 49.13 A6.00 6.96 0 0 1 49.63 45.51" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M50.47 45.51 A6.00 6.96 0 0 1 55.11 56.09" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M42.75 58.36 A8.64 10.03 0 0 1 41.83 49.64" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M42.30 48.35 A8.64 10.03 0 0 1 49.25 42.92" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M50.45 42.89 A8.64 10.03 0 0 1 57.25 58.36" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M40.70 60.77 A11.29 13.09 0 0 1 39.23 49.42" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M39.81 47.72 A11.29 13.09 0 0 1 48.72 40.35" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M50.30 40.27 A11.29 13.09 0 0 1 59.30 60.77" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M38.73 63.31 A13.93 16.16 0 0 1 36.61 49.35" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M37.27 47.23 A13.93 16.16 0 0 1 48.06 37.80" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M50.00 37.64 A13.93 16.16 0 0 1 61.27 63.31" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M36.85 65.96 A16.58 19.23 0 0 1 33.95 49.44" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M34.69 46.90 A16.58 19.23 0 0 1 47.26 35.29" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M49.57 35.04 A16.58 19.23 0 0 1 63.15 65.96" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M35.06 68.74 A19.22 22.30 0 0 1 31.27 49.69" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M32.06 46.72 A19.22 22.30 0 0 1 46.33 32.82" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M48.99 32.44 A19.22 22.30 0 0 1 64.94 68.74" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M33.37 71.63 A21.87 25.36 0 0 1 28.57 50.10" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M29.39 46.69 A21.87 25.36 0 0 1 45.27 30.40" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M48.28 29.87 A21.87 25.36 0 0 1 66.63 71.63" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M31.79 74.64 A24.51 28.43 0 0 1 25.86 50.67" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M26.69 46.83 A24.51 28.43 0 0 1 44.07 28.02" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M47.44 27.34 A24.51 28.43 0 0 1 68.21 74.64" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M30.30 77.75 A27.15 31.50 0 0 1 23.14 51.41" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M23.96 47.12 A27.15 31.50 0 0 1 42.74 25.71" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M46.46 24.83 A27.15 31.50 0 0 1 69.70 77.75" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M28.93 80.96 A29.80 34.57 0 0 1 20.42 52.30" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M21.22 47.57 A29.80 34.57 0 0 1 41.29 23.46" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M45.34 22.37 A29.80 34.57 0 0 1 71.07 80.96" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M27.67 84.27 A32.44 37.63 0 0 1 17.71 53.36" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M18.45 48.18 A32.44 37.63 0 0 1 39.71 21.28" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M44.09 19.96 A32.44 37.63 0 0 1 72.33 84.27" fill="none" stroke="#22d3ee" stroke-width="1.94" opacity="0.92" stroke-linecap="round"/><path d="M42.26 64.90 C 31.94 77.80, 34.52 85.54, 44.84 90.70" fill="none" stroke="#22d3ee" stroke-width="2.06" opacity=".9" stroke-linecap="round"/><text x="50" y="84" text-anchor="middle" font-family="'Courier New',monospace" font-size="16" font-weight="900" fill="#22d3ee" letter-spacing="1">C</text></svg><h1>CON<span>STA</span><b>V2</b></h1></div>
+      <p class="sub">Registro fechado de hechos y mediciones. Convierte la repetición en serie, no en conclusión.</p>
+    </div>
+    <div class="paleta-barra" aria-label="Paleta de colores">
+      <label for="sel-paleta">Paleta</label>
+      <select id="sel-paleta">
+        <option value="juank">La de Juan, verde fosforescente sobre ciruela</option>
+        <option value="neutra">Oscura neutra</option>
+        <option value="contraste">Alto contraste</option>
+        <option value="sepia">Sepia cálido</option>
+        <option value="verde">Verde mate</option>
+        <option value="azul">Azul profundo</option>
+        <option value="ambar">Ámbar suave</option>
+        <option value="esperanza">Esperanza</option>
+        <option value="amanecer">Amanecer</option>
+        <option value="jade">Jade</option>
+        <option value="violeta">Violeta</option>
+        <option value="sol">Sol</option>
+        <option value="personalizada">Personalizada</option>
+      </select>
+      <span class="grupo"><label for="col-fondo">Fondo</label><input type="color" id="col-fondo" value="#0d1319"></span>
+      <span class="grupo"><label for="col-texto">Texto</label><input type="color" id="col-texto" value="#e8eff6"></span>
+      <span class="grupo"><label for="col-acento">Acento</label><input type="color" id="col-acento" value="#6cb9d8"></span>
+    </div>
+  </header>
+  <div class="aviso-fijo" role="note">
+    <span><strong>Aviso permanente</strong>
+    Esta aplicación no afirma causas, no clasifica delitos como ciertos, no firma y no manda nada a internet.
+    Documenta hechos y mediciones; la calificación y la firma corresponden a la autoridad y a quien tenga derecho.</span>
+  </div>
+</div>
+
+<main>
+  <div id="estado" aria-live="polite" style="display:none;background:#16302a;border:1px solid #2f6b57;border-radius:10px;padding:11px 13px;margin:0 0 14px;font-size:14px;line-height:1.5"></div>
+
+  <section id="s-panel" class="on">
+    <h2>Panel del patrón</h2>
+    <p class="mini">Lo que hay registrado, lo que está medido y lo que sigue sin respuesta. Ningún contador aquí califica un delito.</p>
+    <div class="rejilla">
+      <div class="kpi"><div class="num" id="k-registros">0</div><div class="etq">Registros de patrón</div><div class="extra" id="k-registros-sub">Serie vacía</div></div>
+      <div class="kpi"><div class="num" id="k-archivos">0</div><div class="etq">Archivos con huella</div><div class="extra" id="k-archivos-sub">Cadena de custodia</div></div>
+      <div class="kpi"><div class="num chico" id="k-cadena">Sin verificar</div><div class="etq">Estado de la cadena</div><div class="extra" id="k-cadena-sub">Pulse verificar en Custodia</div></div>
+      <div class="kpi"><div class="num" id="k-delitos">0</div><div class="etq">Delitos con elementos cubiertos</div><div class="extra" id="k-delitos-sub">Cobertura documental, no calificación</div></div>
+      <div class="kpi"><div class="num" id="k-sinacuse">0</div><div class="etq">Comunicaciones sin acuse</div><div class="extra" id="k-sinacuse-sub">Un envío sin acuse no cuenta</div></div>
+      <div class="kpi"><div class="num" id="k-instrumentos">0</div><div class="etq">Instrumentos identificados</div><div class="extra" id="k-instrumentos-sub">Marca, modelo y serie completos</div></div>
+      <div class="kpi"><div class="num" id="k-hipotesis">0</div><div class="etq">Hipótesis por estudiar</div><div class="extra" id="k-hipotesis-sub">Cuaderno de notas</div></div>
+    </div>
+
+    <h3 style="margin-top:18px">Cuerpo y energía</h3>
+    <p class="mini">Seis contadores de lo registrado. Cuentan hechos fechados, no causas.</p>
+    <div class="rejilla">
+      <div class="kpi"><div class="num" id="k-cye-bateria">0</div><div class="etq">Anomalías de batería</div><div class="extra">Porcentaje y minutos</div></div>
+      <div class="kpi"><div class="num" id="k-cye-linea">0</div><div class="etq">Anomalías de línea eléctrica</div><div class="extra">Voltaje medido y esperado</div></div>
+      <div class="kpi"><div class="num" id="k-cye-rf">0</div><div class="etq">Emisiones de radiofrecuencia</div><div class="extra">Frecuencia y potencia</div></div>
+      <div class="kpi"><div class="num" id="k-cye-liquido">0</div><div class="etq">Líquidos registrados</div><div class="extra">Temperatura y minutos</div></div>
+      <div class="kpi"><div class="num" id="k-cye-digestivo">0</div><div class="etq">Síntomas digestivos</div><div class="extra">Tipo, zona y duración</div></div>
+      <div class="kpi"><div class="num" id="k-cye-calor">0</div><div class="etq">Registros de calor corporal</div><div class="extra">Zona y temperatura de piel</div></div>
+    </div>
+
+    <div class="tarjeta">
+      <h3 style="margin-top:0">Qué falta para el siguiente paso</h3>
+      <button class="suave" id="b-siguiente">Calcular pendientes</button>
+      <ul class="pasos" id="lista-siguiente"><li>Pulse el botón para ver qué falta. No se envía nada a ningún servidor.</li></ul>
+    </div>
+
+    <div class="aviso">
+      <b>Regla que manda:</b> se registran hechos y se miden; no se afirma la causa. La causa la dice un perito y la califica el Ministerio Público. Esta app documenta, no concluye.
+    </div>
+    <div class="aviso bien">
+      <b>Todo se queda en este aparato.</b> No hay cuentas, nube ni rastreo. Si el aparato se pierde, se pierde lo que no se exportó. Exporte con frecuencia y guarde los originales por separado.
+    </div>
+    <div class="aviso calido">
+      <b>La huella no es una firma.</b> Una cadena local puede recomputarse por quien controle el aparato. Para valor probatorio, ancle la cabeza de la cadena en un tercero o sello de tiempo y conserve originales verificados.
+    </div>
+  </section>
+
+  <section id="s-patron">
+    <h2>Patrón, no suceso suelto</h2>
+    <p class="mini">Cada registro lleva fecha, hora, lugar, duración, intensidad, zona del cuerpo y lo que se sintió con palabras propias. La serie muestra repetición, cadencia y tendencia; no dice por qué ocurre.</p>
+
+    <div class="tarjeta">
+      <h3 style="margin-top:0">Nuevo registro</h3>
+      <div class="fila">
+        <div><label for="p-fecha">Fecha</label><input id="p-fecha" type="date"></div>
+        <div><label for="p-hora">Hora</label><input id="p-hora" type="time"></div>
+      </div>
+      <div class="fila">
+        <div><label for="p-lugar">Lugar</label><input id="p-lugar" placeholder="Cuarto, casa, trabajo, calle" autocomplete="off"></div>
+        <div><label for="p-dur">Duración en minutos <span class="op">(0 si no se midió)</span></label><input id="p-dur" type="number" min="0" max="10080" step="1" value="0"></div>
+      </div>
+      <div class="dos">
+        <div>
+          <label for="p-zona">Zona del cuerpo</label>
+          <select id="p-zona"></select>
+          <label for="p-int">Intensidad, de 1 a 10</label>
+          <input id="p-int" type="range" min="1" max="10" step="1" value="5" aria-valuetext="5 de 10">
+          <div class="mini" id="p-int-val" style="margin-top:2px">5 de 10</div>
+          <label for="p-texto">Lo que se sintió, con palabras propias</label>
+          <textarea id="p-texto" placeholder="Solo lo percibido y lo observado. Sin causa, sin diagnóstico, sin adjetivos."></textarea>
+          <label for="p-repite" style="margin-top:12px"><input id="p-repite" type="checkbox"> Se repite con un registro anterior</label>
+          <select id="p-repite-con" aria-label="Registro anterior con el que se repite"></select>
+        </div>
+        <div>
+          <div class="silueta-caja" id="svg-form"></div>
+          <p class="mini" style="text-align:center">Pulse una zona de la silueta o elíjala en la lista. Se marca una zona por registro.</p>
+        </div>
+      </div>
+      <button class="accion" id="b-patron">Guardar el registro</button>
+    </div>
+
+    <h3>La serie</h3>
+    <div class="rejilla">
+      <div class="kpi"><div class="num" id="serie-total">0</div><div class="etq">Registros en la serie</div></div>
+      <div class="kpi"><div class="num chico" id="serie-cadencia">—</div><div class="etq">Cada cuándo</div></div>
+      <div class="kpi"><div class="num" id="serie-promedio">—</div><div class="etq">Intensidad promedio</div></div>
+      <div class="kpi"><div class="num chico" id="serie-tendencia">—</div><div class="etq">Tendencia de intensidad</div></div>
+      <div class="kpi"><div class="num chico" id="serie-repite">0</div><div class="etq">Marcados como repetición</div></div>
+      <div class="kpi"><div class="num chico" id="serie-dur">—</div><div class="etq">Duración media</div></div>
+    </div>
+
+    <div class="dos">
+      <div class="tarjeta plana">
+        <h3 style="margin-top:0">Mapa por zona del cuerpo</h3>
+        <div class="silueta-caja" id="svg-mapa"></div>
+        <div class="leyenda" id="leyenda-zonas"></div>
+        <p class="mini" style="text-align:center" id="mapa-resumen">Sin registros todavía.</p>
+      </div>
+      <div class="tarjeta plana">
+        <h3 style="margin-top:0">Horarios donde aparece</h3>
+        <div class="barras" id="horas-bloques"></div>
+        <p class="mini">Solo distribución de los registros por bloque horario. No implica causa ni relación.</p>
+      </div>
+    </div>
+
+    <h3>Registros fechados</h3>
+    <div class="tabla-scroll">
+      <table>
+        <thead><tr><th>Fecha</th><th>Hora</th><th>Lugar</th><th>Min</th><th>Int.</th><th>Zona</th><th>Repite</th><th>Lo registrado</th></tr></thead>
+        <tbody id="tbody-patrones"></tbody>
+      </table>
+    </div>
+    <div id="patron-vacio" class="vacio">Todavía no hay registros. Empiece por uno: treinta segundos y una fecha valen más que un recuerdo sin fecha.</div>
+  </section>
+
+  <section id="s-cuerpo">
+    <h2>Cuerpo y energía</h2>
+    <p class="mini">Seis formularios independientes: batería, línea eléctrica, radiofrecuencia, líquido, síntoma digestivo y calor corporal. Todos llevan fecha, hora, lugar, intensidad de 1 a 10 y texto libre. El registro no afirma la causa.</p>
+
+    <div class="aviso calido">
+      <b>Nota en cada formulario:</b> se registra lo percibido y lo medido; no se afirma la causa. Lo que no se midió se deja vacío o como no registrado; no se completa de memoria.
+    </div>
+
+    <div id="formularios-cuerpo"></div>
+
+    <h3>Gráfica simple por fecha</h3>
+    <div class="tarjeta plana">
+      <div class="barras" id="grafica-cuerpo"></div>
+      <p class="mini" id="grafica-cuerpo-resumen">Aún no hay registros de cuerpo y energía.</p>
+      <p class="mini">Cuenta los registros de los seis formularios por fecha. No implica causa, relación ni diagnóstico.</p>
+    </div>
+  </section>
+
+  <section id="s-custodia">
+    <h2>Cadena de custodia</h2>
+    <p class="mini">Cada archivo entra con nombre, tamaño, tipo, fecha y su huella SHA-256 calculada con WebCrypto. El índice es encadenado: cada entrada lleva la huella de la anterior. Si un campo o un archivo cambia, la verificación lo nota.</p>
+
+    <div class="tarjeta">
+      <h3 style="margin-top:0">Alta de archivos</h3>
+      <div class="fila">
+        <div><label for="c-actor">Quién da de alta</label><input id="c-actor" placeholder="Nombre de quien captura" autocomplete="off"></div>
+        <div><label for="c-dispositivo">Aparato que lo produjo</label><input id="c-dispositivo" list="lista-dispositivos" placeholder="Multímetro, cámara, grabadora..." autocomplete="off"><datalist id="lista-dispositivos"></datalist></div>
+      </div>
+      <label for="c-archivos">Archivos originales (video, foto, audio, documento)</label>
+      <input id="c-archivos" type="file" multiple>
+      <p class="mini" id="c-hash-motor">La huella se calcula aquí mismo. Los archivos originales no se copian dentro de la app: solo se guarda su ficha y su huella. Conserve los originales.</p>
+      <button class="accion" id="b-custodia">Calcular huellas y encadenar</button>
+    </div>
+
+    <div class="tarjeta" id="caja-verificar">
+      <h3 style="margin-top:0">Verificar la cadena</h3>
+      <p class="mini">La verificación recalcula cada eslabón con los campos guardados. Una alteración de cualquier ficha rompe la cadena en el punto exacto.</p>
+      <div class="derecha" style="justify-content:flex-start">
+        <button class="suave" id="b-verificar">Verificar cadena</button>
+      </div>
+      <div id="cadena-resultado" class="aviso">Sin verificar todavía.</div>
+      <ul id="cadena-detalle" class="mini" style="list-style:none;padding:0;margin:0"></ul>
+      <p class="mini" id="cadena-cabeza" style="margin-top:10px"></p>
+    </div>
+
+    <div class="tarjeta">
+      <h3 style="margin-top:0">Recomprobar los originales</h3>
+      <p class="mini">Elija de nuevo los archivos originales. La app recalcula su SHA-256 y lo compara con la ficha registrada. Así se detecta si el contenido cambió, no solo la ficha.</p>
+      <input id="c-revisar" type="file" multiple aria-label="Archivos originales para recomprobar">
+      <div class="derecha" style="justify-content:flex-start"><button class="suave" id="b-revisar">Recomprobar archivos</button></div>
+      <div id="revision-resultado" class="aviso">Sin recomprobar.</div>
+    </div>
+
+    <div class="tarjeta">
+      <h3 style="margin-top:0">Autoprueba de la cadena</h3>
+      <p class="mini">Crea dos archivos sintéticos en memoria y comprueba tres cosas: que el segundo eslabón queda encadenado al primero, que una huella alterada a mano rompe la cadena, y que al recomputar el SHA-256 de un original coincide con la ficha. No toca los datos guardados ni envía nada.</p>
+      <div class="derecha" style="justify-content:flex-start"><button class="suave" id="b-autoprueba">Ejecutar autoprueba con dos archivos</button></div>
+      <div id="autoprueba-resultado" class="aviso">Autoprueba no ejecutada.</div>
+      <ul id="autoprueba-detalle" class="mini" style="list-style:none;padding:0;margin:0"></ul>
+    </div>
+
+    <h3>Índice encadenado</h3>
+    <div class="tabla-scroll">
+      <table style="min-width:980px">
+        <thead><tr><th>#</th><th>Fecha y hora</th><th>Archivo</th><th>Bytes</th><th>Tipo</th><th>SHA-256 del archivo</th><th>Huella encadenada (anterior → actual)</th><th>Actor</th></tr></thead>
+        <tbody id="tbody-custodia"></tbody>
+      </table>
+    </div>
+    <div id="custodia-vacio" class="vacio">La cadena está vacía. El primer archivo que cargue será el eslabón 1 con huella anterior en ceros.</div>
+    <p class="mini">Regla del eslabón: SHA-256(huella anterior ∥ secuencia ∥ nombre ∥ bytes ∥ tipo ∥ SHA-256 del archivo ∥ evento ∥ fecha y hora ∥ actor ∥ aparato). Se incluye más metadata que la regla mínima para que alterar la ficha también rompa la cadena.</p>
+  </section>
+
+  <section id="s-instrumentos">
+    <h2>Instrumentos</h2>
+    <p class="mini">Un número sin aparato identificado no sirve de prueba. Complete marca, modelo, serie y calibración de cada instrumento que se use. Los campos en PENDIENTE DE CONFIRMAR se dejan así hasta tener el dato del aparato físico.</p>
+    <div class="derecha" style="justify-content:flex-start"><button class="suave" id="b-inst-guardar">Guardar cambios del catálogo</button></div>
+    <div class="rejilla" id="lista-instrumentos"></div>
+    <div class="aviso calido">La app no inventa números de serie ni fechas de calibración. Un dato sin fuente se queda marcado como pendiente.</div>
+  </section>
+
+  <section id="s-delitos">
+    <h2>Delitos probables, con su base</h2>
+    <p class="mini">Esta tabla no dice cuál es el delito. Muestra figuras que podrían caber, con lo que exige cada una, y marca lo que falta. La calificación final es de la autoridad.</p>
+    <div class="aviso calido"><b>Ley, artículo, texto literal y pena:</b> no se inventan. Se dejan con la marca PENDIENTE DE CONFIRMAR hasta transcribirlos de la fuente oficial vigente. La app no valida ni interpreta la ley.</div>
+    <div class="tabla-scroll">
+      <table style="min-width:980px">
+        <thead><tr><th>Figura</th><th>Ley</th><th>Artículo</th><th>Texto literal</th><th>Pena</th><th>Cobertura</th><th>Elementos cubiertos</th></tr></thead>
+        <tbody id="tbody-delitos"></tbody>
+      </table>
+    </div>
+    <h3>Fichas</h3>
+    <div id="lista-delitos"></div>
+    <p class="nota-firma">Cobertura significa únicamente que prueba documental de esta app puede aportar a un elemento. No significa que el elemento esté probado ni que la figura sea aplicable.</p>
+  </section>
+
+  <section id="s-autoridades">
+    <h2>Autoridades y comunicaciones</h2>
+    <p class="mini">Un envío sin acuse no cuenta. El historial de lo pedido, sus fechas y la ausencia de respuesta es lo que documenta una omisión; no la afirma por sí solo.</p>
+
+    <div class="tarjeta">
+      <h3 style="margin-top:0">Agregar autoridad</h3>
+      <div class="fila">
+        <div><label for="a-nombre">Nombre</label><input id="a-nombre" autocomplete="off" placeholder="Nombre de la autoridad"></div>
+        <div><label for="a-cargo">Cargo</label><input id="a-cargo" autocomplete="off" placeholder="Agente, fiscal, director..."></div>
+      </div>
+      <div class="fila">
+        <div><label for="a-oficina">Oficina</label><input id="a-oficina" autocomplete="off" placeholder="Fiscalía, juzgado, oficina..."></div>
+        <div><label for="a-correo">Correo</label><input id="a-correo" type="email" autocomplete="off" placeholder="correo@dominio"></div>
+      </div>
+      <div class="fila">
+        <div><label for="a-telefono">Teléfono</label><input id="a-telefono" autocomplete="off" placeholder="Con lada"></div>
+        <div><label for="a-contacto">Primer contacto</label><input id="a-contacto" type="date"></div>
+      </div>
+      <label for="a-pedido">Qué se le pidió</label><textarea id="a-pedido" placeholder="Lo pedido, con palabras propias y sin conclusiones."></textarea>
+      <button class="accion" id="b-autoridad">Guardar autoridad</button>
+    </div>
+
+    <h3>Directorio</h3>
+    <div class="rejilla" id="lista-autoridades"></div>
+    <div id="autoridades-vacio" class="vacio">No hay autoridades registradas. Registre solo a quien tenga relación con un hecho documentado.</div>
+
+    <div class="tarjeta">
+      <h3 style="margin-top:0">Registrar comunicación</h3>
+      <div class="fila">
+        <div><label for="com-autoridad">Autoridad</label><select id="com-autoridad"></select></div>
+        <div><label for="com-fecha">Fecha</label><input id="com-fecha" type="date"></div>
+      </div>
+      <div class="fila">
+        <div><label for="com-tipo">Tipo</label><select id="com-tipo"><option>Correo</option><option>Oficio</option><option>Denuncia</option><option>Llamada</option><option>Comparecencia</option><option>Otro</option></select></div>
+        <div><label for="com-folio">Folio</label><input id="com-folio" autocomplete="off" placeholder="Folio o número de oficio"></div>
+      </div>
+      <label for="com-asunto">Asunto</label><input id="com-asunto" autocomplete="off" placeholder="Qué se comunicó">
+      <div class="fila">
+        <div><label for="com-acuse">Acuse</label><input id="com-acuse" autocomplete="off" placeholder="Folio o correo de acuse; vacío = sin acuse"></div>
+        <div><label for="com-plazo">Plazo en días <span class="op">(0 si no se fijó)</span></label><input id="com-plazo" type="number" min="0" max="3650" step="1" value="0"></div>
+        <div><label for="com-estado">Estado</label><select id="com-estado"><option>Presentada</option><option>Con folio</option><option>Sin respuesta</option><option>Respondida</option><option>Vencida</option></select></div>
+      </div>
+      <label for="com-respuesta">Qué respondieron</label><textarea id="com-respuesta" placeholder="Respuesta literal o resumen fechado. Si no hubo respuesta, déjelo vacío."></textarea>
+      <button class="accion" id="b-comunicacion">Guardar comunicación</button>
+    </div>
+
+    <h3>Historial de comunicaciones</h3>
+    <div class="tabla-scroll">
+      <table style="min-width:980px">
+        <thead><tr><th>Fecha</th><th>Autoridad</th><th>Tipo</th><th>Asunto</th><th>Folio</th><th>Acuse</th><th>Plazo</th><th>Estado</th></tr></thead>
+        <tbody id="tbody-comunicaciones"></tbody>
+      </table>
+    </div>
+    <div id="comunicaciones-vacio" class="vacio">Sin comunicaciones registradas. Un envío sin acuse no cuenta.</div>
+  </section>
+
+  <section id="s-notas">
+    <h2>Notas e hipótesis</h2>
+    <p class="mini">Dos cuadernos fechados: uno para las tecnologías o mecanismos que se quieren estudiar o probar, y otro para notas libres. Una hipótesis no es una conclusión: se anota con lo que la sustenta, lo que la descartaría y su estado.</p>
+
+    <div class="aviso calido">
+      <b>Regla:</b> una hipótesis se registra para probarla o descartarla, no para afirmarla. La app no valida la tecnología ni la causa; solo guarda lo anotado y su fecha.
+    </div>
+
+    <h3>Cuaderno de hipótesis</h3>
+    <p class="mini" id="conteo-hipotesis">0 por estudiar · 0 en total</p>
+    <div class="tarjeta">
+      <div class="fila">
+        <div><label for="h-tecnologia">Tecnología o mecanismo</label><input id="h-tecnologia" list="lista-tecnologias" placeholder="HIFU, ADS, microondas, radiofrecuencia dirigida, otra" autocomplete="off"><datalist id="lista-tecnologias"><option value="HIFU"></option><option value="ADS"></option><option value="Microondas"></option><option value="Radiofrecuencia dirigida"></option><option value="Otra"></option></datalist></div>
+        <div><label for="h-fecha">Fecha</label><input id="h-fecha" type="date"></div>
+        <div><label for="h-estado">Estado</label><select id="h-estado"><option>Por estudiar</option><option>En prueba</option><option>Descartada</option></select></div>
+      </div>
+      <label for="h-sustenta">Qué la sustenta, según lo observado</label>
+      <textarea id="h-sustenta" placeholder="Qué hechos, mediciones o indicios harían plausible esta tecnología o mecanismo."></textarea>
+      <label for="h-descartaria">Qué la descartaría</label>
+      <textarea id="h-descartaria" placeholder="Qué medición, prueba o resultado la descartaría. Anótelo antes de probar."></textarea>
+      <label for="h-notas">Notas <span class="op">(opcional)</span></label>
+      <textarea id="h-notas" placeholder="Dudas, fuentes, condiciones de la prueba, lo que falta."></textarea>
+      <button class="accion" id="b-hipotesis">Guardar hipótesis</button>
+    </div>
+
+    <h3>Hipótesis registradas</h3>
+    <div class="tabla-scroll">
+      <table style="min-width:900px">
+        <thead><tr><th>Fecha</th><th>Tecnología</th><th>Qué la sustenta</th><th>Qué la descartaría</th><th>Estado</th><th>Notas</th></tr></thead>
+        <tbody id="tbody-hipotesis"></tbody>
+      </table>
+    </div>
+    <div id="hipotesis-vacio" class="vacio">Sin hipótesis registradas. Empiece por una tecnología o mecanismo y anote qué lo descartaría antes de probarlo.</div>
+
+    <h3>Notas libres</h3>
+    <div class="tarjeta">
+      <div class="fila">
+        <div><label for="n-fecha">Fecha</label><input id="n-fecha" type="date"></div>
+        <div><label for="n-titulo">Título</label><input id="n-titulo" placeholder="Título breve de la nota" autocomplete="off"></div>
+      </div>
+      <label for="n-texto">Texto libre</label>
+      <textarea id="n-texto" placeholder="Lo que se quiera dejar por escrito, con palabras propias."></textarea>
+      <label for="n-leer" style="margin-top:12px"><input id="n-leer" type="checkbox"> Quiero que esta nota se lea en voz alta</label>
+      <button class="accion" id="b-nota">Guardar nota</button>
+    </div>
+
+    <h3>Notas registradas</h3>
+    <div class="tabla-scroll">
+      <table style="min-width:760px">
+        <thead><tr><th>Fecha</th><th>Título</th><th>Texto</th><th>Voz alta</th></tr></thead>
+        <tbody id="tbody-notas"></tbody>
+      </table>
+    </div>
+    <div id="notas-vacio" class="vacio">Sin notas libres registradas.</div>
+  </section>
+
+  <section id="s-datos">
+    <h2>Datos y entrega</h2>
+    <p class="mini">Exporte todo en JSON para respaldo, y un manifiesto en texto plano para el abogado. Ambos llevan fecha y huella SHA-256, y se generan aquí mismo, sin red.</p>
+    <div class="tarjeta">
+      <h3 style="margin-top:0">Estado del almacenamiento</h3>
+      <div id="almacen-estado" class="mini"></div>
+      <div id="datos-resumen" class="rejilla" style="margin-top:12px"></div>
+      <div class="derecha" style="justify-content:flex-start">
+        <button class="suave" id="b-json">Exportar todo en JSON</button>
+        <button class="suave" id="b-manifiesto">Exportar manifiesto para abogado</button>
+      </div>
+      <p class="mini" style="margin-top:12px">El JSON lleva la huella calculada sobre el campo <span class="mono">datos</span>. El manifiesto lleva la huella calculada sobre el texto entre sus marcas de inicio y fin. La huella no firma: solo permite detectar cambios.</p>
+    </div>
+    <div class="aviso">
+      <b>Antes de entregar:</b> exporte, conserve los originales con su propia huella, y entregue ambos. La app no sustituye al abogado ni al perito, y no afirma nada que no esté en los registros.
+    </div>
+    <div class="nota-firma">
+      CONSTA V2 · documento local. No afirma causas. No clasifica delitos como ciertos. No firma. No manda nada a internet.
+    </div>
+  </section>
+</main>
+
+<nav aria-label="Módulos">
+  <button data-tab="panel" class="on">Panel</button>
+  <button data-tab="patron">Patrón</button>
+  <button data-tab="cuerpo">Cuerpo y energía</button>
+  <button data-tab="custodia">Custodia</button>
+  <button data-tab="instrumentos">Instrumentos</button>
+  <button data-tab="delitos">Delitos</button>
+  <button data-tab="autoridades">Autoridades</button>
+  <button data-tab="notas">NOTAS</button>
+  <button data-tab="datos">Datos</button>
+</nav>
+
+<script>
+"use strict";
+
+var LLAVE = "consta_v2_estado";
+var VERSION_APP = 2;
+var CERO64 = "0000000000000000000000000000000000000000000000000000000000000000";
+var D = null;
+var EN_MEMORIA = false;
+var MOTOR_HUELLA = "WebCrypto (SHA-256)";
+var ESTADO_CADENA = { estado: "sin verificar", detalle: [], ts: "" };
+var INST_DIBUJADO = false;
+
+var ZONAS = [
+  { k: "cabeza", n: "Cabeza", tipo: "ellipse", cx: 100, cy: 41, rx: 23, ry: 28 },
+  { k: "cuello", n: "Cuello", tipo: "rect", x: 91, y: 67, w: 18, h: 16, r: 5 },
+  { k: "hombro-izq", n: "Hombro izquierdo", tipo: "ellipse", cx: 54, cy: 92, rx: 15, ry: 13 },
+  { k: "hombro-der", n: "Hombro derecho", tipo: "ellipse", cx: 146, cy: 92, rx: 15, ry: 13 },
+  { k: "pecho", n: "Pecho", tipo: "rect", x: 64, y: 82, w: 72, h: 62, r: 16 },
+  { k: "brazo-izq", n: "Brazo izquierdo", tipo: "rect", x: 36, y: 103, w: 19, h: 84, r: 9 },
+  { k: "brazo-der", n: "Brazo derecho", tipo: "rect", x: 145, y: 103, w: 19, h: 84, r: 9 },
+  { k: "mano-izq", n: "Mano izquierda", tipo: "ellipse", cx: 45, cy: 199, rx: 11, ry: 15 },
+  { k: "mano-der", n: "Mano derecha", tipo: "ellipse", cx: 155, cy: 199, rx: 11, ry: 15 },
+  { k: "abdomen", n: "Abdomen", tipo: "rect", x: 68, y: 148, w: 64, h: 56, r: 12 },
+  { k: "pelvis", n: "Pelvis", tipo: "rect", x: 66, y: 208, w: 68, h: 32, r: 11 },
+  { k: "pierna-izq", n: "Pierna izquierda", tipo: "rect", x: 73, y: 240, w: 24, h: 104, r: 11 },
+  { k: "pierna-der", n: "Pierna derecha", tipo: "rect", x: 103, y: 240, w: 24, h: 104, r: 11 },
+  { k: "pie-izq", n: "Pie izquierdo", tipo: "ellipse", cx: 85, cy: 354, rx: 14, ry: 9 },
+  { k: "pie-der", n: "Pie derecho", tipo: "ellipse", cx: 115, cy: 354, rx: 14, ry: 9 },
+  { k: "dedos-mano-izq", n: "Dedos de la mano izquierda", formas: [
+    { tipo: "rect", x: 34.5, y: 209, w: 2.6, h: 13, r: 1.3 },
+    { tipo: "rect", x: 39.1, y: 209, w: 2.6, h: 13, r: 1.3 },
+    { tipo: "rect", x: 43.7, y: 209, w: 2.6, h: 13, r: 1.3 },
+    { tipo: "rect", x: 48.3, y: 209, w: 2.6, h: 13, r: 1.3 },
+    { tipo: "rect", x: 52.9, y: 209, w: 2.6, h: 13, r: 1.3 }
+  ] },
+  { k: "dedos-mano-der", n: "Dedos de la mano derecha", formas: [
+    { tipo: "rect", x: 144.5, y: 209, w: 2.6, h: 13, r: 1.3 },
+    { tipo: "rect", x: 149.1, y: 209, w: 2.6, h: 13, r: 1.3 },
+    { tipo: "rect", x: 153.7, y: 209, w: 2.6, h: 13, r: 1.3 },
+    { tipo: "rect", x: 158.3, y: 209, w: 2.6, h: 13, r: 1.3 },
+    { tipo: "rect", x: 162.9, y: 209, w: 2.6, h: 13, r: 1.3 }
+  ] },
+  { k: "entre-dedos-mano-izq", n: "Entre los dedos de la mano izquierda", hueco: true, formas: [
+    { tipo: "rect", x: 37.1, y: 209, w: 2, h: 13, r: 0.8 },
+    { tipo: "rect", x: 41.7, y: 209, w: 2, h: 13, r: 0.8 },
+    { tipo: "rect", x: 46.3, y: 209, w: 2, h: 13, r: 0.8 },
+    { tipo: "rect", x: 50.9, y: 209, w: 2, h: 13, r: 0.8 }
+  ] },
+  { k: "entre-dedos-mano-der", n: "Entre los dedos de la mano derecha", hueco: true, formas: [
+    { tipo: "rect", x: 147.1, y: 209, w: 2, h: 13, r: 0.8 },
+    { tipo: "rect", x: 151.7, y: 209, w: 2, h: 13, r: 0.8 },
+    { tipo: "rect", x: 156.3, y: 209, w: 2, h: 13, r: 0.8 },
+    { tipo: "rect", x: 160.9, y: 209, w: 2, h: 13, r: 0.8 }
+  ] },
+  { k: "dedos-pie-izq", n: "Dedos del pie izquierdo", formas: [
+    { tipo: "rect", x: 73.9, y: 359, w: 3, h: 11, r: 1.5 },
+    { tipo: "rect", x: 78.7, y: 359, w: 3, h: 11, r: 1.5 },
+    { tipo: "rect", x: 83.5, y: 359, w: 3, h: 11, r: 1.5 },
+    { tipo: "rect", x: 88.3, y: 359, w: 3, h: 11, r: 1.5 },
+    { tipo: "rect", x: 93.1, y: 359, w: 3, h: 11, r: 1.5 }
+  ] },
+  { k: "dedos-pie-der", n: "Dedos del pie derecho", formas: [
+    { tipo: "rect", x: 103.9, y: 359, w: 3, h: 11, r: 1.5 },
+    { tipo: "rect", x: 108.7, y: 359, w: 3, h: 11, r: 1.5 },
+    { tipo: "rect", x: 113.5, y: 359, w: 3, h: 11, r: 1.5 },
+    { tipo: "rect", x: 118.3, y: 359, w: 3, h: 11, r: 1.5 },
+    { tipo: "rect", x: 123.1, y: 359, w: 3, h: 11, r: 1.5 }
+  ] },
+  { k: "entre-dedos-pie-izq", n: "Entre los dedos del pie izquierdo", hueco: true, formas: [
+    { tipo: "rect", x: 76.9, y: 359, w: 1.8, h: 11, r: 0.8 },
+    { tipo: "rect", x: 81.7, y: 359, w: 1.8, h: 11, r: 0.8 },
+    { tipo: "rect", x: 86.5, y: 359, w: 1.8, h: 11, r: 0.8 },
+    { tipo: "rect", x: 91.3, y: 359, w: 1.8, h: 11, r: 0.8 }
+  ] },
+  { k: "entre-dedos-pie-der", n: "Entre los dedos del pie derecho", hueco: true, formas: [
+    { tipo: "rect", x: 106.9, y: 359, w: 1.8, h: 11, r: 0.8 },
+    { tipo: "rect", x: 111.7, y: 359, w: 1.8, h: 11, r: 0.8 },
+    { tipo: "rect", x: 116.5, y: 359, w: 1.8, h: 11, r: 0.8 },
+    { tipo: "rect", x: 121.3, y: 359, w: 1.8, h: 11, r: 0.8 }
+  ] }
+];
+
+var NOTA_CUERPO = "Registra lo percibido y lo medido; no afirma la causa.";
+var TIPOS_CUERPO = [
+  {
+    k: "bateria", n: "Anomalía de batería",
+    desc: "Aparato, porcentaje antes y después, minutos y temperatura si se midió. Anote si cargaba o descargaba y si ya se había repetido.",
+    textoEtq: "Lo percibido y lo medido, con palabras propias",
+    campos: [
+      { k: "aparato", e: "Aparato", t: "text", ph: "Teléfono, laptop, reloj" },
+      { k: "pctAntes", e: "Porcentaje antes (%)", t: "number", min: 0, max: 100, step: 1 },
+      { k: "pctDespues", e: "Porcentaje después (%)", t: "number", min: 0, max: 100, step: 1 },
+      { k: "minutos", e: "Minutos transcurridos", t: "number", min: 0, step: 1 },
+      { k: "temperatura", e: "Temperatura medida (°C)", t: "number", step: 0.1, ph: "Vacío si no se midió" },
+      { k: "cargaba", e: "Estado del aparato", t: "select", opciones: ["No registrado", "Cargaba", "Descargaba", "Ni cargaba ni descargaba"] },
+      { k: "seRepite", e: "Se ha repetido antes", t: "check" }
+    ]
+  },
+  {
+    k: "linea", n: "Anomalía de línea eléctrica",
+    desc: "Voltaje medido, voltaje esperado, variación, duración e instrumento con su número de serie.",
+    textoEtq: "Lo percibido y lo medido, con palabras propias",
+    campos: [
+      { k: "voltajeMedido", e: "Voltaje medido (V)", t: "number", step: 0.01 },
+      { k: "voltajeEsperado", e: "Voltaje esperado (V)", t: "number", step: 0.01 },
+      { k: "variacion", e: "Variación (V)", t: "number", step: 0.01 },
+      { k: "duracion", e: "Duración (min)", t: "number", min: 0, step: 1 },
+      { k: "instrumento", e: "Instrumento", t: "text", ph: "Multímetro, registrador..." },
+      { k: "serie", e: "Serie del instrumento", t: "text", ph: "Número de serie" }
+    ]
+  },
+  {
+    k: "rf", n: "Emisión de radiofrecuencia",
+    desc: "Frecuencia en MHz, potencia en dBm, instrumento con su serie y distancia de la medición.",
+    textoEtq: "Lo percibido y lo medido, con palabras propias",
+    campos: [
+      { k: "frecuencia", e: "Frecuencia (MHz)", t: "number", step: 0.001 },
+      { k: "potencia", e: "Potencia (dBm)", t: "number", step: 0.1 },
+      { k: "instrumento", e: "Instrumento", t: "text", ph: "Analizador de espectro..." },
+      { k: "serie", e: "Serie del instrumento", t: "text", ph: "Número de serie" },
+      { k: "distancia", e: "Distancia", t: "text", ph: "Metros y referencia" }
+    ]
+  },
+  {
+    k: "liquido", n: "Líquido",
+    desc: "Qué se bebía, temperatura inicial, temperatura después, minutos y cómo se midió.",
+    textoEtq: "Lo percibido y lo medido, con palabras propias",
+    campos: [
+      { k: "bebida", e: "Qué se bebía", t: "text", ph: "Agua, café, refresco..." },
+      { k: "tempInicial", e: "Temperatura inicial (°C)", t: "number", step: 0.1 },
+      { k: "tempDespues", e: "Temperatura después (°C)", t: "number", step: 0.1 },
+      { k: "minutos", e: "Minutos transcurridos", t: "number", min: 0, step: 1 },
+      { k: "comoSeMidio", e: "Cómo se midió", t: "text", ph: "Termómetro, tacto, infrarrojo..." }
+    ]
+  },
+  {
+    k: "digestivo", n: "Síntoma digestivo",
+    desc: "Tipo, zona, duración y, si coincidió con un evento anterior, elíjalo de la lista. La lista no afirma relación.",
+    textoEtq: "Lo que se sintió y lo observado",
+    campos: [
+      { k: "tipoSintoma", e: "Tipo de síntoma", t: "text", ph: "Ardor, náusea, presión..." },
+      { k: "zona", e: "Zona", t: "text", ph: "Boca del estómago, abdomen bajo..." },
+      { k: "duracion", e: "Duración (min)", t: "number", min: 0, step: 1 },
+      { k: "eventoPrevio", e: "Coincidió con un evento anterior", t: "evento" }
+    ]
+  },
+  {
+    k: "calor", n: "Calor corporal",
+    desc: "Zona, temperatura de piel si se midió, profundidad aparente y lo que se sintió.",
+    textoEtq: "Lo que se sintió, con palabras propias",
+    campos: [
+      { k: "zona", e: "Zona del cuerpo", t: "zona" },
+      { k: "tempPiel", e: "Temperatura de piel (°C)", t: "number", step: 0.1, ph: "Vacío si no se midió" },
+      { k: "profundidad", e: "Profundidad aparente", t: "select", opciones: ["No se pudo determinar", "Superficial", "Media", "Profunda"] }
+    ]
+  }
+];
+
+function tipoCuerpo(k) {
+  return TIPOS_CUERPO.filter(function (x) { return x.k === k; })[0];
+}
+function nombreTipoCuerpo(k) {
+  var tp = tipoCuerpo(k);
+  return tp ? tp.n : (k || "sin tipo");
+}
+function tsCuerpo(r) {
+  var t = Date.parse((r.fecha || "") + "T" + (r.hora || "00:00"));
+  return isNaN(t) ? 0 : t;
+}
+function cuerpoOrdenado() {
+  return D.cuerpo.slice().sort(function (a, b) { return tsCuerpo(a) - tsCuerpo(b); });
+}
+
+function p2(n) { return ("0" + n).slice(-2); }
+function iso() { return new Date().toISOString(); }
+function hoyLocal() {
+  var d = new Date();
+  return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate());
+}
+function horaLocal() { var d = new Date(); return p2(d.getHours()) + ":" + p2(d.getMinutes()); }
+function id() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+function porId(x) { return document.getElementById(x); }
+function val(x) { var e = porId(x); return e ? e.value : ""; }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function fmtNumero(n, d) {
+  n = Number(n);
+  if (!isFinite(n)) return "—";
+  return n.toLocaleString("es-MX", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+}
+function fmtFecha(isoTxt) {
+  if (!isoTxt) return "—";
+  var soloFecha = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoTxt));
+  var d = soloFecha ? new Date(Number(soloFecha[1]), Number(soloFecha[2]) - 1, Number(soloFecha[3])) : new Date(isoTxt);
+  if (isNaN(d.getTime())) return String(isoTxt);
+  try { return d.toLocaleDateString("es-MX", { day: "2-digit", month: "short", year: "numeric" }); }
+  catch (e) { return d.toISOString().slice(0, 10); }
+}
+function fmtFechaHora(isoTxt) {
+  if (!isoTxt) return "—";
+  var d = new Date(isoTxt);
+  if (isNaN(d.getTime())) return String(isoTxt);
+  try { return d.toLocaleString("es-MX", { dateStyle: "medium", timeStyle: "short" }); }
+  catch (e) { return d.toISOString(); }
+}
+function fmtBytes(n) {
+  n = Number(n || 0);
+  if (n < 1024) return n + " B";
+  if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+  if (n < 1073741824) return (n / 1048576).toFixed(2) + " MB";
+  return (n / 1073741824).toFixed(2) + " GB";
+}
+function selloArchivo() {
+  var d = new Date();
+  return d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
+}
+function aviso(txt, tipo) {
+  var e = porId("estado");
+  if (!e) return;
+  e.style.display = "block";
+  if (tipo === "error") {
+    e.style.background = "rgba(51,27,27,.85)";
+    e.style.borderColor = "#7d4141";
+    e.textContent = "Atención: " + txt;
+  } else {
+    e.style.background = "rgba(22,48,42,.85)";
+    e.style.borderColor = "#2f6b57";
+    e.textContent = "Listo. " + txt;
+  }
+  try { e.scrollIntoView({ block: "nearest" }); } catch (err) {}
+}
+function descargar(nombre, contenido, mime) {
+  var blob = new Blob([contenido], { type: mime || "text/plain;charset=utf-8" });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = nombre;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 2500);
+}
+
+function instrumentosBase() {
+  return [
+    { id: "inst-multimetro", tipo: "Multímetro", marca: "PENDIENTE DE CONFIRMAR", modelo: "PENDIENTE DE CONFIRMAR", serie: "PENDIENTE DE CONFIRMAR", calibracion: "PENDIENTE DE CONFIRMAR", usuario: "", foto: "", sirve: "Voltaje, continuidad y fugas. Sirve para documentar variaciones eléctricas en el lugar donde se registra el fenómeno." },
+    { id: "inst-campo", tipo: "Medidor de campo electromagnético", marca: "PENDIENTE DE CONFIRMAR", modelo: "PENDIENTE DE CONFIRMAR", serie: "PENDIENTE DE CONFIRMAR", calibracion: "PENDIENTE DE CONFIRMAR", usuario: "", foto: "", sirve: "Baja frecuencia. Sirve para descartar o documentar fuentes cercanas." },
+    { id: "inst-tinysa", tipo: "Analizador de espectro TinySA Ultra Plus", marca: "PENDIENTE DE CONFIRMAR", modelo: "PENDIENTE DE CONFIRMAR", serie: "PENDIENTE DE CONFIRMAR", calibracion: "PENDIENTE DE CONFIRMAR", usuario: "", foto: "", sirve: "Radiofrecuencia. Sirve para ver si hay emisiones en la banda que se sospecha, y con qué intensidad." },
+    { id: "inst-termica", tipo: "Cámara térmica", marca: "PENDIENTE DE CONFIRMAR", modelo: "PENDIENTE DE CONFIRMAR", serie: "PENDIENTE DE CONFIRMAR", calibracion: "PENDIENTE DE CONFIRMAR", usuario: "", foto: "", sirve: "Temperatura de piel y de superficies. Sirve para documentar cambios medibles en el cuerpo y en el entorno." },
+    { id: "inst-marcaagua", tipo: "Cámara con marca de agua", marca: "PENDIENTE DE CONFIRMAR", modelo: "PENDIENTE DE CONFIRMAR", serie: "PENDIENTE DE CONFIRMAR", calibracion: "PENDIENTE DE CONFIRMAR", usuario: "", foto: "", sirve: "Fecha y hora incrustadas, video sin cortes. Sirve para registro audiovisual continuo y verificable." },
+    { id: "inst-grabadora", tipo: "Grabadora de audio", marca: "PENDIENTE DE CONFIRMAR", modelo: "PENDIENTE DE CONFIRMAR", serie: "PENDIENTE DE CONFIRMAR", calibracion: "PENDIENTE DE CONFIRMAR", usuario: "", foto: "", sirve: "Control de nivel y respaldo. Sirve para capturar audio con copia de respaldo." },
+    { id: "inst-energia", tipo: "Medidor de calidad de energía", marca: "PENDIENTE DE CONFIRMAR", modelo: "PENDIENTE DE CONFIRMAR", serie: "PENDIENTE DE CONFIRMAR", calibracion: "PENDIENTE DE CONFIRMAR", usuario: "", foto: "", sirve: "Registrador de eventos. Sirve para documentar eventos eléctricos y su hora." },
+    { id: "inst-termometro", tipo: "Termómetro de contacto y humedad", marca: "PENDIENTE DE CONFIRMAR", modelo: "PENDIENTE DE CONFIRMAR", serie: "PENDIENTE DE CONFIRMAR", calibracion: "PENDIENTE DE CONFIRMAR", usuario: "", foto: "", sirve: "Temperatura y humedad. Sirve para documentar las condiciones del entorno en que se registra el hecho." },
+    { id: "inst-sonometro", tipo: "Sonómetro", marca: "PENDIENTE DE CONFIRMAR", modelo: "PENDIENTE DE CONFIRMAR", serie: "PENDIENTE DE CONFIRMAR", calibracion: "PENDIENTE DE CONFIRMAR", usuario: "", foto: "", sirve: "Nivel de ruido. Sirve para medir y fechar el ruido en el lugar del hecho." }
+  ];
+}
+
+function delitosBase() {
+  function el(id, descripcion, cobertura, nota) {
+    return { id: id, descripcion: descripcion, obligatorio: true, cobertura: cobertura, nota: nota || "" };
+  }
+  return [
+    { id: "del-acoso", nombre: "Acoso", ley: "PENDIENTE DE CONFIRMAR", articulo: "PENDIENTE DE CONFIRMAR", texto: "PENDIENTE DE CONFIRMAR", pena: "PENDIENTE DE CONFIRMAR", elementos: [
+      el("acoso-1", "Conducta o actos reiterados en el tiempo.", "cubre", "El registro de patrones documenta repetición fechada; no prueba por sí solo la conducta."),
+      el("acoso-2", "Identificación de la persona a quien se atribuye la conducta.", "falta", ""),
+      el("acoso-3", "Contexto o relación entre las partes.", "falta", ""),
+      el("acoso-4", "Afectación documentada (médica, psicológica o de otra índole).", "falta", ""),
+      el("acoso-5", "Medio en que ocurrió (presencial, telefónico, digital).", "parcial", "Los registros pueden fechar el medio; falta corroboración.")
+    ] },
+    { id: "del-intimidacion", nombre: "Intimidación", ley: "PENDIENTE DE CONFIRMAR", articulo: "PENDIENTE DE CONFIRMAR", texto: "PENDIENTE DE CONFIRMAR", pena: "PENDIENTE DE CONFIRMAR", elementos: [
+      el("intimidacion-1", "Acto, amenaza o manifestación dirigida a causar temor.", "falta", ""),
+      el("intimidacion-2", "Temor o afectación en quien lo recibe.", "falta", ""),
+      el("intimidacion-3", "Capacidad o contexto para producir el efecto.", "falta", ""),
+      el("intimidacion-4", "Registro fechado del hecho.", "cubre", "El registro fechado aporta al elemento; no lo acredita por completo.")
+    ] },
+    { id: "del-robo", nombre: "Robo", ley: "PENDIENTE DE CONFIRMAR", articulo: "PENDIENTE DE CONFIRMAR", texto: "PENDIENTE DE CONFIRMAR", pena: "PENDIENTE DE CONFIRMAR", elementos: [
+      el("robo-1", "Apoderamiento de una cosa.", "falta", ""),
+      el("robo-2", "Que la cosa sea ajena.", "falta", ""),
+      el("robo-3", "Sin consentimiento del titular.", "falta", ""),
+      el("robo-4", "Ánimo de dominio.", "falta", ""),
+      el("robo-5", "Medio comisivo (violencia, engaño, descuido).", "falta", "")
+    ] },
+    { id: "del-lesiones", nombre: "Lesiones", ley: "PENDIENTE DE CONFIRMAR", articulo: "PENDIENTE DE CONFIRMAR", texto: "PENDIENTE DE CONFIRMAR", pena: "PENDIENTE DE CONFIRMAR", elementos: [
+      el("lesiones-1", "Alteración o daño a la salud documentado.", "falta", ""),
+      el("lesiones-2", "Nexo entre el hecho y la alteración.", "falta", ""),
+      el("lesiones-3", "Mecanismo o instrumento involucrado.", "parcial", "El catálogo de instrumentos puede identificar el mecanismo; falta dictamen."),
+      el("lesiones-4", "Gravedad y tiempo de sanación (dictamen).", "falta", "")
+    ] },
+    { id: "del-abuso", nombre: "Abuso de autoridad", ley: "PENDIENTE DE CONFIRMAR", articulo: "PENDIENTE DE CONFIRMAR", texto: "PENDIENTE DE CONFIRMAR", pena: "PENDIENTE DE CONFIRMAR", elementos: [
+      el("abuso-1", "Calidad de servidor público o persona con funciones de autoridad.", "falta", ""),
+      el("abuso-2", "Ejercicio u ocasión del cargo.", "falta", ""),
+      el("abuso-3", "Acto u omisión arbitrario.", "parcial", "El historial de comunicaciones puede fechar la omisión; falta la calificación."),
+      el("abuso-4", "Afectación a derechos o bienes.", "falta", "")
+    ] },
+    { id: "del-obstruccion", nombre: "Obstrucción de la justicia", ley: "PENDIENTE DE CONFIRMAR", articulo: "PENDIENTE DE CONFIRMAR", texto: "PENDIENTE DE CONFIRMAR", pena: "PENDIENTE DE CONFIRMAR", elementos: [
+      el("obstruccion-1", "Acto dirigido a impedir, entorpecer o desviar una investigación o proceso.", "falta", ""),
+      el("obstruccion-2", "Conocimiento de la existencia de la investigación o proceso.", "falta", ""),
+      el("obstruccion-3", "Medio empleado.", "falta", ""),
+      el("obstruccion-4", "Resultado o intento documentado.", "falta", "")
+    ] }
+  ];
+}
+
+function nuevo() {
+  return {
+    version: VERSION_APP,
+    creado: iso(),
+    patrones: [],
+    cuerpo: [],
+    custodia: [],
+    instrumentos: instrumentosBase(),
+    delitos: delitosBase(),
+    autoridades: [],
+    comunicaciones: [],
+    hipotesis: [],
+    notasLibres: [],
+    meta: {}
+  };
+}
+
+function normalizar() {
+  if (!D || typeof D !== "object") D = nuevo();
+  ["patrones", "cuerpo", "custodia", "autoridades", "comunicaciones", "hipotesis", "notasLibres"].forEach(function (k) {
+    if (!Array.isArray(D[k])) D[k] = [];
+  });
+  if (!Array.isArray(D.instrumentos) || !D.instrumentos.length) D.instrumentos = instrumentosBase();
+  if (!Array.isArray(D.delitos) || !D.delitos.length) D.delitos = delitosBase();
+  D.delitos.forEach(function (del) {
+    if (!Array.isArray(del.elementos)) del.elementos = [];
+    del.elementos.forEach(function (el) {
+      if (!el.cobertura || ["cubre", "parcial", "falta"].indexOf(el.cobertura) < 0) el.cobertura = "falta";
+    });
+  });
+  if (!D.meta || typeof D.meta !== "object") D.meta = {};
+  D.version = VERSION_APP;
+}
+
+function cargar() {
+  var raw = null;
+  try { raw = localStorage.getItem(LLAVE); }
+  catch (e) { EN_MEMORIA = true; }
+  if (raw) {
+    try { D = JSON.parse(raw); }
+    catch (e) { D = null; aviso("El almacenamiento local no se pudo leer. Se empieza un libro nuevo; no se sobrescribe nada hasta que guarde.", "error"); }
+  }
+  if (!D || D.version !== VERSION_APP) D = nuevo();
+  normalizar();
+}
+
+function guardar() {
+  var guardado = false;
+  try {
+    localStorage.setItem(LLAVE, JSON.stringify(D));
+    guardado = true;
+  } catch (e) {
+    EN_MEMORIA = true;
+  }
+  return guardado;
+}
+
+function sha256ConRespaldo(bytes) {
+  var K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+  var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+  var l = bytes.length;
+  var total = ((l + 9 + 63) >> 6) << 6;
+  var m = new Uint8Array(total);
+  m.set(bytes);
+  m[l] = 0x80;
+  var dv = new DataView(m.buffer);
+  dv.setUint32(total - 8, Math.floor(l / 536870912), false);
+  dv.setUint32(total - 4, (l * 8) >>> 0, false);
+  var w = new Array(64);
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+  for (var off = 0; off < total; off += 64) {
+    for (var t = 0; t < 16; t++) w[t] = dv.getUint32(off + t * 4, false);
+    for (t = 16; t < 64; t++) {
+      var s0 = (rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3)) | 0;
+      var s1 = (rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10)) | 0;
+      w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+    }
+    var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for (t = 0; t < 64; t++) {
+      var S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) | 0;
+      var ch = ((e & f) ^ ((~e) & g)) | 0;
+      var t1 = (h + S1 + ch + K[t] + w[t]) | 0;
+      var S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) | 0;
+      var maj = ((a & b) ^ (a & c) ^ (b & c)) | 0;
+      var t2 = (S0 + maj) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+    H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+  }
+  var hex = "";
+  for (var i = 0; i < 8; i++) hex += ("00000000" + (H[i] >>> 0).toString(16)).slice(-8);
+  return hex;
+}
+
+function utf8Bytes(txt) {
+  if (window.TextEncoder) return new TextEncoder().encode(txt);
+  var out = [];
+  for (var i = 0; i < txt.length; i++) {
+    var c = txt.charCodeAt(i);
+    if (c < 128) out.push(c);
+    else if (c < 2048) out.push(192 | (c >> 6), 128 | (c & 63));
+    else out.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63));
+  }
+  return new Uint8Array(out);
+}
+
+function bytesAHex(buf) {
+  var b = new Uint8Array(buf), s = "";
+  for (var i = 0; i < b.length; i++) s += ("0" + b[i].toString(16)).slice(-2);
+  return s;
+}
+
+async function sha256Hex(entrada) {
+  var bytes = typeof entrada === "string" ? utf8Bytes(entrada) : (entrada instanceof Uint8Array ? entrada : new Uint8Array(entrada));
+  if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest) {
+    try {
+      var buf = await window.crypto.subtle.digest("SHA-256", bytes);
+      return { hex: bytesAHex(buf), motor: "WebCrypto" };
+    } catch (e) {}
+  }
+  return { hex: sha256ConRespaldo(bytes), motor: "JS de respaldo" };
+}
+
+function svgSilueta(modo) {
+  var cuenta = {}, max = 0;
+  D.patrones.forEach(function (p) {
+    cuenta[p.zona] = (cuenta[p.zona] || 0) + 1;
+    if (cuenta[p.zona] > max) max = cuenta[p.zona];
+  });
+  var elegida = modo === "form" ? val("p-zona") : "";
+  var piezas = ZONAS.map(function (z) {
+    var n = cuenta[z.k] || 0;
+    var ratio = max > 0 ? n / max : 0;
+    var fill = n > 0 ? "hsl(" + Math.round(205 - 190 * ratio) + ",46%," + Math.round(30 + 16 * ratio) + "%)" : "";
+    var etiqueta = z.n + (n > 0 ? ", " + n + (n === 1 ? " registro" : " registros") : ", sin registros");
+    var attrs = 'class="zona' + (z.hueco ? " hueco" : "") + (elegida === z.k ? " sel" : "") + '"';
+    if (modo === "form") attrs += ' data-zona="' + z.k + '" role="button" tabindex="0" aria-label="' + esc(etiqueta) + '"';
+    if (fill) attrs += ' style="fill:' + fill + '"';
+    function formaHtml(f) {
+      return f.tipo === "ellipse"
+        ? '<ellipse cx="' + f.cx + '" cy="' + f.cy + '" rx="' + f.rx + '" ry="' + f.ry + '"/>'
+        : '<rect x="' + f.x + '" y="' + f.y + '" width="' + f.w + '" height="' + f.h + '" rx="' + f.r + '"/>';
+    }
+    var forma = z.formas
+      ? z.formas.map(formaHtml).join("")
+      : formaHtml(z);
+    return "<g " + attrs + '><title>' + esc(etiqueta) + "</title>" + forma + "</g>";
+  }).join("");
+  return '<svg class="silueta" viewBox="0 0 200 400" role="' + (modo === "form" ? "group" : "img") + '" aria-label="Silueta humana con zonas del cuerpo">' + piezas + "</svg>";
+}
+
+function contarZonas() {
+  var c = {};
+  D.patrones.forEach(function (p) { c[p.zona] = (c[p.zona] || 0) + 1; });
+  return c;
+}
+
+function tsPatron(p) {
+  var t = Date.parse((p.fecha || "") + "T" + (p.hora || "00:00"));
+  return isNaN(t) ? 0 : t;
+}
+
+function patronesOrdenados() {
+  return D.patrones.slice().sort(function (a, b) { return tsPatron(a) - tsPatron(b); });
+}
+
+function mediana(arr) {
+  if (!arr.length) return NaN;
+  var s = arr.slice().sort(function (a, b) { return a - b; });
+  var m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+
+function cadenciaPatrones(ps) {
+  var orden = ps.slice().sort(function (a, b) { return tsPatron(a) - tsPatron(b); });
+  var dif = [];
+  for (var i = 1; i < orden.length; i++) {
+    var d = (tsPatron(orden[i]) - tsPatron(orden[i - 1])) / 86400000;
+    if (d >= 0) dif.push(d);
+  }
+  if (!dif.length) return { prom: NaN, med: NaN, texto: "un solo registro" };
+  var prom = dif.reduce(function (a, b) { return a + b; }, 0) / dif.length;
+  var med = mediana(dif);
+  function texto(dias) {
+    if (!isFinite(dias)) return "—";
+    if (dias < 1 / 24) return "menos de una hora";
+    if (dias < 1) return "cada " + Math.max(1, Math.round(dias * 24)) + " h";
+    return "cada " + (dias < 10 ? dias.toFixed(1) : Math.round(dias)) + " días";
+  }
+  return { prom: prom, med: med, texto: texto(prom) + " (mediana " + (isFinite(med) ? (med < 1 ? Math.max(1, Math.round(med * 24)) + " h" : (med < 10 ? med.toFixed(1) : Math.round(med)) + " días") : "—") + ")" };
+}
+
+function promedioIntensidad(ps) {
+  if (!ps.length) return NaN;
+  return ps.reduce(function (a, p) { return a + Number(p.intensidad || 0); }, 0) / ps.length;
+}
+
+function tendenciaPatrones(ps) {
+  var o = ps.slice().sort(function (a, b) { return tsPatron(a) - tsPatron(b); });
+  if (o.length < 2) return { texto: "—", detalle: "Hacen falta al menos dos registros" };
+  var mitad = Math.ceil(o.length / 2);
+  var a = promedioIntensidad(o.slice(0, mitad));
+  var b = promedioIntensidad(o.slice(mitad));
+  var delta = b - a;
+  var texto = Math.abs(delta) < 0.5 ? "Estable" : (delta > 0 ? "Sube" : "Baja");
+  return { texto: texto, detalle: (delta >= 0 ? "+" : "") + delta.toFixed(1) + " entre la primera y la segunda mitad" };
+}
+
+function bloquesHorarios(ps) {
+  var defs = [
+    { n: "Madrugada", r: "00–05", min: 0, max: 5 },
+    { n: "Mañana", r: "06–11", min: 6, max: 11 },
+    { n: "Tarde", r: "12–17", min: 12, max: 17 },
+    { n: "Noche", r: "18–23", min: 18, max: 23 }
+  ];
+  defs.forEach(function (b) { b.c = 0; });
+  ps.forEach(function (p) {
+    var h = parseInt(String(p.hora || "0:00").split(":")[0], 10);
+    if (!isFinite(h)) return;
+    for (var i = 0; i < defs.length; i++) {
+      if (h >= defs[i].min && h <= defs[i].max) { defs[i].c++; break; }
+    }
+  });
+  return defs;
+}
+
+function etiquetaPatron(p) {
+  return fmtFecha(p.fecha) + " " + (p.hora || "") + " · " + (p.zona || "sin zona") + " · " + (p.intensidad || "?") + "/10";
+}
+
+function addPatron() {
+  var fecha = val("p-fecha") || hoyLocal();
+  var hora = val("p-hora") || horaLocal();
+  var lugar = val("p-lugar").trim();
+  var dur = Math.max(0, Math.min(10080, Number(val("p-dur") || 0)));
+  var intensidad = Math.max(1, Math.min(10, Number(val("p-int") || 5)));
+  var zona = val("p-zona");
+  var texto = val("p-texto").trim();
+  if (!zona) { aviso("Hace falta elegir una zona del cuerpo en la silueta o en la lista.", "error"); return; }
+  if (!texto) { aviso("Hace falta escribir lo que se sintió, con palabras propias.", "error"); return; }
+  var repite = porId("p-repite") ? porId("p-repite").checked : false;
+  D.patrones.push({
+    id: id(), fecha: fecha, hora: hora, lugar: lugar, duracion: dur,
+    intensidad: intensidad, zona: zona, texto: texto, repite: repite,
+    repiteCon: repite ? val("p-repite-con") : "", creado: iso()
+  });
+  guardar();
+  if (porId("p-texto")) porId("p-texto").value = "";
+  if (porId("p-repite")) porId("p-repite").checked = false;
+  if (porId("p-repite-con")) { porId("p-repite-con").value = ""; porId("p-repite-con").disabled = true; }
+  renderPatron();
+  renderPanel();
+  aviso("El registro quedó guardado con fecha " + fecha + " y hora " + hora + ". Revisar la serie no afirma ninguna causa.");
+}
+
+function renderPatron() {
+  if (!porId("svg-form")) return;
+  var sel = porId("p-zona");
+  if (sel && !sel.options.length) {
+    sel.innerHTML = '<option value="">Elija una zona</option>' + ZONAS.map(function (z) {
+      return '<option value="' + z.k + '">' + esc(z.n) + "</option>";
+    }).join("");
+  }
+  if (porId("p-fecha") && !porId("p-fecha").value) porId("p-fecha").value = hoyLocal();
+  if (porId("p-hora") && !porId("p-hora").value) porId("p-hora").value = horaLocal();
+  porId("svg-form").innerHTML = svgSilueta("form");
+
+  var ps = patronesOrdenados();
+  var reps = ps.filter(function (p) { return p.repite; }).length;
+  var cad = cadenciaPatrones(ps);
+  var prom = promedioIntensidad(ps);
+  var tend = tendenciaPatrones(ps);
+  var durs = ps.filter(function (p) { return Number(p.duracion) > 0; }).map(function (p) { return Number(p.duracion); });
+  var durProm = durs.length ? durs.reduce(function (a, b) { return a + b; }, 0) / durs.length : NaN;
+
+  porId("serie-total").textContent = ps.length;
+  porId("serie-cadencia").textContent = cad.texto;
+  porId("serie-promedio").textContent = isFinite(prom) ? prom.toFixed(1) + " / 10" : "—";
+  porId("serie-tendencia").textContent = tend.texto;
+  porId("serie-tendencia").title = tend.detalle;
+  porId("serie-repite").textContent = reps + " de " + ps.length;
+  porId("serie-dur").textContent = isFinite(durProm) ? (durProm >= 60 ? (durProm / 60).toFixed(1) + " h" : Math.round(durProm) + " min") : "—";
+
+  porId("svg-mapa").innerHTML = svgSilueta("mapa");
+  var cuenta = contarZonas();
+  var items = ZONAS.map(function (z) { return { n: z.n, c: cuenta[z.k] || 0 }; })
+    .filter(function (x) { return x.c > 0; })
+    .sort(function (a, b) { return b.c - a.c; });
+  porId("leyenda-zonas").innerHTML = items.length
+    ? items.map(function (x) { return '<span class="item"><b>' + esc(x.n) + "</b> " + x.c + "</span>"; }).join("")
+    : '<span class="item">Sin zonas marcadas</span>';
+  if (items.length) {
+    var pct = Math.round(items[0].c / ps.length * 100);
+    porId("mapa-resumen").textContent = "Zona con más registros: " + items[0].n + " (" + items[0].c + " de " + ps.length + ", " + pct + " %). No implica causa.";
+  } else {
+    porId("mapa-resumen").textContent = "Sin registros todavía.";
+  }
+
+  var bloques = bloquesHorarios(ps);
+  var maxB = Math.max(1, bloques.reduce(function (a, b) { return Math.max(a, b.c); }, 0));
+  porId("horas-bloques").innerHTML = bloques.map(function (b) {
+    var pct = Math.round(b.c / maxB * 100);
+    return '<div class="barra"><span>' + esc(b.n) + " · " + b.r + '</span><span class="pista"><span class="relleno" style="width:' + pct + '%"></span></span><span class="cuenta">' + b.c + "</span></div>";
+  }).join("");
+
+  var tbody = porId("tbody-patrones");
+  tbody.innerHTML = ps.slice().reverse().map(function (p) {
+    return "<tr><td>" + esc(fmtFecha(p.fecha)) + "</td><td>" + esc(p.hora) + "</td><td>" + esc(p.lugar || "—") +
+      '</td><td class="mono">' + esc(p.duracion || 0) + "</td><td>" + esc(p.intensidad) + "</td><td>" + esc(nombreZona(p.zona)) +
+      "</td><td>" + (p.repite ? '<span class="et et-warn">Sí</span>' : '<span class="et et-pend">No</span>') +
+      '</td><td class="celda-texto">' + esc(p.texto) + "</td></tr>";
+  }).join("");
+  porId("patron-vacio").style.display = ps.length ? "none" : "block";
+
+  if (porId("p-repite-con")) {
+    var rc = porId("p-repite-con");
+    var actual = rc.value;
+    var anteriores = ps;
+    rc.innerHTML = anteriores.length
+      ? '<option value="">Sin registro anterior elegido</option>' + anteriores.map(function (p) {
+          return '<option value="' + esc(p.id) + '">' + esc(etiquetaPatron(p)) + "</option>";
+        }).join("")
+      : '<option value="">No hay registros anteriores</option>';
+    if (actual) rc.value = actual;
+    rc.disabled = anteriores.length === 0 || !(porId("p-repite") && porId("p-repite").checked);
+  }
+}
+
+function nombreZona(k) {
+  var z = ZONAS.filter(function (x) { return x.k === k; })[0];
+  return z ? z.n : (k || "sin zona");
+}
+
+function campoCuerpoHtml(tp, c) {
+  var idc = "cye-" + tp.k + "-" + c.k;
+  var lab = '<label for="' + idc + '">' + esc(c.e) + "</label>";
+  if (c.t === "check") {
+    return '<div><label for="' + idc + '" style="margin-top:12px"><input id="' + idc + '" type="checkbox"> ' + esc(c.e) + "</label></div>";
+  }
+  if (c.t === "select") {
+    return "<div>" + lab + '<select id="' + idc + '">' + (c.opciones || []).map(function (o) {
+      return '<option value="' + esc(o) + '">' + esc(o) + "</option>";
+    }).join("") + "</select></div>";
+  }
+  if (c.t === "zona") {
+    return "<div>" + lab + '<select id="' + idc + '"><option value="">Elija una zona</option>' + ZONAS.map(function (z) {
+      return '<option value="' + esc(z.k) + '">' + esc(z.n) + "</option>";
+    }).join("") + "</select></div>";
+  }
+  if (c.t === "evento") {
+    return "<div>" + lab + '<select id="' + idc + '"></select></div>';
+  }
+  var attrs = ' type="' + (c.t === "number" ? "number" : "text") + '"';
+  if (c.t === "number") {
+    if (c.min != null) attrs += ' min="' + c.min + '"';
+    if (c.max != null) attrs += ' max="' + c.max + '"';
+    if (c.step != null) attrs += ' step="' + c.step + '"';
+  }
+  if (c.ph) attrs += ' placeholder="' + esc(c.ph) + '"';
+  return "<div>" + lab + '<input id="' + idc + '"' + attrs + ' autocomplete="off"></div>';
+}
+
+function construirFormulariosCuerpo() {
+  var cont = porId("formularios-cuerpo");
+  if (!cont || cont.childElementCount) return;
+  cont.innerHTML = TIPOS_CUERPO.map(function (tp) {
+    return '<details class="ficha">' +
+      '<summary><span class="titulo">' + esc(tp.n) + '</span><span class="et et-neu" id="cuenta-cye-' + tp.k + '">0</span></summary>' +
+      '<div class="cuerpo">' +
+        '<p class="mini">' + esc(tp.desc) + "</p>" +
+        '<div class="fila">' +
+          '<div><label for="cye-' + tp.k + '-fecha">Fecha</label><input id="cye-' + tp.k + '-fecha" type="date"></div>' +
+          '<div><label for="cye-' + tp.k + '-hora">Hora</label><input id="cye-' + tp.k + '-hora" type="time"></div>' +
+        "</div>" +
+        '<div class="fila">' +
+          '<div><label for="cye-' + tp.k + '-lugar">Lugar</label><input id="cye-' + tp.k + '-lugar" type="text" autocomplete="off" placeholder="Cuarto, casa, trabajo, calle"></div>' +
+          '<div><label for="cye-' + tp.k + '-int">Intensidad, de 1 a 10</label><input id="cye-' + tp.k + '-int" type="range" min="1" max="10" step="1" value="5" aria-valuetext="5 de 10"><div class="mini" id="cye-' + tp.k + '-int-val" style="margin-top:2px">5 de 10</div></div>' +
+        "</div>" +
+        '<div class="fila">' + tp.campos.map(function (c) { return campoCuerpoHtml(tp, c); }).join("") + "</div>" +
+        '<label for="cye-' + tp.k + '-texto">' + esc(tp.textoEtq) + "</label>" +
+        '<textarea id="cye-' + tp.k + '-texto" placeholder="Solo lo percibido y lo observado. Sin causa, sin diagnóstico, sin adjetivos."></textarea>' +
+        '<label for="cye-' + tp.k + '-notas">Notas <span class="op">(opcional)</span></label>' +
+        '<textarea id="cye-' + tp.k + '-notas" placeholder="Contexto, dudas o lo que falta medir en este registro."></textarea>' +
+        '<p class="mini" style="margin-top:8px"><b>Nota:</b> ' + esc(NOTA_CUERPO) + "</p>" +
+        '<button class="accion" data-guardar-cuerpo="' + tp.k + '">Guardar ' + esc(tp.n.toLowerCase()) + "</button>" +
+        "<h3>Registros de " + esc(tp.n.toLowerCase()) + "</h3>" +
+        '<div class="tabla-scroll"><table><thead><tr><th>Fecha</th><th>Hora</th><th>Lugar</th><th>Int.</th><th>Lo medido y observado</th><th>Texto</th><th>Notas</th></tr></thead><tbody id="tbody-cye-' + tp.k + '"></tbody></table></div>' +
+        '<div id="vacio-cye-' + tp.k + '" class="vacio">Sin registros de este tipo.</div>' +
+      "</div>" +
+    "</details>";
+  }).join("");
+}
+
+function eventosPreviosCuerpo() {
+  var out = [];
+  D.patrones.forEach(function (p) {
+    out.push({ id: p.id, ts: tsPatron(p), texto: "Patrón · " + etiquetaPatron(p) });
+  });
+  D.cuerpo.forEach(function (r) {
+    out.push({
+      id: r.id, ts: tsCuerpo(r),
+      texto: nombreTipoCuerpo(r.tipo) + " · " + (r.fecha || "sin fecha") + " " + (r.hora || "") + " · " + (r.lugar || "sin lugar")
+    });
+  });
+  out.sort(function (a, b) { return b.ts - a.ts; });
+  return out;
+}
+
+function resumenCamposCuerpo(tp, r) {
+  var partes = [];
+  tp.campos.forEach(function (c) {
+    var v = r[c.k];
+    if (c.t === "check") { partes.push(c.e + ": " + (v ? "sí" : "no")); return; }
+    if (v === "" || v == null) return;
+    if (c.t === "select" && v === "No registrado") return;
+    if (c.t === "zona") v = nombreZona(v);
+    if (c.t === "evento") v = r.eventoPrevioTexto || v;
+    partes.push(c.e + ": " + v);
+  });
+  return partes.join(" · ") || "Sin datos de medición";
+}
+
+function camposManifiestoCuerpo(tp, r) {
+  return tp.campos.map(function (c) {
+    var v;
+    if (c.t === "check") v = r[c.k] ? "sí" : "no";
+    else if (c.t === "zona") v = r[c.k] ? nombreZona(r[c.k]) : "";
+    else if (c.t === "evento") v = r[c.k] ? (r.eventoPrevioTexto || r[c.k]) : "";
+    else v = r[c.k] == null ? "" : r[c.k];
+    return c.e + ": " + (String(v).trim() ? unaLinea(v) : "no registrado");
+  }).join(" | ");
+}
+
+function graficaCuerpoDatos() {
+  var mapa = {}, fechas = [];
+  D.cuerpo.forEach(function (r) {
+    var f = r.fecha || "sin fecha";
+    if (!mapa[f]) { mapa[f] = { f: f, total: 0, porTipo: {} }; fechas.push(f); }
+    mapa[f].total++;
+    mapa[f].porTipo[r.tipo] = (mapa[f].porTipo[r.tipo] || 0) + 1;
+  });
+  fechas.sort();
+  return { fechas: fechas, mapa: mapa };
+}
+
+function renderGraficaCuerpo() {
+  var cont = porId("grafica-cuerpo");
+  if (!cont) return;
+  var datos = graficaCuerpoDatos();
+  var max = 1;
+  datos.fechas.forEach(function (f) { max = Math.max(max, datos.mapa[f].total); });
+  cont.innerHTML = datos.fechas.length ? datos.fechas.map(function (f) {
+    var d = datos.mapa[f];
+    var desg = TIPOS_CUERPO.filter(function (tp) { return d.porTipo[tp.k]; }).map(function (tp) {
+      return tp.n + ": " + d.porTipo[tp.k];
+    }).join(" · ");
+    var pct = Math.round(d.total / max * 100);
+    return '<div class="barra" title="' + esc(f + " · " + d.total + " registro(s)" + (desg ? " · " + desg : "")) + '"><span>' + esc(fmtFecha(f)) +
+      '</span><span class="pista"><span class="relleno" style="width:' + pct + '%"></span></span><span class="cuenta">' + d.total + "</span></div>";
+  }).join("") : '<p class="mini">Sin registros todavía.</p>';
+  var res = porId("grafica-cuerpo-resumen");
+  if (res) {
+    res.textContent = D.cuerpo.length
+      ? D.cuerpo.length + " registro(s) en " + datos.fechas.length + " fecha(s). Solo cuenta por fecha; no implica causa ni relación."
+      : "Aún no hay registros de cuerpo y energía.";
+  }
+}
+
+function renderCuerpo() {
+  if (!porId("formularios-cuerpo")) return;
+  construirFormulariosCuerpo();
+  TIPOS_CUERPO.forEach(function (tp) {
+    var f = porId("cye-" + tp.k + "-fecha");
+    var h = porId("cye-" + tp.k + "-hora");
+    if (f && !f.value) f.value = hoyLocal();
+    if (h && !h.value) h.value = horaLocal();
+    var rs = cuerpoOrdenado().filter(function (r) { return r.tipo === tp.k; }).reverse();
+    var cuenta = porId("cuenta-cye-" + tp.k);
+    if (cuenta) cuenta.textContent = rs.length;
+    var tb = porId("tbody-cye-" + tp.k);
+    if (tb) {
+      tb.innerHTML = rs.map(function (r) {
+        return "<tr><td>" + esc(fmtFecha(r.fecha)) + "</td><td>" + esc(r.hora) + "</td><td>" + esc(r.lugar || "—") +
+          '</td><td class="mono">' + esc(r.intensidad) + '</td><td class="celda-corta">' + esc(resumenCamposCuerpo(tp, r)) +
+          '</td><td class="celda-texto">' + esc(r.texto || "—") +
+          '</td><td class="celda-corta">' + esc(r.notas || "—") + "</td></tr>";
+      }).join("");
+    }
+    var vac = porId("vacio-cye-" + tp.k);
+    if (vac) vac.style.display = rs.length ? "none" : "block";
+  });
+  var selEv = porId("cye-digestivo-eventoPrevio");
+  if (selEv) {
+    var actual = selEv.value;
+    var evs = eventosPreviosCuerpo();
+    selEv.innerHTML = '<option value="">Sin evento anterior identificado</option>' + evs.map(function (e) {
+      return '<option value="' + esc(e.id) + '">' + esc(e.texto) + "</option>";
+    }).join("");
+    if (actual) selEv.value = actual;
+  }
+  renderGraficaCuerpo();
+}
+
+function limpiarFormularioCuerpo(tp) {
+  tp.campos.forEach(function (c) {
+    var e = porId("cye-" + tp.k + "-" + c.k);
+    if (!e) return;
+    if (c.t === "check") e.checked = false;
+    else if (c.t === "select" || c.t === "evento" || c.t === "zona") e.selectedIndex = 0;
+    else e.value = "";
+  });
+  var tx = porId("cye-" + tp.k + "-texto");
+  if (tx) tx.value = "";
+  var nt = porId("cye-" + tp.k + "-notas");
+  if (nt) nt.value = "";
+  var it = porId("cye-" + tp.k + "-int");
+  if (it) {
+    it.value = 5;
+    it.setAttribute("aria-valuetext", "5 de 10");
+    var vv = porId("cye-" + tp.k + "-int-val");
+    if (vv) vv.textContent = "5 de 10";
+  }
+}
+
+function guardarCuerpo(tp) {
+  if (!tp) return;
+  var r = {
+    id: id(), tipo: tp.k, tipoNombre: tp.n,
+    fecha: val("cye-" + tp.k + "-fecha") || hoyLocal(),
+    hora: val("cye-" + tp.k + "-hora") || horaLocal(),
+    lugar: val("cye-" + tp.k + "-lugar").trim(),
+    intensidad: Math.max(1, Math.min(10, Number(val("cye-" + tp.k + "-int") || 5))),
+    texto: val("cye-" + tp.k + "-texto").trim(),
+    notas: val("cye-" + tp.k + "-notas").trim(),
+    nota: NOTA_CUERPO,
+    creado: iso()
+  };
+  tp.campos.forEach(function (c) {
+    var e = porId("cye-" + tp.k + "-" + c.k);
+    if (!e) return;
+    if (c.t === "check") r[c.k] = !!e.checked;
+    else if (c.t === "number") {
+      var raw = String(e.value).trim();
+      r[c.k] = raw === "" ? "" : Number(raw);
+    } else {
+      r[c.k] = e.value;
+    }
+    if (c.t === "evento") {
+      r.eventoPrevioTexto = (e.value && e.selectedIndex >= 0) ? e.options[e.selectedIndex].text : "";
+    }
+  });
+  D.cuerpo.push(r);
+  guardar();
+  limpiarFormularioCuerpo(tp);
+  renderCuerpo();
+  renderPanel();
+  renderDatos();
+  aviso("El registro de " + tp.n.toLowerCase() + " quedó guardado con fecha " + r.fecha + " y hora " + r.hora + ". Se registró lo percibido y lo medido; no se afirma la causa.");
+}
+
+function estadoHipotesisClase(e) {
+  if (e === "En prueba") return "et-warn";
+  if (e === "Descartada") return "et-neu";
+  return "et-pend";
+}
+function tsFechaSimple(f) {
+  var t = Date.parse((f || "") + "T00:00");
+  return isNaN(t) ? 0 : t;
+}
+function hipotesisOrdenadas() {
+  return D.hipotesis.slice().sort(function (a, b) { return tsFechaSimple(a.fecha) - tsFechaSimple(b.fecha); });
+}
+function notasLibresOrdenadas() {
+  return D.notasLibres.slice().sort(function (a, b) { return tsFechaSimple(a.fecha) - tsFechaSimple(b.fecha); });
+}
+function guardarHipotesis() {
+  var tecnologia = val("h-tecnologia").trim();
+  if (!tecnologia) { aviso("Hace falta escribir la tecnología o el mecanismo que se quiere estudiar.", "error"); return; }
+  var r = {
+    id: id(),
+    tecnologia: tecnologia,
+    sustenta: val("h-sustenta").trim(),
+    descartaria: val("h-descartaria").trim(),
+    estado: val("h-estado") || "Por estudiar",
+    fecha: val("h-fecha") || hoyLocal(),
+    notas: val("h-notas").trim(),
+    creado: iso()
+  };
+  D.hipotesis.push(r);
+  guardar();
+  porId("h-tecnologia").value = "";
+  porId("h-sustenta").value = "";
+  porId("h-descartaria").value = "";
+  porId("h-notas").value = "";
+  renderNotas();
+  renderPanel();
+  renderDatos();
+  aviso("La hipótesis sobre " + r.tecnologia + " quedó registrada en estado " + r.estado + ". Una hipótesis se prueba o se descarta; no se afirma.");
+}
+function guardarNotaLibre() {
+  var titulo = val("n-titulo").trim();
+  var texto = val("n-texto").trim();
+  if (!titulo && !texto) { aviso("Hace falta escribir un título o el texto de la nota.", "error"); return; }
+  var r = {
+    id: id(),
+    fecha: val("n-fecha") || hoyLocal(),
+    titulo: titulo || "Sin título",
+    texto: texto,
+    leerEnVozAlta: porId("n-leer") ? !!porId("n-leer").checked : false,
+    creado: iso()
+  };
+  D.notasLibres.push(r);
+  guardar();
+  porId("n-titulo").value = "";
+  porId("n-texto").value = "";
+  if (porId("n-leer")) porId("n-leer").checked = false;
+  renderNotas();
+  renderPanel();
+  renderDatos();
+  aviso("La nota quedó guardada con fecha " + r.fecha + ".");
+}
+function renderNotas() {
+  if (!porId("tbody-hipotesis")) return;
+  if (porId("h-fecha") && !porId("h-fecha").value) porId("h-fecha").value = hoyLocal();
+  if (porId("n-fecha") && !porId("n-fecha").value) porId("n-fecha").value = hoyLocal();
+
+  var hs = hipotesisOrdenadas().reverse();
+  porId("tbody-hipotesis").innerHTML = hs.map(function (h) {
+    return "<tr><td>" + esc(fmtFecha(h.fecha)) + "</td><td>" + esc(h.tecnologia) +
+      '</td><td class="celda-corta">' + esc(h.sustenta || "—") +
+      '</td><td class="celda-corta">' + esc(h.descartaria || "—") +
+      "</td><td><span class='et " + estadoHipotesisClase(h.estado) + "'>" + esc(h.estado) + "</span></td>" +
+      '<td class="celda-corta">' + esc(h.notas || "—") + "</td></tr>";
+  }).join("");
+  var vacH = porId("hipotesis-vacio");
+  if (vacH) vacH.style.display = hs.length ? "none" : "block";
+  var ch = porId("conteo-hipotesis");
+  if (ch) {
+    var pe = D.hipotesis.filter(function (h) { return h.estado === "Por estudiar"; }).length;
+    ch.textContent = pe + " por estudiar · " + D.hipotesis.length + " en total";
+  }
+
+  var ns = notasLibresOrdenadas().reverse();
+  porId("tbody-notas").innerHTML = ns.map(function (n) {
+    return "<tr><td>" + esc(fmtFecha(n.fecha)) + "</td><td>" + esc(n.titulo) +
+      '</td><td class="celda-texto">' + esc(n.texto || "—") + "</td><td>" +
+      (n.leerEnVozAlta ? '<span class="et et-ok">Sí</span>' : '<span class="et et-pend">No</span>') + "</td></tr>";
+  }).join("");
+  var vacN = porId("notas-vacio");
+  if (vacN) vacN.style.display = ns.length ? "none" : "block";
+}
+
+function ir(tab) {
+  var botones = document.querySelectorAll("nav button[data-tab]");
+  for (var i = 0; i < botones.length; i++) {
+    botones[i].classList.toggle("on", botones[i].getAttribute("data-tab") === tab);
+  }
+  var secciones = document.querySelectorAll("main section");
+  for (var j = 0; j < secciones.length; j++) {
+    secciones[j].classList.toggle("on", secciones[j].id === "s-" + tab);
+  }
+  if (tab === "panel") renderPanel();
+  if (tab === "patron") renderPatron();
+  if (tab === "cuerpo") renderCuerpo();
+  if (tab === "custodia") renderCustodia();
+  if (tab === "instrumentos") renderInstrumentos();
+  if (tab === "delitos") renderDelitos();
+  if (tab === "autoridades") renderAutoridades();
+  if (tab === "notas") renderNotas();
+  if (tab === "datos") renderDatos();
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener("click", function (ev) {
+  var b = ev.target.closest("button[data-tab]");
+  if (b) { ir(b.getAttribute("data-tab")); return; }
+  var z = ev.target.closest("[data-zona]");
+  if (z && z.closest("#svg-form")) {
+    var s = porId("p-zona");
+    if (s) { s.value = z.getAttribute("data-zona"); renderPatron(); }
+  }
+});
+document.addEventListener("keydown", function (ev) {
+  if (ev.key !== "Enter" && ev.key !== " ") return;
+  var z = ev.target.closest ? ev.target.closest("[data-zona]") : null;
+  if (!z || !z.closest("#svg-form")) return;
+  ev.preventDefault();
+  var s = porId("p-zona");
+  if (s) { s.value = z.getAttribute("data-zona"); renderPatron(); }
+});
+
+function textoEntrada(r) {
+  return JSON.stringify([r.hashPrev, r.seq, r.nombre, r.bytes, r.mime, r.sha256, r.evento, r.capturadoEn, r.actor, r.dispositivo]);
+}
+
+async function huellaEntrada(r) {
+  return sha256Hex(textoEntrada(r));
+}
+
+function ultimaHuella(cadena) {
+  var arr = cadena || D.custodia;
+  if (!arr || !arr.length) return CERO64;
+  var u = arr[arr.length - 1];
+  return u && typeof u.hashActual === "string" && u.hashActual ? u.hashActual : CERO64;
+}
+
+async function sellarEslabon(r, anterior) {
+  r.hashPrev = anterior || CERO64;
+  r.hashActual = (await huellaEntrada(r)).hex;
+  return r;
+}
+
+async function auditarCadena(cadena) {
+  var errores = [];
+  for (var i = 0; i < cadena.length; i++) {
+    var r = cadena[i];
+    var esperado = i === 0 ? CERO64 : cadena[i - 1].hashActual;
+    if (String(r.seq) !== String(i + 1)) {
+      errores.push("Posición " + (i + 1) + ": el registro declara secuencia " + r.seq + ".");
+    }
+    if (!r.hashPrev) {
+      errores.push("Eslabón " + (i + 1) + " (" + r.nombre + "): no tiene huella anterior guardada (campo vacío).");
+    } else if (r.hashPrev !== esperado) {
+      errores.push("Eslabón " + (i + 1) + " (" + r.nombre + "): hashPrevio " + String(r.hashPrev).slice(0, 12) + "… no coincide con el hash anterior " + String(esperado).slice(0, 12) + "….");
+    }
+    if (!r.hashActual) {
+      errores.push("Eslabón " + (i + 1) + " (" + r.nombre + "): no tiene huella propia guardada.");
+      continue;
+    }
+    var calc = await huellaEntrada(r);
+    if (calc.hex !== r.hashActual) {
+      errores.push("Eslabón " + (i + 1) + " (" + r.nombre + "): la huella guardada no coincide con sus campos. Ficha alterada.");
+    }
+  }
+  return errores;
+}
+
+function pintarCadena() {
+  var caja = porId("cadena-resultado");
+  var lista = porId("cadena-detalle");
+  var cabeza = porId("cadena-cabeza");
+  if (!caja) return;
+  caja.className = "aviso";
+  if (ESTADO_CADENA.estado === "intacta") {
+    caja.className = "aviso bien";
+    caja.textContent = "Cadena intacta: " + D.custodia.length + " eslabones verificados. Cada huella coincide con la anterior y con sus campos.";
+  } else if (ESTADO_CADENA.estado === "rota") {
+    caja.className = "aviso mal";
+    caja.textContent = "Cadena rota. Se encontraron " + ESTADO_CADENA.detalle.length + " inconsistencias. No altere nada: conserve los archivos y exporte antes de mover el equipo.";
+  } else if (ESTADO_CADENA.estado === "vacia") {
+    caja.className = "aviso calido";
+    caja.textContent = "La cadena está vacía: no hay archivos que verificar. Cargue los originales en Alta de archivos.";
+  } else {
+    caja.textContent = "Sin verificar todavía.";
+  }
+  lista.innerHTML = ESTADO_CADENA.detalle.map(function (d) {
+    return "<li style='padding:3px 0'>· " + esc(d) + "</li>";
+  }).join("");
+  if (D.custodia.length) {
+    var u = D.custodia[D.custodia.length - 1];
+    cabeza.innerHTML = "Cabeza actual (eslabón " + esc(u.seq) + "): <span class='hash'>" + esc(u.hashActual) + "</span>";
+  } else {
+    cabeza.textContent = "";
+  }
+}
+
+async function verificarCadena(silenciosa) {
+  if (!D.custodia.length) {
+    ESTADO_CADENA = { estado: "vacia", detalle: [], ts: iso() };
+    pintarCadena();
+    renderPanel();
+    if (!silenciosa) aviso("No hay archivos en la cadena. Cargue los originales para empezar.");
+    return;
+  }
+  var errores = await auditarCadena(D.custodia);
+  ESTADO_CADENA = { estado: errores.length ? "rota" : "intacta", detalle: errores, ts: iso() };
+  pintarCadena();
+  renderPanel();
+  if (!silenciosa) {
+    if (errores.length) aviso("La cadena se rompió en " + errores.length + " punto(s). Revise el detalle y no sobrescriba los originales.", "error");
+    else aviso("La cadena está intacta: " + D.custodia.length + " eslabones verificados.");
+  }
+}
+
+async function altaArchivos() {
+  var input = porId("c-archivos");
+  var files = input && input.files ? input.files : [];
+  if (!files.length) { aviso("Elija al menos un archivo original para calcular su huella.", "error"); return; }
+  var actor = val("c-actor").trim() || "PENDIENTE DE CONFIRMAR";
+  var disp = val("c-dispositivo").trim() || "PENDIENTE DE CONFIRMAR";
+  var b = porId("b-custodia");
+  b.disabled = true;
+  b.textContent = "Calculando huellas…";
+  var agregados = 0, omitidos = [], motor = MOTOR_HUELLA;
+  for (var i = 0; i < files.length; i++) {
+    var f = files[i];
+    if (f.size > 536870912) { omitidos.push(f.name + ": supera 512 MB y no se cargó en memoria."); continue; }
+    try {
+      var buf = await f.arrayBuffer();
+      var h = await sha256Hex(buf);
+      motor = h.motor;
+      var ts = iso();
+      var prev = ultimaHuella(D.custodia);
+      var r = {
+        seq: D.custodia.length + 1, nombre: f.name, bytes: f.size, mime: f.type || "desconocido",
+        capturadoEn: ts, dispositivo: disp, sha256: h.hex, evento: "alta",
+        actor: actor, hashPrev: prev, hashActual: ""
+      };
+      await sellarEslabon(r, prev);
+      D.custodia.push(r);
+      agregados++;
+    } catch (e) {
+      omitidos.push(f.name + ": " + (e && e.message ? e.message : "no se pudo leer"));
+    }
+  }
+  MOTOR_HUELLA = motor + " (SHA-256)";
+  guardar();
+  input.value = "";
+  b.disabled = false;
+  b.textContent = "Calcular huellas y encadenar";
+  renderCustodia();
+  renderPanel();
+  await verificarCadena(true);
+  if (agregados) {
+    aviso("Se encadenaron " + agregados + " archivo(s) con huella " + motor + ". " + (omitidos.length ? "Omitidos: " + omitidos.join(" · ") : "La cadena se verificó de nuevo."));
+  } else {
+    aviso("No se pudo encadenar ningún archivo. " + omitidos.join(" · "), "error");
+  }
+}
+
+async function recomprobarArchivos() {
+  var input = porId("c-revisar");
+  var files = input && input.files ? input.files : [];
+  var caja = porId("revision-resultado");
+  if (!files.length) { aviso("Elija los archivos originales que quiere recomprobar.", "error"); return; }
+  if (!D.custodia.length) { aviso("No hay fichas con las que comparar. Cargue primero los originales.", "error"); return; }
+  var b = porId("b-revisar");
+  b.disabled = true;
+  b.textContent = "Recomprobando…";
+  var total = files.length;
+  var lineas = [], coinciden = 0, motor = MOTOR_HUELLA;
+  for (var i = 0; i < files.length; i++) {
+    var f = files[i];
+    try {
+      var h = await sha256Hex(await f.arrayBuffer());
+      motor = h.motor;
+      var fichas = D.custodia.filter(function (r) { return r.nombre === f.name; });
+      if (!fichas.length) {
+        lineas.push("NO REGISTRADO · " + f.name + " · no hay ficha con ese nombre en la cadena.");
+        continue;
+      }
+      var igual = fichas.filter(function (r) { return r.sha256 === h.hex; });
+      if (igual.length) {
+        coinciden++;
+        lineas.push("COINCIDE · " + f.name + " · eslabón " + igual.map(function (r) { return r.seq; }).join(", ") + " · el SHA-256 recalculado es idéntico al registrado: " + h.hex);
+      } else {
+        lineas.push("NO COINCIDE · " + f.name + " · eslabón " + fichas.map(function (r) { return r.seq; }).join(", ") + " · el SHA-256 recalculado " + h.hex + " difiere del registrado " + fichas[0].sha256 + ". El contenido cambió.");
+      }
+    } catch (e) {
+      lineas.push("ERROR · " + f.name + " · " + (e && e.message ? e.message : "no se pudo leer"));
+    }
+  }
+  MOTOR_HUELLA = motor + " (SHA-256)";
+  b.disabled = false;
+  b.textContent = "Recomprobar archivos";
+  input.value = "";
+  caja.className = coinciden === total ? "aviso bien" : (coinciden ? "aviso calido" : "aviso mal");
+  caja.textContent = coinciden + " de " + total + " archivo(s) coinciden con la huella registrada. Motor: " + motor + ".";
+  var ul = document.createElement("ul");
+  ul.className = "mini";
+  ul.style.listStyle = "none";
+  ul.style.padding = "0";
+  ul.style.margin = "8px 0 0";
+  ul.innerHTML = lineas.map(function (l) { return "<li style='padding:3px 0;word-break:break-word'>· " + esc(l) + "</li>"; }).join("");
+  var viejo = caja.nextElementSibling;
+  if (viejo && viejo.getAttribute("data-revision") === "1") viejo.remove();
+  ul.setAttribute("data-revision", "1");
+  caja.parentNode.insertBefore(ul, caja.nextSibling);
+  aviso(coinciden === total ? "Todos los archivos recomprobados coinciden con su ficha." : "Hay archivos que no coinciden o no están registrados. Revise antes de entregar.", coinciden === total ? null : "error");
+}
+
+async function autopruebaCadena() {
+  var caja = porId("autoprueba-resultado");
+  var lista = porId("autoprueba-detalle");
+  var b = porId("b-autoprueba");
+  if (b) { b.disabled = true; b.textContent = "Ejecutando autoprueba…"; }
+  var pruebas = [];
+  function anotar(nombre, ok, detalle) { pruebas.push({ nombre: nombre, ok: !!ok, detalle: detalle || "" }); }
+  try {
+    var bytesA = utf8Bytes("autoprueba CONSTA: archivo original uno");
+    var bytesB = utf8Bytes("autoprueba CONSTA: archivo original dos");
+    var hA = await sha256Hex(bytesA);
+    var hB = await sha256Hex(bytesB);
+    var semilla = [
+      { nombre: "autoprueba-uno.txt", bytes: bytesA.length, mime: "text/plain", sha256: hA.hex },
+      { nombre: "autoprueba-dos.txt", bytes: bytesB.length, mime: "text/plain", sha256: hB.hex }
+    ];
+    var cadena = [];
+    for (var i = 0; i < semilla.length; i++) {
+      var prev = ultimaHuella(cadena);
+      var r = Object.assign({}, semilla[i], {
+        seq: i + 1, evento: "alta", capturadoEn: iso(), actor: "autoprueba", dispositivo: "autoprueba",
+        hashPrev: prev, hashActual: ""
+      });
+      await sellarEslabon(r, prev);
+      cadena.push(r);
+    }
+
+    var intacta = await auditarCadena(cadena);
+    anotar("Encadenado", cadena[1].hashPrev === cadena[0].hashActual && cadena[0].hashPrev === CERO64 && intacta.length === 0,
+      "El eslabón 1 arranca en ceros y el eslabón 2 lleva como hashPrevio la huella del eslabón 1.");
+
+    var alterada = cadena.map(function (r) { return Object.assign({}, r); });
+    alterada[0].hashActual = "ffff";
+    var detectados = await auditarCadena(alterada);
+    anotar("Detección de alteración", detectados.length > 0,
+      detectados.length ? "Se detectaron " + detectados.length + " inconsistencia(s) al cambiar a mano la huella del eslabón 1." : "No se detectó la alteración.");
+
+    var hIgual = await sha256Hex(bytesA);
+    var hCambiada = await sha256Hex(utf8Bytes("autoprueba CONSTA: archivo original uno ALTERADO"));
+    anotar("Recomputación del original", hIgual.hex === cadena[0].sha256 && hCambiada.hex !== cadena[0].sha256,
+      "El original elegido de nuevo reproduce su SHA-256 registrado; una copia alterada produce otro y se marca como distinta.");
+  } catch (e) {
+    anotar("Ejecución", false, e && e.message ? e.message : "error desconocido");
+  }
+  var okTotal = pruebas.length > 0 && pruebas.every(function (p) { return p.ok; });
+  if (caja) {
+    caja.className = okTotal ? "aviso bien" : "aviso mal";
+    caja.textContent = okTotal
+      ? "Autoprueba superada: encadenado, detección de alteración y recomputación del SHA-256 funcionan."
+      : "Autoprueba FALLIDA: alguna comprobación no pasó. Revise el detalle.";
+  }
+  if (lista) {
+    lista.innerHTML = pruebas.map(function (p) {
+      return "<li style='padding:3px 0'>" + (p.ok ? "✔" : "✘") + " " + esc(p.nombre) + " — " + esc(p.detalle) + "</li>";
+    }).join("");
+  }
+  if (b) { b.disabled = false; b.textContent = "Ejecutar autoprueba con dos archivos"; }
+  aviso(okTotal ? "Autoprueba superada: las tres comprobaciones pasaron." : "Autoprueba fallida. Revise el detalle en Custodia.", okTotal ? null : "error");
+}
+
+function renderCustodia() {
+  if (!porId("tbody-custodia")) return;
+  var dl = porId("lista-dispositivos");
+  if (dl) dl.innerHTML = D.instrumentos.map(function (i) { return '<option value="' + esc(i.tipo) + '"></option>'; }).join("");
+  var tbody = porId("tbody-custodia");
+  tbody.innerHTML = D.custodia.map(function (r) {
+    return "<tr><td class='mono'>" + esc(r.seq) + "</td><td>" + esc(fmtFechaHora(r.capturadoEn)) + "</td><td class='celda-corta'>" +
+      esc(r.nombre) + "</td><td class='mono'>" + esc(fmtBytes(r.bytes)) + "</td><td>" + esc(r.mime) + "</td><td><span class='hash'>" +
+      esc(r.sha256) + "</span></td><td><span class='hash'><span class='mini'>Anterior</span> " + esc(r.hashPrev) +
+      "</span><br><span class='hash'><span class='mini'>Actual</span> " + esc(r.hashActual) + "</span></td><td>" + esc(r.actor) + "</td></tr>";
+  }).join("");
+  porId("custodia-vacio").style.display = D.custodia.length ? "none" : "block";
+  if (porId("c-hash-motor")) {
+    porId("c-hash-motor").textContent = "Huella en uso: " + MOTOR_HUELLA + ". Los archivos originales no se copian dentro de la app: solo se guarda su ficha y su huella. Conserve los originales.";
+  }
+  pintarCadena();
+}
+
+document.addEventListener("click", function (ev) {
+  if (!ev.target.closest) return;
+  if (ev.target.closest("#b-verificar")) { verificarCadena(false); return; }
+  if (ev.target.closest("#b-custodia")) { altaArchivos(); return; }
+  if (ev.target.closest("#b-revisar")) { recomprobarArchivos(); return; }
+  if (ev.target.closest("#b-autoprueba")) { autopruebaCadena(); return; }
+});
+
+function esPendiente(v) {
+  return !String(v == null ? "" : v).trim() || /^PENDIENTE DE CONFIRMAR/i.test(String(v).trim());
+}
+
+function identificado(i) {
+  return [i.marca, i.modelo, i.serie, i.calibracion].every(function (v) { return !esPendiente(v); });
+}
+
+function etiquetaIdentificacion(i) {
+  return identificado(i)
+    ? '<span class="et et-ok">Identificado</span>'
+    : '<span class="et et-warn">Pendiente de identificar</span>';
+}
+
+function leerFoto(file, cb) {
+  if (!file || !/^image\//.test(file.type)) { cb(null, "El archivo elegido no es una imagen."); return; }
+  var fr = new FileReader();
+  fr.onerror = function () { cb(null, "No se pudo leer la imagen."); };
+  fr.onload = function () {
+    var img = new Image();
+    img.onerror = function () { cb(null, "No se pudo abrir la imagen."); };
+    img.onload = function () {
+      try {
+        var max = 420;
+        var r = Math.min(1, max / Math.max(img.width, img.height));
+        var w = Math.max(1, Math.round(img.width * r));
+        var h = Math.max(1, Math.round(img.height * r));
+        var cv = document.createElement("canvas");
+        cv.width = w;
+        cv.height = h;
+        var cx = cv.getContext("2d");
+        cx.drawImage(img, 0, 0, w, h);
+        cb(cv.toDataURL("image/jpeg", 0.72), null);
+      } catch (e) { cb(null, "No se pudo reducir la imagen."); }
+    };
+    img.src = fr.result;
+  };
+  fr.readAsDataURL(file);
+}
+
+function renderInstrumentos() {
+  var cont = porId("lista-instrumentos");
+  if (!cont || INST_DIBUJADO) return;
+  cont.style.gridTemplateColumns = "repeat(auto-fit,minmax(300px,1fr))";
+  cont.innerHTML = D.instrumentos.map(function (i) {
+    var foto = i.foto && /^data:image\//.test(i.foto)
+      ? '<img src="' + esc(i.foto) + '" alt="Foto del instrumento ' + esc(i.tipo) + '" loading="lazy">'
+      : '<span class="sinfoto">Sin foto</span>';
+    return '<div class="aparato" data-inst-card="' + esc(i.id) + '">' +
+      "<h4>" + esc(i.tipo) + "</h4>" +
+      '<div id="et-inst-' + esc(i.id) + '">' + etiquetaIdentificacion(i) + "</div>" +
+      '<p class="sirve">' + esc(i.sirve) + "</p>" +
+      '<label>Marca</label><input data-inst="marca" data-inst-id="' + esc(i.id) + '" value="' + esc(i.marca) + '" autocomplete="off">' +
+      '<label>Modelo</label><input data-inst="modelo" data-inst-id="' + esc(i.id) + '" value="' + esc(i.modelo) + '" autocomplete="off">' +
+      '<label>Número de serie</label><input data-inst="serie" data-inst-id="' + esc(i.id) + '" value="' + esc(i.serie) + '" autocomplete="off">' +
+      '<label>Calibración <span class="op">(fecha o referencia)</span></label><input data-inst="calibracion" data-inst-id="' + esc(i.id) + '" value="' + esc(i.calibracion) + '" autocomplete="off">' +
+      '<label>Quién lo usó</label><input data-inst="usuario" data-inst-id="' + esc(i.id) + '" value="' + esc(i.usuario) + '" autocomplete="off">' +
+      '<label>Para qué hecho sirve</label><textarea data-inst="sirve" data-inst-id="' + esc(i.id) + '">' + esc(i.sirve) + "</textarea>" +
+      '<div class="foto-caja"><span id="foto-inst-' + esc(i.id) + '">' + foto + "</span>" +
+      '<span><label style="margin:0">Foto del aparato</label><input type="file" accept="image/*" data-foto="' + esc(i.id) + '"></span></div>' +
+      "</div>";
+  }).join("");
+  INST_DIBUJADO = true;
+}
+
+function refrescarEtiquetaInst(item) {
+  var e = porId("et-inst-" + item.id);
+  if (e) e.innerHTML = etiquetaIdentificacion(item);
+}
+
+function renderDelitos() {
+  var tbody = porId("tbody-delitos");
+  var cont = porId("lista-delitos");
+  if (!tbody || !cont) return;
+  var abiertos = [];
+  cont.querySelectorAll("details.ficha[open]").forEach(function (d) { abiertos.push(d.getAttribute("data-delito")); });
+
+  tbody.innerHTML = D.delitos.map(function (d) {
+    var cob = coberturaDelito(d);
+    var el = d.elementos || [];
+    var cubiertos = el.filter(function (x) { return x.cobertura === "cubre"; }).length;
+    return "<tr><td><b>" + esc(d.nombre) + "</b></td><td class='celda-corta'>" + celdaFuente(d.ley) + "</td><td class='celda-corta'>" +
+      celdaFuente(d.articulo) + "</td><td class='celda-corta'>" + celdaFuente(d.texto) + "</td><td class='celda-corta'>" +
+      celdaFuente(d.pena) + "</td><td>" + etCobertura(cob) +
+      "</td><td class='mono'>" + cubiertos + " / " + el.length + "</td></tr>";
+  }).join("");
+
+  cont.innerHTML = D.delitos.map(function (d) {
+    var cob = coberturaDelito(d);
+    var el = d.elementos || [];
+    var cubiertos = el.filter(function (x) { return x.cobertura === "cubre"; }).length;
+    var parciales = el.filter(function (x) { return x.cobertura === "parcial"; }).length;
+    var pendientes = ["ley", "articulo", "texto", "pena"].filter(function (k) { return esPendiente(d[k]); }).length;
+    var avisoPend = pendientes
+      ? '<div class="aviso calido" style="margin-top:10px"><b>Ficha incompleta:</b> ' + pendientes + " campo(s) en PENDIENTE DE CONFIRMAR. Transcriba ley, artículo, texto literal y pena de la fuente oficial vigente. La app no los inventa ni los valida.</div>"
+      : '<div class="aviso bien" style="margin-top:10px">Los cuatro campos de fuente están completados. Verifique que la transcripción sea literal y corresponda a la ley vigente.</div>';
+    return '<details class="ficha" data-delito="' + esc(d.id) + '"' + (abiertos.indexOf(d.id) >= 0 ? " open" : "") + ">" +
+      '<summary><span class="titulo">' + esc(d.nombre) + "</span><span>" + etCobertura(cob) +
+      ' <span class="et et-neu">' + cubiertos + " de " + el.length + " elementos cubiertos</span></span></summary>" +
+      '<div class="cuerpo">' + avisoPend +
+      '<div class="fila"><div><label>Ley</label><input data-del-campo="ley" data-del-id="' + esc(d.id) + '" value="' + esc(d.ley) + '"></div>' +
+      '<div><label>Artículo</label><input data-del-campo="articulo" data-del-id="' + esc(d.id) + '" value="' + esc(d.articulo) + '"></div>' +
+      '<div><label>Pena o sanción</label><input data-del-campo="pena" data-del-id="' + esc(d.id) + '" value="' + esc(d.pena) + '"></div></div>' +
+      '<label>Texto literal del artículo</label><textarea data-del-campo="texto" data-del-id="' + esc(d.id) + '">' + esc(d.texto) + "</textarea>" +
+      "<h3>Elementos a probar y cobertura documental</h3>" +
+      '<div class="elementos">' + el.map(function (x) {
+        return '<div class="elemento"><div class="desc">' + esc(x.descripcion) +
+          '<label style="margin:4px 0 0"><input type="checkbox" disabled ' + (x.obligatorio !== false ? "checked" : "") + "> Obligatorio</label>" +
+          (x.nota ? '<div class="mini" style="margin-top:4px">' + esc(x.nota) + "</div>" : "") + "</div>" +
+          '<select data-del-elem="' + esc(x.id) + '" data-del-id="' + esc(d.id) + '" aria-label="Cobertura de ' + esc(x.descripcion) + '">' +
+          '<option value="falta"' + (x.cobertura === "falta" ? " selected" : "") + ">Falta</option>" +
+          '<option value="parcial"' + (x.cobertura === "parcial" ? " selected" : "") + ">Parcial</option>" +
+          '<option value="cubre"' + (x.cobertura === "cubre" ? " selected" : "") + ">Cubre</option>" +
+          "</select></div>";
+      }).join("") + "</div>" +
+      '<p class="mini">Cobertura significa que prueba documental disponible puede aportar al elemento. No significa que esté probado ni que la figura sea aplicable. ' +
+      "Elementos cubiertos: " + cubiertos + " · parciales: " + parciales + " · faltantes: " + (el.length - cubiertos - parciales) + ".</p>" +
+      '<p class="nota-firma">La calificación del delito corresponde a la autoridad. Esta ficha no afirma que el delito exista.</p>' +
+      "</div></details>";
+  }).join("");
+}
+
+function coberturaDelito(d) {
+  var el = d.elementos || [];
+  if (!el.length) return "falta";
+  var c = el.filter(function (x) { return x.cobertura === "cubre"; }).length;
+  var p = el.filter(function (x) { return x.cobertura === "parcial"; }).length;
+  if (c === el.length) return "cubre";
+  if (c > 0 || p > 0) return "parcial";
+  return "falta";
+}
+
+function etCobertura(c) {
+  if (c === "cubre") return '<span class="et et-ok">Cubre</span>';
+  if (c === "parcial") return '<span class="et et-warn">Parcial</span>';
+  return '<span class="et et-bad">Falta</span>';
+}
+
+function celdaFuente(v) {
+  if (esPendiente(v)) return '<span class="et et-pend">PENDIENTE DE CONFIRMAR</span>';
+  return esc(v);
+}
+
+document.addEventListener("change", function (ev) {
+  var t = ev.target;
+  if (!t || !t.matches) return;
+  if (t.matches("[data-inst]")) {
+    var item = D.instrumentos.filter(function (x) { return x.id === t.getAttribute("data-inst-id"); })[0];
+    if (!item) return;
+    item[t.getAttribute("data-inst")] = t.value;
+    guardar();
+    refrescarEtiquetaInst(item);
+    renderPanel();
+    return;
+  }
+  if (t.matches("[data-foto]")) {
+    var inst = D.instrumentos.filter(function (x) { return x.id === t.getAttribute("data-foto"); })[0];
+    if (!inst || !t.files || !t.files[0]) return;
+    leerFoto(t.files[0], function (dataUrl, error) {
+      if (error) { aviso(error, "error"); return; }
+      inst.foto = dataUrl;
+      guardar();
+      var caja = porId("foto-inst-" + inst.id);
+      if (caja) {
+        caja.innerHTML = "";
+        var im = document.createElement("img");
+        im.src = dataUrl;
+        im.alt = "Foto del instrumento " + inst.tipo;
+        caja.appendChild(im);
+      }
+      aviso("Foto local del " + inst.tipo + " guardada. No sale del aparato.");
+    });
+    return;
+  }
+  if (t.matches("[data-del-campo]")) {
+    var del = D.delitos.filter(function (x) { return x.id === t.getAttribute("data-del-id"); })[0];
+    if (!del) return;
+    del[t.getAttribute("data-del-campo")] = t.value;
+    guardar();
+    renderDelitos();
+    renderPanel();
+    return;
+  }
+  if (t.matches("[data-del-elem]")) {
+    var dd = D.delitos.filter(function (x) { return x.id === t.getAttribute("data-del-id"); })[0];
+    if (!dd) return;
+    var elem = (dd.elementos || []).filter(function (x) { return x.id === t.getAttribute("data-del-elem"); })[0];
+    if (!elem) return;
+    elem.cobertura = t.value;
+    guardar();
+    renderDelitos();
+    renderPanel();
+    return;
+  }
+});
+
+document.addEventListener("click", function (ev) {
+  if (!ev.target.closest) return;
+  if (ev.target.closest("#b-inst-guardar")) {
+    guardar();
+    renderInstrumentos();
+    renderPanel();
+    aviso("Catálogo guardado. Los campos en PENDIENTE DE CONFIRMAR siguen pendientes: no se inventaron datos.");
+    return;
+  }
+});
+
+function autoridadPorId(aid) {
+  return D.autoridades.filter(function (a) { return a.id === aid; })[0] || null;
+}
+
+function acuseTexto(c) {
+  return String(c.acuse == null ? "" : c.acuse).trim();
+}
+
+function limiteComunicacion(c) {
+  var plazo = Number(c.plazo || 0);
+  if (!(plazo > 0)) return null;
+  var base = Date.parse((c.fecha || "") + "T00:00:00");
+  if (isNaN(base)) return null;
+  return new Date(base + plazo * 86400000);
+}
+
+function estadoCom(c) {
+  var lim = limiteComunicacion(c);
+  if (!acuseTexto(c)) {
+    if ((lim && Date.now() > lim.getTime()) || c.estado === "Vencida") {
+      return { texto: "Plazo vencido sin acuse", clase: "et-bad" };
+    }
+    if (c.estado === "Respondida") return { texto: "Respondida sin acuse", clase: "et-warn" };
+    return { texto: "Sin acuse", clase: "et-warn" };
+  }
+  return { texto: "Con acuse", clase: "et-ok" };
+}
+
+function addAutoridad() {
+  var nombre = val("a-nombre").trim();
+  if (!nombre) { aviso("Hace falta el nombre de la autoridad.", "error"); return; }
+  D.autoridades.push({
+    id: id(), nombre: nombre, cargo: val("a-cargo").trim(), oficina: val("a-oficina").trim(),
+    correo: val("a-correo").trim(), telefono: val("a-telefono").trim(),
+    primerContacto: val("a-contacto"), pedido: val("a-pedido").trim(), creado: iso()
+  });
+  guardar();
+  ["a-nombre", "a-cargo", "a-oficina", "a-correo", "a-telefono", "a-contacto", "a-pedido"].forEach(function (k) {
+    if (porId(k)) porId(k).value = "";
+  });
+  renderAutoridades();
+  renderPanel();
+  aviso("La autoridad quedó registrada. Registre cada comunicación con su acuse; sin acuse no cuenta.");
+}
+
+function addComunicacion() {
+  if (!D.autoridades.length) { aviso("Registre primero una autoridad en el directorio.", "error"); return; }
+  var aid = val("com-autoridad");
+  if (!aid || !autoridadPorId(aid)) { aviso("Hace falta elegir la autoridad.", "error"); return; }
+  var asunto = val("com-asunto").trim();
+  if (!asunto) { aviso("Hace falta el asunto de la comunicación.", "error"); return; }
+  D.comunicaciones.push({
+    id: id(), autoridadId: aid, fecha: val("com-fecha") || hoyLocal(),
+    tipo: val("com-tipo"), asunto: asunto, folio: val("com-folio").trim(),
+    acuse: val("com-acuse").trim(), plazo: Math.max(0, Math.min(3650, Number(val("com-plazo") || 0))),
+    estado: val("com-estado"), respuesta: val("com-respuesta").trim(), creado: iso()
+  });
+  guardar();
+  ["com-asunto", "com-folio", "com-acuse", "com-respuesta"].forEach(function (k) {
+    if (porId(k)) porId(k).value = "";
+  });
+  renderAutoridades();
+  renderPanel();
+  aviso(acuseTexto({ acuse: D.comunicaciones[D.comunicaciones.length - 1].acuse })
+    ? "La comunicación quedó registrada con acuse."
+    : "La comunicación quedó registrada SIN acuse. Mientras no haya acuse, no cuenta como respuesta.");
+}
+
+function renderAutoridades() {
+  if (!porId("lista-autoridades")) return;
+  var sel = porId("com-autoridad");
+  if (porId("com-fecha") && !porId("com-fecha").value) porId("com-fecha").value = hoyLocal();
+  if (sel) {
+    var actual = sel.value;
+    sel.innerHTML = D.autoridades.length
+      ? D.autoridades.map(function (a) {
+          return '<option value="' + esc(a.id) + '">' + esc(a.nombre + (a.cargo ? " · " + a.cargo : "")) + "</option>";
+        }).join("")
+      : '<option value="">Sin autoridades registradas</option>';
+    if (actual) sel.value = actual;
+  }
+
+  var cont = porId("lista-autoridades");
+  cont.style.gridTemplateColumns = "repeat(auto-fit,minmax(280px,1fr))";
+  cont.innerHTML = D.autoridades.map(function (a) {
+    return '<div class="autoridad"><div class="nom">' + esc(a.nombre) + "</div>" +
+      '<div class="datos">' +
+      (a.cargo ? "Cargo: " + esc(a.cargo) + "<br>" : "") +
+      (a.oficina ? "Oficina: " + esc(a.oficina) + "<br>" : "") +
+      (a.correo ? "Correo: " + esc(a.correo) + "<br>" : "") +
+      (a.telefono ? "Teléfono: " + esc(a.telefono) + "<br>" : "") +
+      "Primer contacto: " + esc(fmtFecha(a.primerContacto)) +
+      (a.pedido ? "<br>Se le pidió: " + esc(a.pedido) : "") +
+      '</div><div class="derecha" style="justify-content:flex-start"><button class="mini-boton" data-usar-autoridad="' + esc(a.id) + '">Usar en comunicación</button></div></div>';
+  }).join("");
+  porId("autoridades-vacio").style.display = D.autoridades.length ? "none" : "block";
+
+  var tbody = porId("tbody-comunicaciones");
+  var orden = D.comunicaciones.slice().sort(function (a, b) {
+    var ta = Date.parse(a.fecha || "") || 0, tb = Date.parse(b.fecha || "") || 0;
+    return tb - ta;
+  });
+  tbody.innerHTML = orden.map(function (c) {
+    var a = autoridadPorId(c.autoridadId);
+    var st = estadoCom(c);
+    var lim = limiteComunicacion(c);
+    return "<tr><td>" + esc(fmtFecha(c.fecha)) + "</td><td>" + esc(a ? a.nombre : "autoridad no encontrada") +
+      "</td><td>" + esc(c.tipo) + "</td><td class='celda-texto'>" + esc(c.asunto) + "</td><td>" + esc(c.folio || "—") +
+      "</td><td class='celda-corta'>" + esc(acuseTexto(c) || "—") + "</td><td class='mini'>" +
+      (Number(c.plazo) > 0 ? esc(c.plazo + " días" + (lim ? " · " + fmtFecha(lim.toISOString()) : "")) : "—") +
+      "</td><td><span class='et " + st.clase + "'>" + esc(st.texto) + "</span>" +
+      (c.respuesta ? '<div class="mini" style="margin-top:3px">' + esc(c.respuesta) + "</div>" : "") + "</td></tr>";
+  }).join("");
+  porId("comunicaciones-vacio").style.display = D.comunicaciones.length ? "none" : "block";
+}
+
+function renderPanel() {
+  if (!D || !porId("k-registros")) return;
+  var ps = patronesOrdenados();
+  var cad = cadenciaPatrones(ps);
+  var reps = ps.filter(function (p) { return p.repite; }).length;
+  var cubiertos = 0, totalEl = 0, conCubiertos = 0;
+  D.delitos.forEach(function (d) {
+    var el = d.elementos || [];
+    var c = el.filter(function (x) { return x.cobertura === "cubre"; }).length;
+    cubiertos += c;
+    totalEl += el.length;
+    if (c > 0) conCubiertos++;
+  });
+  var sinAcuse = D.comunicaciones.filter(function (c) { return !acuseTexto(c); }).length;
+  var vencidas = D.comunicaciones.filter(function (c) {
+    var lim = limiteComunicacion(c);
+    return !acuseTexto(c) && ((lim && Date.now() > lim.getTime()) || c.estado === "Vencida");
+  }).length;
+  var instOk = D.instrumentos.filter(identificado).length;
+
+  porId("k-registros").textContent = ps.length;
+  porId("k-registros-sub").textContent = ps.length > 1 ? cad.texto : "Serie " + (ps.length ? "de un registro" : "vacía");
+  porId("k-archivos").textContent = D.custodia.length;
+  porId("k-archivos-sub").textContent = D.custodia.length ? "Eslabones encadenados" : "Sin archivos con huella";
+
+  var est = ESTADO_CADENA.estado;
+  var kc = porId("k-cadena");
+  kc.textContent = est === "intacta" ? "Intacta" : est === "rota" ? "Rota" : est === "vacia" ? "Vacía" : "Sin verificar";
+  kc.style.color = est === "intacta" ? "var(--verde)" : est === "rota" ? "var(--rojo)" : est === "vacia" ? "var(--tenue)" : "var(--texto)";
+  porId("k-cadena-sub").textContent = est === "intacta"
+    ? D.custodia.length + " eslabón(es) verificado(s)"
+    : est === "rota" ? "Revise Custodia: hay una alteración" : "Pulse verificar en Custodia";
+
+  porId("k-delitos").textContent = conCubiertos;
+  porId("k-delitos-sub").textContent = cubiertos + " de " + totalEl + " elementos con cobertura";
+
+  porId("k-sinacuse").textContent = sinAcuse;
+  porId("k-sinacuse-sub").textContent = vencidas ? vencidas + " con plazo vencido sin acuse" : "Un envío sin acuse no cuenta";
+
+  porId("k-instrumentos").textContent = instOk;
+  porId("k-instrumentos-sub").textContent = "de " + D.instrumentos.length + " en el catálogo";
+
+  var porEstudiar = D.hipotesis.filter(function (h) { return h.estado === "Por estudiar"; }).length;
+  if (porId("k-hipotesis")) porId("k-hipotesis").textContent = porEstudiar;
+  if (porId("k-hipotesis-sub")) porId("k-hipotesis-sub").textContent = "de " + D.hipotesis.length + " en el cuaderno";
+
+  if (reps && ps.length) porId("k-registros-sub").textContent += " · " + reps + " marcado(s) como repetición";
+
+  TIPOS_CUERPO.forEach(function (tp) {
+    var c = porId("k-cye-" + tp.k);
+    if (c) c.textContent = D.cuerpo.filter(function (r) { return r.tipo === tp.k; }).length;
+  });
+}
+
+function calcularPendientes() {
+  var pasos = [];
+  var ps = patronesOrdenados();
+  var reps = ps.filter(function (p) { return p.repite; }).length;
+  var instOk = D.instrumentos.filter(identificado).length;
+  var sinAcuse = D.comunicaciones.filter(function (c) { return !acuseTexto(c); }).length;
+  var fichasPend = D.delitos.filter(function (d) {
+    return ["ley", "articulo", "texto", "pena"].some(function (k) { return esPendiente(d[k]); });
+  }).length;
+  var faltanElems = 0;
+  D.delitos.forEach(function (d) { faltanElems += (d.elementos || []).filter(function (e) { return e.cobertura === "falta"; }).length; });
+  var porEstudiar = D.hipotesis.filter(function (h) { return h.estado === "Por estudiar"; }).length;
+
+  if (ps.length === 0) pasos.push("Registre el primer hecho con fecha, hora, intensidad y zona. Sin serie no hay patrón que documentar.");
+  else if (ps.length < 3) pasos.push("Hay " + ps.length + " registro(s). Una serie corta aún no muestra cadencia; siga registrando cada hecho comparable.");
+  if (ps.length > 1 && reps === 0) pasos.push("Marque con la casilla los registros que se repiten con uno anterior. Eso es lo que hace visible la repetición.");
+  if (!D.custodia.length) pasos.push("Cargue los archivos originales en Custodia para calcular su huella y encadenarlos.");
+  if (ESTADO_CADENA.estado === "rota") pasos.push("La cadena está rota. No sobrescriba nada: exporte, conserve los originales y documente la hora en que se detectó.");
+  if (instOk === 0) pasos.push("Identifique al menos un instrumento: sin marca, modelo, serie y calibración, un número no sirve de prueba.");
+  if (fichasPend) pasos.push("Complete " + fichasPend + " ficha(s) de delito transcribiendo ley, artículo, texto literal y pena de la fuente oficial vigente.");
+  if (faltanElems) pasos.push("Quedan " + faltanElems + " elemento(s) marcados como FALTA. Consiga la prueba o el dictamen que corresponda; la app no los presume.");
+  if (!D.autoridades.length) pasos.push("Registre las autoridades con las que ya hay comunicación y lo que se les pidió.");
+  if (sinAcuse) pasos.push("Hay " + sinAcuse + " comunicación(es) sin acuse. Pida acuse por escrito: un envío sin acuse no cuenta.");
+  if (porEstudiar) pasos.push("Hay " + porEstudiar + " hipótesis por estudiar en el cuaderno. Anote qué la sustenta, qué la descartaría y pase al estado que corresponda.");
+  if (!pasos.length) pasos.push("Con lo registrado, exporte el JSON y el manifiesto, y entréguelos junto con los originales verificados. La calificación y la firma no son de la app.");
+
+  porId("lista-siguiente").innerHTML = pasos.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("");
+}
+
+function unaLinea(v) {
+  return String(v == null ? "" : v).replace(/\r?\n|\r/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function cuerpoManifiesto() {
+  var L = [];
+  function add(s) { L.push(s == null ? "" : String(s)); }
+  var ps = patronesOrdenados();
+  var cad = cadenciaPatrones(ps);
+  var prom = promedioIntensidad(ps);
+  var tend = tendenciaPatrones(ps);
+  var sinAcuse = D.comunicaciones.filter(function (c) { return !acuseTexto(c); }).length;
+
+  add("CONSTA V2 — MANIFIESTO DE HECHOS Y MEDICIONES");
+  add("Generado: " + fmtFechaHora(iso()));
+  add("");
+  add("1. RESUMEN");
+  add("Registros de patrón: " + ps.length);
+  add("Registros de cuerpo y energía: " + D.cuerpo.length + " (" + TIPOS_CUERPO.map(function (tp) {
+    return tp.n + ": " + D.cuerpo.filter(function (r) { return r.tipo === tp.k; }).length;
+  }).join(" · ") + ")");
+  add("Archivos con huella en la cadena: " + D.custodia.length);
+  add("Estado de la cadena: " + (ESTADO_CADENA.estado === "intacta" ? "INTACTA" : ESTADO_CADENA.estado === "rota" ? "ROTA" : ESTADO_CADENA.estado === "vacia" ? "VACÍA" : "SIN VERIFICAR"));
+  add("Instrumentos identificados: " + D.instrumentos.filter(identificado).length + " de " + D.instrumentos.length);
+  add("Figuras probables registradas: " + D.delitos.length + " (ninguna calificada por la app)");
+  add("Autoridades registradas: " + D.autoridades.length);
+  add("Comunicaciones registradas: " + D.comunicaciones.length + " · sin acuse: " + sinAcuse);
+  add("Hipótesis por estudiar: " + D.hipotesis.filter(function (h) { return h.estado === "Por estudiar"; }).length + " de " + D.hipotesis.length + " registradas");
+  add("Notas libres registradas: " + D.notasLibres.length);
+  add("");
+  add("2. SERIE DE PATRONES");
+  add("Cadencia: " + cad.texto);
+  add("Intensidad promedio: " + (isFinite(prom) ? prom.toFixed(1) + " de 10" : "sin datos"));
+  add("Tendencia de intensidad: " + tend.texto + " (" + tend.detalle + ")");
+  if (!ps.length) add("Sin registros.");
+  ps.forEach(function (p, i) {
+    var previo = p.repiteCon ? ps.filter(function (x) { return x.id === p.repiteCon; })[0] : null;
+    add("[" + (i + 1) + "] " + p.fecha + " " + p.hora + " | lugar: " + unaLinea(p.lugar || "no registrado") +
+      " | duración: " + Number(p.duracion || 0) + " min | intensidad: " + p.intensidad + "/10 | zona: " + nombreZona(p.zona) +
+      " | repite: " + (p.repite ? "sí" : "no") + (previo ? " (con " + previo.fecha + " " + previo.hora + ")" : "") +
+      " | texto: " + unaLinea(p.texto));
+  });
+  add("");
+  add("3. CUERPO Y ENERGÍA");
+  add("Nota de cada registro: " + NOTA_CUERPO);
+  if (!D.cuerpo.length) add("Sin registros.");
+  TIPOS_CUERPO.forEach(function (tp) {
+    var rs = cuerpoOrdenado().filter(function (r) { return r.tipo === tp.k; });
+    add("■ " + tp.n + " — " + rs.length + " registro(s)");
+    rs.forEach(function (r, i) {
+      add("  [" + (i + 1) + "] " + r.fecha + " " + r.hora + " | lugar: " + unaLinea(r.lugar || "no registrado") +
+        " | intensidad: " + r.intensidad + "/10 | " + camposManifiestoCuerpo(tp, r) +
+        " | texto: " + unaLinea(r.texto || "no registrado") + " | notas: " + unaLinea(r.notas || "no registradas") +
+        " | nota: " + unaLinea(r.nota || NOTA_CUERPO));
+    });
+  });
+  add("");
+  add("4. CADENA DE CUSTODIA");
+  add("Regla: SHA-256(huella anterior + secuencia + nombre + bytes + tipo + SHA-256 del archivo + evento + fecha y hora + actor + aparato).");
+  if (!D.custodia.length) add("Sin archivos.");
+  D.custodia.forEach(function (r) {
+    add("#" + r.seq + " | " + fmtFechaHora(r.capturadoEn) + " | archivo: " + unaLinea(r.nombre) + " | " + r.bytes + " bytes | " +
+      unaLinea(r.mime) + " | SHA-256 archivo: " + r.sha256 + " | huella anterior: " + r.hashPrev + " | huella de cadena: " + r.hashActual +
+      " | evento: " + unaLinea(r.evento) + " | actor: " + unaLinea(r.actor) + " | aparato: " + unaLinea(r.dispositivo));
+  });
+  add("");
+  add("5. INSTRUMENTOS");
+  D.instrumentos.forEach(function (i) {
+    add("- " + i.tipo + " | marca: " + unaLinea(i.marca) + " | modelo: " + unaLinea(i.modelo) + " | serie: " + unaLinea(i.serie) +
+      " | calibración: " + unaLinea(i.calibracion) + " | usado por: " + unaLinea(i.usuario || "no registrado") +
+      " | identificación: " + (identificado(i) ? "completa" : "PENDIENTE DE CONFIRMAR") + " | sirve para: " + unaLinea(i.sirve));
+  });
+  add("");
+  add("6. FIGURAS PROBABLES (SIN CALIFICAR)");
+  D.delitos.forEach(function (d) {
+    add("■ " + d.nombre + " | cobertura documental: " + coberturaDelito(d));
+    add("  Ley: " + unaLinea(d.ley) + " | Artículo: " + unaLinea(d.articulo) + " | Pena o sanción: " + unaLinea(d.pena));
+    add("  Texto literal: " + unaLinea(d.texto));
+    (d.elementos || []).forEach(function (e) {
+      add("  - [" + e.cobertura.toUpperCase() + "] " + unaLinea(e.descripcion) + (e.nota ? " — " + unaLinea(e.nota) : ""));
+    });
+  });
+  add("");
+  add("7. AUTORIDADES");
+  if (!D.autoridades.length) add("Sin autoridades registradas.");
+  D.autoridades.forEach(function (a) {
+    add("- " + unaLinea(a.nombre) + " | cargo: " + unaLinea(a.cargo || "no registrado") + " | oficina: " + unaLinea(a.oficina || "no registrada") +
+      " | correo: " + unaLinea(a.correo || "no registrado") + " | teléfono: " + unaLinea(a.telefono || "no registrado") +
+      " | primer contacto: " + unaLinea(a.primerContacto || "no registrado") + " | se le pidió: " + unaLinea(a.pedido || "no registrado"));
+  });
+  add("");
+  add("8. COMUNICACIONES");
+  if (!D.comunicaciones.length) add("Sin comunicaciones registradas.");
+  D.comunicaciones.forEach(function (c) {
+    var a = autoridadPorId(c.autoridadId);
+    var lim = limiteComunicacion(c);
+    add("- " + c.fecha + " | autoridad: " + unaLinea(a ? a.nombre : "no encontrada") + " | tipo: " + unaLinea(c.tipo) +
+      " | asunto: " + unaLinea(c.asunto) + " | folio: " + unaLinea(c.folio || "sin folio") +
+      " | acuse: " + unaLinea(acuseTexto(c) || "SIN ACUSE") + " | plazo: " + (Number(c.plazo) > 0 ? c.plazo + " días" + (lim ? " (límite " + fmtFecha(lim.toISOString()) + ")" : "") : "no fijado") +
+      " | estado: " + estadoCom(c).texto + " | respuesta: " + unaLinea(c.respuesta || "sin respuesta registrada"));
+  });
+  add("");
+  add("9. CUADERNO DE HIPÓTESIS");
+  if (!D.hipotesis.length) add("Sin hipótesis registradas.");
+  hipotesisOrdenadas().forEach(function (h) {
+    add("- " + h.fecha + " | " + unaLinea(h.tecnologia) + " | estado: " + unaLinea(h.estado) +
+      " | lo que la sustenta: " + unaLinea(h.sustenta || "no registrado") +
+      " | lo que la descartaría: " + unaLinea(h.descartaria || "no registrado") +
+      " | notas: " + unaLinea(h.notas || "no registradas"));
+  });
+  add("");
+  add("10. NOTAS LIBRES");
+  if (!D.notasLibres.length) add("Sin notas libres registradas.");
+  notasLibresOrdenadas().forEach(function (n) {
+    add("- " + n.fecha + " | " + unaLinea(n.titulo) + " | leer en voz alta: " + (n.leerEnVozAlta ? "sí" : "no") +
+      " | texto: " + unaLinea(n.texto || "no registrado"));
+  });
+  add("");
+  add("11. PENDIENTES DE CONFIRMAR");
+  var pend = [];
+  D.delitos.forEach(function (d) {
+    ["ley", "articulo", "texto", "pena"].forEach(function (k) {
+      if (esPendiente(d[k])) pend.push(d.nombre + " · " + k);
+    });
+  });
+  D.instrumentos.forEach(function (i) {
+    ["marca", "modelo", "serie", "calibracion"].forEach(function (k) {
+      if (esPendiente(i[k])) pend.push(i.tipo + " · " + k);
+    });
+  });
+  if (pend.length) pend.forEach(function (x) { add("- " + x); });
+  else add("Sin campos marcados como PENDIENTE DE CONFIRMAR.");
+  add("");
+  add("12. AVISO");
+  add("Este documento se generó localmente. La aplicación no afirma causas, no clasifica delitos como ciertos, no firma y no envía datos a internet.");
+  add("La calificación de los hechos corresponde a la autoridad; la evaluación, al perito. Este manifiesto no sustituye al abogado ni al perito.");
+  add("La huella SHA-256 del encabezado corresponde al texto entre las marcas de inicio y fin del cuerpo. No es una firma. No firma.");
+  return L.join("\n");
+}
+
+async function exportarJSON() {
+  var b = porId("b-json");
+  b.disabled = true;
+  try {
+    await verificarCadena(true);
+    var datos = JSON.stringify(D);
+    var h = await sha256Hex(datos);
+    MOTOR_HUELLA = h.motor + " (SHA-256)";
+    var salida = JSON.stringify({
+      app: "CONSTA V2",
+      aviso: "Documenta hechos y mediciones. No afirma causas, no clasifica delitos como ciertos, no firma y no manda datos a internet.",
+      exportado: iso(),
+      algoritmo: "SHA-256",
+      motor: h.motor,
+      huellaSobre: "JSON.stringify(datos)",
+      huella: h.hex,
+      estadoCadena: ESTADO_CADENA.estado,
+      datos: D
+    }, null, 2);
+    descargar("CONSTA-V2-datos-" + selloArchivo() + ".json", salida, "application/json;charset=utf-8");
+    renderDatos();
+    aviso("JSON exportado con " + D.patrones.length + " registro(s), " + D.cuerpo.length + " de cuerpo y energía, " + D.custodia.length + " eslabón(es), " + D.hipotesis.length + " hipótesis y " + D.notasLibres.length + " nota(s). Huella: " + h.hex);
+  } catch (e) {
+    aviso("No se pudo exportar el JSON: " + (e && e.message ? e.message : "error desconocido"), "error");
+  }
+  b.disabled = false;
+}
+
+async function exportarManifiesto() {
+  var b = porId("b-manifiesto");
+  b.disabled = true;
+  b.textContent = "Generando…";
+  try {
+    await verificarCadena(true);
+    var cuerpo = cuerpoManifiesto();
+    var h = await sha256Hex(cuerpo);
+    MOTOR_HUELLA = h.motor + " (SHA-256)";
+    var inicio = "--- INICIO DEL CUERPO ---";
+    var fin = "--- FIN DEL CUERPO ---";
+    var doc = [
+      "CONSTA V2 · MANIFIESTO PARA REVISIÓN JURÍDICA",
+      "Generado: " + fmtFechaHora(iso()),
+      "Algoritmo: SHA-256 · motor: " + h.motor,
+      "Huella del cuerpo: " + h.hex,
+      "Verificación: la huella corresponde al texto situado entre las marcas. Cualquier cambio en el cuerpo produce otra huella.",
+      "",
+      inicio,
+      cuerpo,
+      fin,
+      "",
+      "Este documento no está firmado. No afirma causas, no clasifica delitos como ciertos y no manda nada a internet.",
+      "La calificación corresponde a la autoridad; la evaluación pericial, al perito. No sustituye al abogado ni al perito."
+    ].join("\n");
+    descargar("CONSTA-V2-manifiesto-" + selloArchivo() + ".txt", doc, "text/plain;charset=utf-8");
+    renderDatos();
+    aviso("Manifiesto exportado. Huella del cuerpo: " + h.hex);
+  } catch (e) {
+    aviso("No se pudo exportar el manifiesto: " + (e && e.message ? e.message : "error desconocido"), "error");
+  }
+  b.disabled = false;
+  b.textContent = "Exportar manifiesto para abogado";
+}
+
+function renderDatos() {
+  if (!porId("almacen-estado")) return;
+  var peso = 0;
+  try { peso = JSON.stringify(D).length; } catch (e) { peso = 0; }
+  porId("almacen-estado").textContent = EN_MEMORIA
+    ? "No se pudo escribir en el almacenamiento local. Los datos viven solo mientras esta pestaña siga abierta: exporte ahora y guarde el archivo. Nada se envía a internet."
+    : "Guardado local activo. Los datos quedan en este navegador y este aparato; no se envían a internet. Tamaño aproximado: " + fmtBytes(peso) + ".";
+  var totalEl = 0, cubiertos = 0;
+  D.delitos.forEach(function (d) {
+    totalEl += (d.elementos || []).length;
+    cubiertos += (d.elementos || []).filter(function (e) { return e.cobertura === "cubre"; }).length;
+  });
+  porId("datos-resumen").innerHTML = [
+    { n: D.patrones.length, e: "Registros de patrón" },
+    { n: D.cuerpo.length, e: "Registros de cuerpo y energía" },
+    { n: D.custodia.length, e: "Archivos con huella" },
+    { n: D.autoridades.length, e: "Autoridades" },
+    { n: D.comunicaciones.length, e: "Comunicaciones" },
+    { n: D.hipotesis.filter(function (h) { return h.estado === "Por estudiar"; }).length + " / " + D.hipotesis.length, e: "Hipótesis por estudiar" },
+    { n: D.notasLibres.length, e: "Notas libres" },
+    { n: cubiertos + " / " + totalEl, e: "Elementos con cobertura" }
+  ].map(function (x) {
+    return '<div class="kpi" style="min-height:80px"><div class="num chico">' + esc(x.n) + '</div><div class="etq">' + esc(x.e) + "</div></div>";
+  }).join("");
+  if (porId("c-hash-motor")) {
+    porId("c-hash-motor").textContent = "Huella en uso: " + MOTOR_HUELLA + ". Los archivos originales no se copian dentro de la app: solo se guarda su ficha y su huella. Conserve los originales.";
+  }
+}
+
+document.addEventListener("click", function (ev) {
+  if (!ev.target.closest) return;
+  var usar = ev.target.closest("[data-usar-autoridad]");
+  if (usar) {
+    var sel = porId("com-autoridad");
+    if (sel) {
+      sel.value = usar.getAttribute("data-usar-autoridad");
+      sel.focus();
+      try { sel.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
+    }
+    return;
+  }
+  if (ev.target.closest("#b-patron")) { addPatron(); return; }
+  if (ev.target.closest("#b-autoridad")) { addAutoridad(); return; }
+  if (ev.target.closest("#b-comunicacion")) { addComunicacion(); return; }
+  if (ev.target.closest("#b-siguiente")) { calcularPendientes(); return; }
+  if (ev.target.closest("#b-json")) { exportarJSON(); return; }
+  if (ev.target.closest("#b-manifiesto")) { exportarManifiesto(); return; }
+  if (ev.target.closest("#b-hipotesis")) { guardarHipotesis(); return; }
+  if (ev.target.closest("#b-nota")) { guardarNotaLibre(); return; }
+  var gc = ev.target.closest("[data-guardar-cuerpo]");
+  if (gc) { guardarCuerpo(tipoCuerpo(gc.getAttribute("data-guardar-cuerpo"))); return; }
+});
+
+document.addEventListener("input", function (ev) {
+  var t = ev.target;
+  if (t && t.id === "p-int") {
+    if (porId("p-int-val")) porId("p-int-val").textContent = t.value + " de 10";
+    t.setAttribute("aria-valuetext", t.value + " de 10");
+  }
+  if (t && t.id && /^cye-.+-int$/.test(t.id)) {
+    var txt = t.value + " de 10";
+    var vv = porId(t.id + "-val");
+    if (vv) vv.textContent = txt;
+    t.setAttribute("aria-valuetext", txt);
+  }
+});
+
+document.addEventListener("change", function (ev) {
+  var t = ev.target;
+  if (!t) return;
+  if (t.id === "p-repite") {
+    var sel = porId("p-repite-con");
+    if (sel) {
+      var tienePrevio = false;
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].value) { tienePrevio = true; break; }
+      }
+      sel.disabled = !t.checked || !tienePrevio;
+    }
+  }
+  if (t.id === "p-zona") renderPatron();
+});
+
+var PALETAS_CONSTA = {
+  neutra: { fondo: "#0d1319", texto: "#e8eff6", acento: "#6cb9d8" },
+  contraste: { fondo: "#000000", texto: "#ffffff", acento: "#ffe600" },
+  sepia: { fondo: "#2a2018", texto: "#f3e7d3", acento: "#d9a05b" },
+  verde: { fondo: "#0f1a14", texto: "#e2efe5", acento: "#6fcf97" },
+  azul: { fondo: "#071426", texto: "#e6f0ff", acento: "#4da3ff" },
+  ambar: { fondo: "#1d170d", texto: "#f6ead0", acento: "#e0b070" }
+};
+var PALETA_LLAVE = "consta_v2_paleta";
+
+function aplicarColoresPaleta(fondo, texto, acento) {
+  var raiz = document.documentElement;
+  raiz.style.setProperty("--fondo", fondo);
+  raiz.style.setProperty("--texto", texto);
+  raiz.style.setProperty("--acento", acento);
+}
+function leerPaletaGuardada() {
+  try { return JSON.parse(localStorage.getItem(PALETA_LLAVE) || "null"); }
+  catch (e) { return null; }
+}
+function guardarPaleta(obj) {
+  try { localStorage.setItem(PALETA_LLAVE, JSON.stringify(obj)); } catch (e) {}
+}
+function pintarSelectoresPaleta(fondo, texto, acento) {
+  if (porId("col-fondo")) porId("col-fondo").value = fondo;
+  if (porId("col-texto")) porId("col-texto").value = texto;
+  if (porId("col-acento")) porId("col-acento").value = acento;
+}
+function aplicarPreset(nombre) {
+  var p = PALETAS_CONSTA[nombre];
+  if (!p) return;
+  aplicarColoresPaleta(p.fondo, p.texto, p.acento);
+  pintarSelectoresPaleta(p.fondo, p.texto, p.acento);
+  if (porId("sel-paleta")) porId("sel-paleta").value = nombre;
+  guardarPaleta({ tipo: nombre, fondo: p.fondo, texto: p.texto, acento: p.acento });
+}
+function aplicarPaletaLibre() {
+  var fondo = porId("col-fondo") ? porId("col-fondo").value : "#0d1319";
+  var texto = porId("col-texto") ? porId("col-texto").value : "#e8eff6";
+  var acento = porId("col-acento") ? porId("col-acento").value : "#6cb9d8";
+  aplicarColoresPaleta(fondo, texto, acento);
+  if (porId("sel-paleta")) porId("sel-paleta").value = "personalizada";
+  guardarPaleta({ tipo: "personalizada", fondo: fondo, texto: texto, acento: acento });
+}
+function iniciarPaleta() {
+  var guardada = leerPaletaGuardada();
+  var base = (guardada && guardada.fondo && guardada.texto && guardada.acento)
+    ? guardada
+    : { tipo: "neutra", fondo: PALETAS_CONSTA.neutra.fondo, texto: PALETAS_CONSTA.neutra.texto, acento: PALETAS_CONSTA.neutra.acento };
+  aplicarColoresPaleta(base.fondo, base.texto, base.acento);
+  pintarSelectoresPaleta(base.fondo, base.texto, base.acento);
+  var sel = porId("sel-paleta");
+  if (sel) sel.value = (base.tipo === "personalizada" || PALETAS_CONSTA[base.tipo]) ? base.tipo : "neutra";
+  if (sel) sel.addEventListener("change", function () {
+    if (this.value === "personalizada") aplicarPaletaLibre();
+    else aplicarPreset(this.value);
+  });
+  ["col-fondo", "col-texto", "col-acento"].forEach(function (idp) {
+    var e = porId(idp);
+    if (e) e.addEventListener("input", aplicarPaletaLibre);
+  });
+}
+
+async function iniciar() {
+  cargar();
+  if (porId("p-fecha") && !porId("p-fecha").value) porId("p-fecha").value = hoyLocal();
+  if (porId("p-hora") && !porId("p-hora").value) porId("p-hora").value = horaLocal();
+  if (porId("com-fecha") && !porId("com-fecha").value) porId("com-fecha").value = hoyLocal();
+  renderPatron();
+  renderCuerpo();
+  renderInstrumentos();
+  renderCustodia();
+  renderDelitos();
+  renderAutoridades();
+  renderNotas();
+  renderDatos();
+  renderPanel();
+  if (D.custodia.length) {
+    await verificarCadena(true);
+  } else {
+    ESTADO_CADENA = { estado: "vacia", detalle: [], ts: iso() };
+    pintarCadena();
+    renderPanel();
+  }
+}
+
+iniciarPaleta();
+iniciar();
+</script>
+
+
+
+<script>
+/* PARCHE DE PALETAS, 12 de diciembre de 2026.
+   Aplica la paleta elegida aunque la inicializacion interna de la app falle. */
+(function(){
+  var PALETAS = {
+    juank:       { fondo:'#1a101e', texto:'#f0f0f0', acento:'#6cf91f' },
+    neutra:      { fondo:'#0d1319', texto:'#e8eff6', acento:'#6cb9d8' },
+    contraste:   { fondo:'#000000', texto:'#ffffff', acento:'#00e5ff' },
+    sepia:       { fondo:'#1a140c', texto:'#f2e6d0', acento:'#c98a3a' },
+    verde:       { fondo:'#0f1a13', texto:'#e3f0e5', acento:'#5fbf7a' },
+    azul:        { fondo:'#08121e', texto:'#dfeaf7', acento:'#4f9fe0' },
+    ambar:       { fondo:'#1b1508', texto:'#f5e9c9', acento:'#e0a63a' }
+  };
+  var LLAVE = 'paleta_elegida_v1';
+  function aplicar(f, t, a){
+    var r = document.documentElement;
+    r.style.setProperty('--fondo', f);
+    r.style.setProperty('--texto', t);
+    r.style.setProperty('--acento', a);
+    r.style.setProperty('--bg', f);
+    r.style.setProperty('--fg', t);
+    document.body.style.backgroundColor = f;
+    document.body.style.color = t;
+  }
+  function guardar(nombre, f, t, a){
+    try { localStorage.setItem(LLAVE, JSON.stringify({nombre:nombre, fondo:f, texto:t, acento:a})); } catch(e){}
+  }
+  function leer(){
+    try { return JSON.parse(localStorage.getItem(LLAVE) || 'null'); } catch(e){ return null; }
+  }
+  function enganchar(){
+    var s = document.getElementById('sel-paleta');
+    if (s && !s.__parchePaleta) {
+      s.__parchePaleta = true;
+      s.addEventListener('change', function(){
+        var v = this.value;
+        if (PALETAS[v]) { aplicar(PALETAS[v].fondo, PALETAS[v].texto, PALETAS[v].acento); guardar(v, PALETAS[v].fondo, PALETAS[v].texto, PALETAS[v].acento); }
+        else {
+          var f = (document.getElementById('col-fondo')||{}).value || '#0d1319';
+          var t = (document.getElementById('col-texto')||{}).value || '#e8eff6';
+          var a = (document.getElementById('col-acento')||{}).value || '#6cb9d8';
+          aplicar(f, t, a); guardar('personalizada', f, t, a);
+        }
+      });
+    }
+    ['col-fondo','col-texto','col-acento'].forEach(function(id){
+      var e = document.getElementById(id);
+      if (e && !e.__parchePaleta) {
+        e.__parchePaleta = true;
+        e.addEventListener('input', function(){
+          var f = (document.getElementById('col-fondo')||{}).value || '#0d1319';
+          var t = (document.getElementById('col-texto')||{}).value || '#e8eff6';
+          var a = (document.getElementById('col-acento')||{}).value || '#6cb9d8';
+          aplicar(f, t, a); guardar('personalizada', f, t, a);
+        });
+      }
+    });
+  }
+  function arrancar(){
+    var g = leer() || {nombre:'juank', fondo:'#1a101e', texto:'#f0f0f0', acento:'#6cf91f'};
+    if (g && g.nombre === 'juank') { g = {nombre:'juank', fondo:'#1a101e', texto:'#f0f0f0', acento:'#6cf91f'}; }
+    if (g && g.fondo) aplicar(g.fondo, g.texto, g.acento);
+    enganchar();
+    var s = document.getElementById('sel-paleta');
+    if (s && g && g.nombre) s.value = g.nombre;
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrancar);
+  else arrancar();
+  setTimeout(arrancar, 800);
+})();
+</script>
+
+
+<script>
+/* ARREGLO DE BOTONES, 12 de diciembre de 2026.
+   Los botones de hipotesis y notas no respondian al clic aunque su funcion si existe.
+   Aqui se les engancha el clic directo, sin tocar la logica de la app. */
+(function(){
+  function enganchar(){
+    var pares = [
+      ['b-hipotesis', 'guardarHipotesis'],
+      ['b-nota', 'guardarNotaLibre'],
+      ['b-patron', 'addPatron'],
+      ['b-autoridad', 'addAutoridad'],
+      ['b-comunicacion', 'addComunicacion']
+    ];
+    pares.forEach(function(p){
+      var b = document.getElementById(p[0]);
+      var f = window[p[1]];
+      if (b && typeof f === 'function' && !b.__enganchado) {
+        b.__enganchado = true;
+        b.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); f(); });
+      }
+    });
+    var botonesCuerpo = document.querySelectorAll('[data-guardar-cuerpo]');
+    Array.prototype.forEach.call(botonesCuerpo, function(b){
+      if (b.__enganchado) return;
+      b.__enganchado = true;
+      b.addEventListener('click', function(ev){
+        ev.preventDefault(); ev.stopPropagation();
+        var tipo = b.getAttribute('data-guardar-cuerpo');
+        try {
+          if (typeof window.guardarCuerpo === 'function' && typeof window.tipoCuerpo === 'function') {
+            window.guardarCuerpo(window.tipoCuerpo(tipo));
+          }
+        } catch(e){}
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enganchar);
+  else enganchar();
+  setTimeout(enganchar, 900);
+  setTimeout(enganchar, 2200);
+})();
+</script>
+
+
+<script>
+/* INSTALACION EN EL TELEFONO, 13 de diciembre de 2026.
+   El trabajador de servicio solo se registra cuando la app se abre por https,
+   que es cuando esta publicada. Abierta como archivo local, no hace nada. */
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  });
+}
+</script>
+
+</body>
+</html>

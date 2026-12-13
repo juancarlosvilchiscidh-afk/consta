@@ -1,0 +1,7 @@
+*.bak
+*.respaldo*
+_*.txt
+Thumbs.db
+desktop.ini
+node_modules/
+*.zip

@@ -1,0 +1,85 @@
+# CONSTA
+
+Registro fechado de hechos, mediciones y cadena de custodia.
+Documenta, no concluye. Funciona sin internet. No manda nada a ningun servidor.
+
+CONSTA es una aplicacion de una sola pagina, sin instalacion obligatoria, que sirve para
+que una persona comun pueda dejar constancia ordenada de lo que le esta pasando: que hecho,
+que dia, a que hora, en que lugar, con que testigo, con que documento y con que huella
+digital, de modo que el registro se pueda revisar despues por un juez, un perito o un
+periodista sin depender de la memoria de nadie.
+
+Nacio en Oaxaca, Mexico, para acompanar casos reales de acoso laboral, omision de
+autoridad y discriminacion, en manos de una persona que no tiene dinero para un despacho.
+Por eso es gratis para quien no puede pagar.
+
+## Que hace
+
+1. Guarda registros fechados de hechos, con lugar, personas presentes y notas.
+2. Convierte la repeticion en serie: si el mismo hecho se repite, lo muestra como patron.
+3. Guarda el catalogo de instrumentos que se usaron para medir, con marca, modelo, numero
+   de serie y calibracion, porque un numero sin aparato identificado no sirve de prueba.
+4. Sostiene una cadena de custodia de archivos: cada archivo entra con su huella SHA-256 y
+   la cadena se verifica de punta a punta. Si alguien cambia un byte, se nota.
+5. Muestra figuras juridicas probables con el elemento que hay que probar en cada una y
+   marca lo que falta, sin calificar delitos por su cuenta.
+6. Registra comunicaciones con autoridades y su estado: con folio, sin respuesta, vencida.
+7. Exporta todo en un archivo con su propia huella, para entregar o imprimir.
+
+## Que NO hace
+
+1. No afirma causas. No dice que a alguien le hayan hecho dano: eso lo dice la autoridad.
+2. No califica delitos como ciertos. Muestra figuras que podrian caber y lo que falta.
+3. No firma, no sella, no tramita y no envia nada por internet.
+4. No sustituye a un abogado, a un perito ni a una institucion.
+5. No inventa datos: lo que falta se queda marcado como PENDIENTE DE CONFIRMAR.
+6. No pide correo, telefono ni cuenta. No tiene servidor. Todo vive en el navegador.
+
+## Como se usa
+
+1. Descarga el archivo `app/CONSTA-V2.html` y abrelo con cualquier navegador moderno.
+2. O entra a la version publicada como pagina instalable y agregala a la pantalla de inicio.
+3. Los datos se quedan en el navegador de ese aparato. Si borras los datos del navegador,
+   se borran los registros: por eso la app exporta respaldos con huella.
+
+## Como se verifica que no esta alterado
+
+Cada registro y cada archivo llevan la huella SHA-256 calculada en el propio aparato.
+La cadena de custodia encadena cada huella con la anterior. Para revisar que nada se
+cambio, se usa la autoprueba de la app y se compara la huella del archivo exportado.
+
+## Estado del proyecto
+
+Version dos, en construccion abierta. Lo que ya funciona esta en la app y se puede probar.
+Lo que falta esta en `ROADMAP.md`, en orden, con el criterio de que primero va lo que
+protege a la persona y despues lo que se ve bonito.
+
+## Como ayudar
+
+Sin dinero tambien se ayuda, y hace falta de todo:
+
+1. Probar la app con un caso real y reportar que se rompio.
+2. Traducir textos al ingles, al mixteco o a otra lengua.
+3. Escribir plantillas de escritos por materia: laboral, administrativo, penal, familiar.
+4. Revisar los articulos de ley: la app no inventa derecho, y cada figura necesita su
+   articulo, su texto literal y su pena, tomados de la fuente oficial vigente.
+5. Disenar o mejorar la accesibilidad: la app se usa con lector de voz y con teclado.
+6. Revisar el codigo y abrir discusiones tecnicas.
+
+Antes de escribir codigo, lee `CONTRIBUTING.md`. Las tareas marcadas con
+`buen primer paso` estan pensadas para quien llega por primera vez.
+
+## Licencia
+
+GNU Affero General Public License, version 3. Ver `LICENSE`.
+
+Se eligio esa licencia a proposito: cualquiera puede usar, copiar, modificar y mejorar la
+app, y si la publica como servicio tiene que compartir las mejoras. Lo que se construye
+con dinero publico o con trabajo de la comunidad no se puede cerrar despues.
+
+## Aviso legal
+
+CONSTA no es un despacho juridico, no da asesoria legal personalizada y no sustituye la
+opinion de una persona abogada. Tampoco es una prueba por si misma: es un registro
+ordenado que puede servir de base para una prueba. La valoracion final siempre es de la
+autoridad.

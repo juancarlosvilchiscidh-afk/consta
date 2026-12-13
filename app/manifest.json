@@ -1,0 +1,16 @@
+{
+  "name": "CONSTA · constancia de hechos",
+  "short_name": "CONSTA",
+  "description": "Registro fechado de hechos, mediciones y cadena de custodia. Documenta, no afirma causas. Funciona sin internet.",
+  "start_url": "./CONSTA-V2.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a101e",
+  "theme_color": "#1a101e",
+  "lang": "es-MX",
+  "icons": [
+    { "src": "consta-logo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "consta-logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
