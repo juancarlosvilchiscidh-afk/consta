@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CONSTA · constancia de hechos con fecha y con huella</title>
+<meta name="description" content="CONSTA documenta hechos, mediciones y cadena de custodia sin internet y sin cuentas. Gratis para las personas afectadas.">
+<meta name="theme-color" content="#1a101e">
+<style>
+  :root{
+    --fondo:#1a101e; --caja:#241830; --caja2:#2c1e3a;
+    --texto:#f0f0f0; --tenue:#b9a8c6;
+    --verde:#6cf91f; --cian:#22d3ee; --violeta:#b266ff; --naranja:#ff7a00;
+    --linea:rgba(240,240,240,.14); --acento:#22d3ee; --marca:#22d3ee;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#1a101e;
+    color:var(--texto); font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.6; font-size:17px;
+  }
+  .ancho{max-width:1080px;margin:0 auto;padding:0 22px}
+  header{padding:26px 0 10px}
+  .barra{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .marca{display:flex;align-items:center;gap:10px}
+  .marca svg{color:var(--marca);display:block;flex:0 0 auto}
+  .marca b{font-size:22px;letter-spacing:.2px;font-weight:650;white-space:nowrap;color:var(--texto)}
+  .marca b .sta{color:var(--verde)}
+  .marca b .v2{font-style:normal;font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--tenue);
+    border:1px solid rgba(240,240,240,.28);padding:1px 7px;border-radius:20px;margin-left:7px;vertical-align:2px}
+  .marca .lema{font-size:11px;letter-spacing:.06em;color:var(--tenue);display:block;margin-top:1px}
+  .marca b .sta{display:inline}
+  nav a{color:var(--tenue);text-decoration:none;margin-left:18px;font-size:14px}
+  nav a:hover{color:var(--acento)}
+
+  .hero{padding:46px 0 30px}
+  .hero h1{font-size:clamp(30px,4.4vw,50px);line-height:1.15;margin:0 0 16px;letter-spacing:-.01em}
+  .hero h1 em{font-style:normal;color:var(--verde)}
+  .hero p{font-size:clamp(17px,2vw,20px);color:var(--tenue);max-width:760px;margin:0 0 26px}
+  .botones{display:flex;gap:12px;flex-wrap:wrap}
+  .boton{display:inline-block;padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--linea)}
+  .boton.fuerte{background:var(--verde);color:#0d1014;border-color:transparent}
+  .boton.suave{background:var(--caja);color:var(--texto)}
+  .boton:hover{filter:brightness(1.08)}
+
+  section{padding:34px 0;border-top:1px solid var(--linea)}
+  h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 8px}
+  .sub{color:var(--tenue);margin:0 0 22px;max-width:780px}
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .caja{background:var(--caja);border:1px solid var(--linea);border-radius:16px;padding:20px}
+  .caja h3{margin:0 0 8px;font-size:17px;color:var(--acento)}
+  .caja p{margin:0;color:var(--tenue);font-size:15px}
+  .lista{margin:14px 0 0;padding-left:20px;color:var(--tenue)}
+  .lista li{margin-bottom:8px}
+  .paso{display:flex;gap:14px;margin-bottom:16px}
+  .num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--caja2);border:1px solid var(--marca);
+       color:var(--marca);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .paso p{margin:0;color:var(--tenue)}
+  .paso b{color:var(--texto)}
+  .precios .caja.destacada{border-color:var(--acento);box-shadow:0 0 0 1px var(--acento) inset}
+  .precio{font-size:26px;font-weight:700;color:var(--acento);margin:6px 0 10px}
+  .aviso{background:var(--caja2);border:1px solid var(--linea);border-left:4px solid var(--marca);
+         border-radius:12px;padding:16px 18px;color:var(--tenue);font-size:15px}
+  footer{padding:34px 0 46px;border-top:1px solid var(--linea);color:var(--tenue);font-size:13px}
+  footer b{color:var(--texto)}
+  .pie-flex{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  a{color:var(--acento)}
+
+  h1 em{color:var(--verde)}
+  .boton.fuerte{background:var(--verde);color:#000}
+  a{color:var(--verde)}
+  .caja h3{color:var(--texto)}
+  .num{border-color:var(--verde);color:var(--verde);background:rgba(108,249,31,.10)}
+  .aviso{border-left-color:var(--violeta)}
+  .precio{color:var(--verde)}
+  section{border-top:1px solid rgba(240,240,240,.12)}
+  .caja{background:var(--caja)}
+  .aviso{background:var(--caja2)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="ancho barra">
+    <div class="marca">
+      <svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 4 L89 26 L89 74 L50 96 L11 74 L11 26 Z" fill="none" stroke="currentColor" stroke-width="3.2"/>
+        <path d="M50 11 L83 30 L83 70 L50 89 L17 70 L17 30 Z" fill="none" stroke="currentColor" stroke-width="0.9" opacity=".5"/>
+        <g stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round">
+          <path d="M44.9 56.1 A6 7 0 0 1 44.4 50"/><path d="M44.7 49.1 A6 7 0 0 1 49.6 45.5"/>
+          <path d="M50.5 45.5 A6 7 0 0 1 55.1 56.1"/><path d="M42.8 58.4 A8.6 10 0 0 1 41.8 49.6"/>
+          <path d="M42.3 48.4 A8.6 10 0 0 1 49.3 42.9"/><path d="M50.5 42.9 A8.6 10 0 0 1 57.3 58.4"/>
+          <path d="M40.7 60.8 A11.3 13.1 0 0 1 39.2 49.4"/><path d="M39.8 47.7 A11.3 13.1 0 0 1 48.7 40.4"/>
+          <path d="M50.3 40.3 A11.3 13.1 0 0 1 59.3 60.8"/><path d="M38.7 63.3 A13.9 16.2 0 0 1 36.6 49.4"/>
+          <path d="M37.3 47.2 A13.9 16.2 0 0 1 48.1 37.8"/><path d="M50 37.6 A13.9 16.2 0 0 1 61.3 63.3"/>
+          <path d="M36.9 66 A16.6 19.2 0 0 1 34 49.4"/><path d="M34.7 46.9 A16.6 19.2 0 0 1 47.3 35.3"/>
+          <path d="M49.6 35 A16.6 19.2 0 0 1 63.2 66"/><path d="M35.1 68.7 A19.2 22.3 0 0 1 31.3 49.7"/>
+          <path d="M32.1 46.7 A19.2 22.3 0 0 1 46.3 32.8"/><path d="M49 32.4 A19.2 22.3 0 0 1 64.9 68.7"/>
+          <path d="M33.4 71.6 A21.9 25.4 0 0 1 28.6 50.1"/><path d="M29.4 46.7 A21.9 25.4 0 0 1 45.3 30.4"/>
+          <path d="M48.3 29.9 A21.9 25.4 0 0 1 66.6 71.6"/><path d="M31.8 74.6 A24.5 28.4 0 0 1 25.9 50.7"/>
+          <path d="M26.7 46.8 A24.5 28.4 0 0 1 44.1 28"/><path d="M47.4 27.3 A24.5 28.4 0 0 1 68.2 74.6"/>
+          <path d="M30.3 77.8 A27.2 31.5 0 0 1 23.1 51.4"/><path d="M24 47.1 A27.2 31.5 0 0 1 42.7 25.7"/>
+          <path d="M46.5 24.8 A27.2 31.5 0 0 1 69.7 77.8"/>
+        </g>
+        <text x="50" y="83" text-anchor="middle" font-family="'Courier New',monospace" font-size="15" font-weight="900" fill="currentColor">C</text>
+      </svg>
+      <div>
+        <b>CON<span class="sta">STA</span><i class="v2">V2</i></b>
+        <span class="lema">CONSTANCIA DE HECHOS</span>
+      </div>
+    </div>
+    <nav>
+      <a href="#que-es">Qué es</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#precios">Precios</a>
+      <a href="#privacidad">Privacidad</a>
+      <a href="#limites">Límites</a>
+    </nav>
+  </div>
+</header>
+
+<div class="ancho hero">
+  <h1>Lo que te pasa, con fecha, con lugar y <em>con huella</em>.</h1>
+  <p>CONSTA registra hechos, síntomas y mediciones, y los encadena con una huella que delata cualquier
+  cambio. Funciona sin internet, sin cuentas y sin servidores: todo se queda en tu teléfono o en tu
+  computadora. Gratis para las personas afectadas, para siempre.</p>
+  <div class="botones">
+    <a class="boton fuerte" href="#descargar">Quiero CONSTA</a>
+    <a class="boton suave" href="#como">Ver cómo funciona</a>
+  </div>
+</div>
+
+<section id="que-es">
+  <div class="ancho">
+    <h2>Qué es CONSTA</h2>
+    <p class="sub">Una herramienta para quien vive un daño y una omisión institucional, y para quien lo acompaña
+    profesionalmente. No diagnostica, no acusa y no firma: ordena y prueba lo que la persona registra.</p>
+    <p class="sub">Se pensó para quien sufre acoso o daño y quiere levantar su propia denuncia sin ser experto en
+    leyes: reporteros y periodistas, personas defensoras de derechos humanos, quienes viven acoso
+    gubernamental o persecución política, acoso grupal organizado, acoso sexual, acoso laboral, social
+    o vecinal, robo o fraude en transferencias y problemas con bancos o plataformas. Y en general,
+    para cualquier persona que esté siendo acosada en cualquier nivel y quiera documentar antes de
+    reclamar.</p>
+    <div class="aviso" style="margin-bottom:22px">
+      <b>Y una cosa que hay que decir sin adornos:</b> CONSTA no sustituye a un abogado ni puede
+      garantizar el resultado de un juicio. Lo que sí hace es quitarte la parte más pesada y más
+      cara: reunir y ordenar la prueba, armarte la lista de lo que te falta, y redactar el borrador
+      con los datos ya puestos. Para un caso simple puede ser suficiente para presentar por tu
+      cuenta. Para un caso complejo, eso te deja lista para llegar con un abogado y que cobre por
+      estrategia y no por ordenar papeles.
+    </div>
+    <div class="rejilla">
+      <div class="caja"><h3>Patrones, no hechos suelto</h3><p>Registra síntomas con hora, zona del cuerpo e intensidad, y muestra si se repiten, cada cuánto y si crecen.</p></div>
+      <div class="caja"><h3>Mediciones con instrumento</h3><p>Guarda el aparato que midió: marca, modelo y número de serie. Un número sin aparato identificado no sirve de prueba.</p></div>
+      <div class="caja"><h3>Cadena de custodia</h3><p>Cada archivo entra con su huella SHA-256 y se encadena con el anterior. Si alguien lo cambia, la cadena se rompe y se nota.</p></div>
+      <div class="caja"><h3>Delitos con su base</h3><p>Figuras probables con artículo, texto literal, pena y los elementos que hay que probar, marcando lo que falta.</p></div>
+      <div class="caja"><h3>Autoridades y respuestas</h3><p>A quién se pidió qué, con fecha, folio y acuse. El silencio también queda registrado.</p></div>
+      <div class="caja"><h3>Hipótesis ordenadas</h3><p>Un cuaderno donde cada idea anota qué la sustenta y qué la descartaría. Así una sospecha no se confunde con un hecho.</p></div>
+    </div>
+    <h3 style="margin-top:26px">Para quién está pensada</h3>
+    <div class="rejilla">
+      <div class="caja"><h3>Periodistas y reporteros</h3><p>Para documentar amenazas, vigilancia y hostigamiento con fecha, fuente y respaldo.</p></div>
+      <div class="caja"><h3>Defensores de derechos humanos</h3><p>Para sostener patrones de agresión y omisión con una cadena verificable.</p></div>
+      <div class="caja"><h3>Acoso laboral y sexual</h3><p>Fechas, testigos, mensajes y respuestas institucionales, en un solo lugar.</p></div>
+      <div class="caja"><h3>Acoso vecinal, social o grupal</h3><p>Para quien es hostigado por varios a la vez y necesita ver el patrón, no solo el incidente.</p></div>
+      <div class="caja"><h3>Persecución política o gubernamental</h3><p>Para documentar la omisión de la autoridad y el silencio ante lo pedido.</p></div>
+      <div class="caja"><h3>Fraudes y transferencias</h3><p>Comprobantes, fechas, folios y respuestas del banco o la plataforma, con su huella.</p></div>
+      <div class="caja"><h3>Discapacidad y trato desigual</h3><p>Para mostrar discriminar con hechos fechados y no con impresiones.</p></div>
+      <div class="caja"><h3>Quien quiere demandar sin saber de leyes</h3><p>Te ordena la prueba y te arma el borrador. Y si el caso es complejo, te deja lista para un abogado.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="ancho">
+    <h2>Cómo funciona</h2>
+    <p class="sub">Cuatro pasos, sin internet en ninguno.</p>
+    <div class="paso"><div class="num">1</div><p><b>Se registra el hecho.</b> Fecha, hora, lugar, zona del cuerpo e intensidad, con palabras propias. Sin conclusiones.</p></div>
+    <div class="paso"><div class="num">2</div><p><b>Se mide lo que se pueda medir.</b> Batería, línea eléctrica, radiofrecuencia, temperatura de un líquido o de la piel, con el instrumento y su número de serie.</p></div>
+    <div class="paso"><div class="num">3</div><p><b>Se encadena.</b> Cada archivo entra con su huella y el índice se sella con la huella anterior. Un botón verifica si la cadena está intacta.</p></div>
+    <div class="paso"><div class="num">4</div><p><b>Se exporta.</b> Un paquete en texto y en JSON, con fecha y huella, para entregarlo a un abogado, a un perito o a una autoridad.</p></div>
+  </div>
+</section>
+
+<section id="precios" class="precios">
+  <div class="ancho">
+    <h2>Precios</h2>
+    <p class="sub">La persona afectada no paga. Nunca. El que gana dinero con la herramienta es el que la sostiene.</p>
+    <div class="rejilla">
+      <div class="caja destacada">
+        <h3>Persona afectada</h3>
+        <div class="precio">Gratis</div>
+        <ul class="lista">
+          <li>Completa, sin marca de agua y sin límite de registros</li>
+          <li>Sin cuenta, sin tarjeta y sin internet</li>
+          <li>Exportación abierta: tus datos se leen con o sin la app</li>
+        </ul>
+      </div>
+      <div class="caja">
+        <h3>Despacho y organización</h3>
+        <div class="precio">Simbólico por usuario</div>
+        <ul class="lista">
+          <li>Expedientes y plantillas para varios casos</li>
+          <li>Firma de la cadena por el despacho</li>
+          <li>Nunca se cobra por abrir el archivo del cliente</li>
+        </ul>
+      </div>
+      <div class="caja">
+        <h3>Institución</h3>
+        <div class="precio">Convenio anual</div>
+        <ul class="lista">
+          <li>Licencia institucional y auditoría</li>
+          <li>Capacitación e implantación</li>
+          <li>Con una parte fija destinada al fondo de soporte gratuito</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="privacidad">
+  <div class="ancho">
+    <h2>Privacidad, dicha claro</h2>
+    <div class="aviso">
+      <b>Nada sale de tu aparato.</b> CONSTA no tiene servidores, no pide cuentas y no envía datos.
+      No hay telemetría, no hay nube y no hay terceros. Lo que registras vive en tu teléfono o en tu
+      computadora, y tú decides cuándo y a quién se lo entregas con la exportación. Si borras la app,
+      tus registros siguen en el archivo que exportaste.
+    </div>
+  </div>
+</section>
+
+<section id="limites">
+  <div class="ancho">
+    <h2>Lo que CONSTA no hace, y es a propósito</h2>
+    <ul class="lista">
+      <li>No afirma la causa de nada: registra lo percibido y lo medido.</li>
+      <li>No clasifica delitos como ciertos: muestra las figuras que caben y lo que cada una exige probar.</li>
+      <li>No firma y no sustituye a un abogado, a un perito ni a un médico.</li>
+      <li>La integridad no es veracidad: la huella prueba que un registro no cambió después de sellarse,
+      no que el hecho ocurrió. Eso lo valora la autoridad con las pruebas.</li>
+      <li>No hace diagnósticos ni mediciones por sí sola: guarda lo que tú reportas y lo que un instrumento marca.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="descargar">
+  <div class="ancho">
+    <h2>Descargar</h2>
+    <p class="sub">La versión instalable se publica aquí. Mientras tanto, la app corre como archivo, sin instalar nada.</p>
+    <div class="botones">
+      <a class="boton suave" href="app/CONSTA-V2.html">Abrir la aplicación</a>
+      <a class="boton suave" href="#contacto">Pedir información</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="ancho pie-flex">
+    <div>
+      <b>CONSTA</b> · constancia de hechos, con fecha y con huella.<br>
+      Proyecto en construcción, nacido de un caso real en la sierra de Oaxaca.
+    </div>
+    <div>
+      Contacto: <a href="mailto:juancarlos.cidh@pm.me">juancarlos.cidh@pm.me</a><br>
+      Aviso: esta página no recibe datos. La aplicación funciona sin conexión.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
