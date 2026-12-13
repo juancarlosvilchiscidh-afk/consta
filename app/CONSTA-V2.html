@@ -617,6 +617,27 @@ tbody tr:hover{background:color-mix(in srgb,var(--acento) 4%,transparent)}
       CONSTA V2 · documento local. No afirma causas. No clasifica delitos como ciertos. No firma. No manda nada a internet.
     </div>
   </section>
+
+  <section id="s-semaforo">
+    <h2>Semáforo de la denuncia</h2>
+    <p class="mini">Diez reglas fijas. Cada una se contesta sola con lo que ya está registrado en la app, sin opiniones y sin inteligencia artificial. El semáforo no dice si el delito está probado: dice si el registro está completo para llevarlo a una consulta o a una autoridad.</p>
+    <div class="rejilla" style="margin-bottom:14px">
+      <div class="kpi"><div class="num" id="sem-cumple">0</div><div class="etq">Reglas cumplidas de diez</div></div>
+      <div class="kpi"><div class="num chico" id="sem-luz">—</div><div class="etq">Semáforo</div></div>
+      <div class="kpi"><div class="num chico" id="sem-faltan">—</div><div class="etq">Reglas por completar</div></div>
+    </div>
+    <div class="tarjeta">
+      <h3 style="margin-top:0">Las diez reglas</h3>
+      <div id="sem-lista"></div>
+    </div>
+    <div class="aviso calido" id="sem-veredicto">Todavía no se ha evaluado. Pulse el botón para ver el resultado.</div>
+    <button class="accion" id="b-semaforo">Evaluar otra vez</button>
+    <button class="suave" id="b-semaforo-txt">Descargar el semáforo en texto, con su huella</button>
+    <div class="nota-firma">
+      El semáforo ordena el registro. No afirma causas. No clasifica delitos como ciertos. No firma. La calificación corresponde a la autoridad y la evaluación, al perito.
+    </div>
+  </section>
+
 </main>
 
 <nav aria-label="Módulos">
@@ -629,6 +650,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--acento) 4%,transparent)}
   <button data-tab="autoridades">Autoridades</button>
   <button data-tab="notas">NOTAS</button>
   <button data-tab="datos">Datos</button>
+  <button data-tab="semaforo">Semáforo</button>
 </nav>
 
 <script>
@@ -2480,6 +2502,7 @@ async function exportarJSON() {
       datos: D
     }, null, 2);
     descargar("CONSTA-V2-datos-" + selloArchivo() + ".json", salida, "application/json;charset=utf-8");
+    D.meta = D.meta || {}; D.meta.ultimoRespaldo = iso(); guardar();
     renderDatos();
     aviso("JSON exportado con " + D.patrones.length + " registro(s), " + D.cuerpo.length + " de cuerpo y energía, " + D.custodia.length + " eslabón(es), " + D.hipotesis.length + " hipótesis y " + D.notasLibres.length + " nota(s). Huella: " + h.hex);
   } catch (e) {
@@ -2824,6 +2847,257 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     navigator.serviceWorker.register('./sw.js').catch(function(){});
   });
 }
+</script>
+
+
+<script>
+/* ==================== SEMAFORO DE LAS DIEZ REGLAS ====================
+   Reglas fijas, sin opiniones y sin inteligencia artificial.
+   Cada regla se contesta con lo que ya esta registrado en la app.
+   No dice si el delito esta probado: dice si el registro esta completo.
+   Regla de puntaje: verde con nueve o diez, amarillo de cinco a ocho, rojo por debajo de cinco.
+*/
+(function(){
+  var REGLAS = [
+    {
+      n: "Fecha y hora del hecho",
+      d: "Al menos un registro con fecha y con hora.",
+      f: function(){
+        var q = (D.patrones || []).filter(function(x){ return x.fecha && x.hora; });
+        return [q.length > 0, q.length ? ("Registros con fecha y hora: " + q.length) : "Ningun registro tiene fecha y hora."];
+      },
+      c: "Abra Patron y guarde el hecho con fecha y con hora. Si no sabe la hora exacta, ponga la mas cercana y anotelo en el texto."
+    },
+    {
+      n: "Lugar del hecho",
+      d: "Al menos un registro con el lugar escrito.",
+      f: function(){
+        var q = (D.patrones || []).filter(function(x){ return x.lugar && String(x.lugar).trim(); });
+        return [q.length > 0, q.length ? ("Registros con lugar: " + q.length) : "ningun registro tiene lugar."];
+      },
+      c: "Escriba el lugar en el registro: cuarto, casa, trabajo, calle y el nombre del sitio."
+    },
+    {
+      n: "Relato con palabras propias",
+      d: "Al menos un registro con cuarenta palabras o mas en el texto.",
+      f: function(){
+        var mejor = 0;
+        (D.patrones || []).forEach(function(x){
+          var n = String(x.texto || "").trim().split(/\s+/).filter(Boolean).length;
+          if (n > mejor) mejor = n;
+        });
+        return [mejor >= 40, "El registro mas largo tiene " + mejor + " palabras."];
+      },
+      c: "Escriba lo que se sintio y lo que se observo, sin causa y sin adjetivos, hasta pasar de cuarenta palabras."
+    },
+    {
+      n: "Serie, no suceso suelto",
+      d: "Dos registros o mas, para que se vea la repeticion.",
+      f: function(){
+        var q = (D.patrones || []).length;
+        return [q >= 2, "Registros en la serie: " + q];
+      },
+      c: "Registre cada vez que ocurra, aunque sea veinte minutos y aunque no tenga ganas. La repeticion es lo que la hace visible."
+    },
+    {
+      n: "Archivo original con huella",
+      d: "Al menos un archivo encadenado en la custodia.",
+      f: function(){
+        var q = (D.custodia || []).length;
+        return [q >= 1, "Eslabones en la cadena: " + q];
+      },
+      c: "Abra Custodia y cargue una foto, un audio, un video o un documento. La app le calcula su huella SHA-256 y la encadena."
+    },
+    {
+      n: "Cadena de custodia verificada",
+      d: "La cadena se recalculo y no presenta alteracion.",
+      f: function(){
+        var e = (typeof ESTADO_CADENA !== "undefined" && ESTADO_CADENA) ? ESTADO_CADENA.estado : "vacia";
+        if (e === "ok") return [true, "La cadena se verifico y esta completa."];
+        if (e === "rota") return [false, "La cadena presenta una alteracion."];
+        if (e === "vacia") return [false, "Todavia no hay archivos en la cadena."];
+        return [false, "La cadena aun no se ha verificado."];
+      },
+      c: "Entre a Custodia y pulse verificar. Si sale alteracion, revise cual eslabon cambió y no borre el original."
+    },
+    {
+      n: "Persona o institucion identificada",
+      d: "Al menos una autoridad o persona registrada con nombre.",
+      f: function(){
+        var a = (D.autoridades || []).length;
+        return [a >= 1, "Autoridades o personas registradas: " + a];
+      },
+      c: "Abra Autoridades y registre a quien corresponde: institucion, area, nombre y cargo si se conocen."
+    },
+    {
+      n: "Materia y figura juridica identificada",
+      d: "Al menos una figura con un elemento ya cubierto por el registro.",
+      f: function(){
+        // Solo cuenta lo que la persona marco. La app trae elementos de ejemplo y eso no es prueba.
+        var del = D.delitos || [];
+        var semilla = {};
+        try {
+          if (typeof delitosBase === "function") {
+            delitosBase().forEach(function(x){
+              semilla[x.id] = {};
+              (x.elementos || []).forEach(function(y){ semilla[x.id][y.id] = y.cobertura; });
+            });
+          }
+        } catch (e) { semilla = {}; }
+        var puestos = 0, cubiertos = 0;
+        del.forEach(function(x){
+          var base = semilla[x.id] || {};
+          (x.elementos || []).forEach(function(y){
+            var era = base[y.id];
+            var ahora = y.cobertura;
+            if (era !== undefined && ahora !== era) {
+              puestos++;
+              if (ahora === "cubre") cubiertos++;
+            }
+          });
+        });
+        var ok = cubiertos >= 1;
+        var txt = ok ? ("Elementos que usted marco como cubiertos: " + cubiertos + " de " + puestos + " cambios que hizo.")
+                     : (puestos ? ("Usted marco " + puestos + " elemento(s), pero ninguno como cubierto.")
+                                : "Todavia no ha marcado ningun elemento en la tabla de delitos.");
+        return [ok, txt];
+      },
+      c: "Abra Delitos, elija la figura que mas se parezca y marque lo que el registro ya prueba. Lo que falte se queda marcado como falta."
+    },
+    {
+      n: "Comunicacion con acuse o folio",
+      d: "Al menos una comunicacion registrada con folio o con acuse.",
+      f: function(){
+        var q = (D.comunicaciones || []).filter(function(c){
+          return (c.acuse && String(c.acuse).trim()) || (c.folio && String(c.folio).trim());
+        });
+        return [q.length >= 1, "Comunicaciones con folio o acuse: " + q.length];
+      },
+      c: "Registre la comunicacion en Autoridades, con su folio o su acuse. Sin acuse no cuenta."
+    },
+    {
+      n: "Respaldo exportado fuera del aparato",
+      d: "Se exporto cuando menos una vez, para no depender del navegador.",
+      f: function(){
+        var m = D.meta || {};
+        var ok = !!m.ultimoRespaldo;
+        return [ok, ok ? ("Ultimo respaldo exportado: " + String(m.ultimoRespaldo).replace("T"," ").slice(0,19)) : "No hay respaldo exportado."];
+      },
+      c: "Entre a Datos y exporte el JSON. Guardelo fuera del aparato, en la unidad F o en un correo suyo. Si se borra el navegador, se borran los registros."
+    }
+  ];
+
+  function luz(puntos){
+    if (puntos >= 9) return { nombre: "VERDE", color: "#6cf91f", texto: "El registro esta completo para llevarlo a consulta o a una autoridad." };
+    if (puntos >= 5) return { nombre: "AMARILLO", color: "#e0b070", texto: "El registro va encaminado, pero le faltan piezas para sostenerse." };
+    return { nombre: "ROJO", color: "#e79494", texto: "Todavia falta lo basico. Empiece por fecha, lugar y relato." };
+  }
+
+  function evaluar(){
+    var res = [];
+    for (var i = 0; i < REGLAS.length; i++) {
+      var r = REGLAS[i], cumple = false, detalle = "no se pudo evaluar";
+      try { var v = r.f(); cumple = !!v[0]; detalle = v[1] || ""; }
+      catch (e) { detalle = "no se pudo evaluar: " + (e && e.message ? e.message : "error"); }
+      res.push({ numero: i + 1, nombre: r.n, criterio: r.d, cumple: cumple, detalle: detalle, como: r.c });
+    }
+    return res;
+  }
+
+  function pintar(){
+    if (typeof D === "undefined" || !D) return;
+    var res = evaluar();
+    var puntos = res.filter(function(x){ return x.cumple; }).length;
+    var l = luz(puntos);
+    var el;
+
+    el = document.getElementById("sem-cumple"); if (el) el.textContent = String(puntos);
+    el = document.getElementById("sem-luz"); if (el) { el.textContent = l.nombre; el.style.color = l.color; }
+    el = document.getElementById("sem-faltan"); if (el) el.textContent = String(10 - puntos);
+
+    var lista = document.getElementById("sem-lista");
+    if (lista) {
+      lista.innerHTML = res.map(function(x){
+        var marca = x.cumple ? '<span class="et et-ok">Cumple</span>' : '<span class="et et-pend">Falta</span>';
+        return '<div class="tarjeta plana" style="margin:8px 0;border-left:4px solid ' + (x.cumple ? "#6cf91f" : "#5a4152") + '">' +
+          '<div class="derecha" style="justify-content:space-between;align-items:center;gap:10px">' +
+          '<b>Regla ' + x.numero + '. ' + x.nombre + '</b>' + marca + '</div>' +
+          '<div class="mini" style="margin-top:4px">' + x.criterio + '</div>' +
+          '<div class="mini" style="margin-top:4px">' + (x.detalle || "") + '</div>' +
+          (x.cumple ? '' : '<div class="mini" style="margin-top:4px">Como completarla: ' + x.como + '</div>') +
+          '</div>';
+      }).join("");
+    }
+
+    var ver = document.getElementById("sem-veredicto");
+    if (ver) {
+      ver.innerHTML = '<b>' + l.nombre + '.</b> ' + l.texto +
+        ' Reglas cumplidas: ' + puntos + ' de 10. Por completar: ' + (10 - puntos) + '.' +
+        '<br>El semaforo no afirma causas ni califica delitos. Solo mide la completitud del registro.';
+    }
+    return { puntos: puntos, luz: l.nombre, res: res };
+  }
+
+  window.renderSemaforo = pintar;
+  window.evaluarSemaforo = evaluar;
+
+  function enganchar(){
+    var b = document.getElementById("b-semaforo");
+    if (b && !b.__sem) { b.__sem = true; b.addEventListener("click", function(){ pintar(); }); }
+
+    var bt = document.getElementById("b-semaforo-txt");
+    if (bt && !bt.__sem) {
+      bt.__sem = true;
+      bt.addEventListener("click", async function(){
+        var r = pintar();
+        var L = [];
+        L.push("CONSTA V2 - SEMAFORO DE LA DENUNCIA");
+        L.push("Fecha del calculo: " + new Date().toISOString().replace("T", " ").slice(0, 19));
+        L.push("");
+        L.push("Reglas cumplidas: " + r.puntos + " de 10");
+        L.push("Semaforo: " + r.luz);
+        L.push("");
+        r.res.forEach(function(x){
+          L.push("Regla " + x.numero + ". " + x.nombre);
+          L.push("  Criterio: " + x.criterio);
+          L.push("  Resultado: " + (x.cumple ? "CUMPLE" : "FALTA"));
+          L.push("  Detalle: " + x.detalle);
+          if (!x.cumple) L.push("  Como completarla: " + x.como);
+          L.push("");
+        });
+        L.push("Este semaforo mide la completitud del registro. No afirma causas, no clasifica delitos como ciertos y no firma.");
+        var texto = L.join("\n");
+        var salida = texto;
+        try {
+          if (typeof sha256Hex === "function") {
+            var h = await sha256Hex(texto);
+            salida = texto + "\n\nHuella SHA-256 del texto: " + h.hex;
+          }
+        } catch (e) {}
+        if (typeof descargar === "function") {
+          descargar("CONSTA-V2-semaforo-" + new Date().toISOString().replace(/[-:T]/g,"").slice(0,14) + ".txt", salida, "text/plain;charset=utf-8");
+        }
+      });
+    }
+
+    // si la app cambia de pestana por su propio manejador, se repinta al entrar
+    var viejoIr = window.ir;
+    if (typeof viejoIr === "function" && !viejoIr.__sem) {
+      var nuevo = function(tab){
+        var r = viejoIr.apply(this, arguments);
+        if (tab === "semaforo") setTimeout(pintar, 0);
+        return r;
+      };
+      nuevo.__sem = true;
+      window.ir = nuevo;
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", enganchar);
+  else enganchar();
+  setTimeout(enganchar, 900);
+  setTimeout(pintar, 1200);
+})();
 </script>
 
 </body>

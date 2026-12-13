@@ -24,7 +24,10 @@ Por eso es gratis para quien no puede pagar.
 5. Muestra figuras juridicas probables con el elemento que hay que probar en cada una y
    marca lo que falta, sin calificar delitos por su cuenta.
 6. Registra comunicaciones con autoridades y su estado: con folio, sin respuesta, vencida.
-7. Exporta todo en un archivo con su propia huella, para entregar o imprimir.
+7. Calcula el semáforo de la denuncia: diez reglas fijas, sin opiniones y sin inteligencia
+   artificial, que dicen si el registro está completo. Verde con nueve o diez, amarillo de
+   cinco a ocho, rojo por debajo de cinco, y con la lista de lo que falta en cada regla.
+8. Exporta todo en un archivo con su propia huella, para entregar o imprimir.
 
 ## Que NO hace
 

@@ -13,11 +13,11 @@ El orden no es de gusto: primero lo que protege a la persona, despues lo que se 
 7. Comunicaciones con autoridades y su estado.
 8. Exportacion con huella, manifest y copia de seguridad automatica.
 9. Paleta de colores elegible y lectura con lector de voz.
+10. Semáforo de la denuncia: diez reglas fijas que miden si el registro está
+    completo, con resultado verde, amarillo o rojo y la lista de lo que falta.
 
 ## Siguiente
 
-1. Semaforo de la denuncia: diez criterios que dicen si lo reunido alcanza para denunciar,
-   con tres resultados: verde, amarillo y rojo. Reglas fijas, sin opiniones.
 2. Generador de escritos con plantillas por materia, que llena solo lo que ya esta en los
    registros y deja huecos marcados donde falta informacion.
 3. Anexo de pruebas: indice de archivos con peso y huella, listo para imprimir.
