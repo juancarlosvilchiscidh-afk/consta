@@ -607,6 +607,9 @@ tbody tr:hover{background:color-mix(in srgb,var(--acento) 4%,transparent)}
       <div class="derecha" style="justify-content:flex-start">
         <button class="suave" id="b-json">Exportar todo en JSON</button>
         <button class="suave" id="b-manifiesto">Exportar manifiesto para abogado</button>
+        <button class="suave" id="b-importar">Cargar un respaldo en JSON</button>
+        <input type="file" id="f-importar" accept=".json,application/json" style="display:none">
+        <p class="mini" style="margin-top:8px">El respaldo se comprueba antes de cargarse: si la huella no coincide o el archivo no es de CONSTA, no se toca el libro.</p>
       </div>
       <p class="mini" style="margin-top:12px">El JSON lleva la huella calculada sobre el campo <span class="mono">datos</span>. El manifiesto lleva la huella calculada sobre el texto entre sus marcas de inicio y fin. La huella no firma: solo permite detectar cambios.</p>
     </div>
@@ -919,17 +922,17 @@ function delitosBase() {
   }
   return [
     { id: "del-acoso", nombre: "Acoso", ley: "PENDIENTE DE CONFIRMAR", articulo: "PENDIENTE DE CONFIRMAR", texto: "PENDIENTE DE CONFIRMAR", pena: "PENDIENTE DE CONFIRMAR", elementos: [
-      el("acoso-1", "Conducta o actos reiterados en el tiempo.", "cubre", "El registro de patrones documenta repetición fechada; no prueba por sí solo la conducta."),
+      el("acoso-1", "Conducta o actos reiterados en el tiempo.", "falta", "El registro de patrones documenta repetición fechada; no prueba por sí solo la conducta."),
       el("acoso-2", "Identificación de la persona a quien se atribuye la conducta.", "falta", ""),
       el("acoso-3", "Contexto o relación entre las partes.", "falta", ""),
       el("acoso-4", "Afectación documentada (médica, psicológica o de otra índole).", "falta", ""),
-      el("acoso-5", "Medio en que ocurrió (presencial, telefónico, digital).", "parcial", "Los registros pueden fechar el medio; falta corroboración.")
+      el("acoso-5", "Medio en que ocurrió (presencial, telefónico, digital).", "falta", "Los registros pueden fechar el medio; falta corroboración. Marque usted la cobertura.")
     ] },
     { id: "del-intimidacion", nombre: "Intimidación", ley: "PENDIENTE DE CONFIRMAR", articulo: "PENDIENTE DE CONFIRMAR", texto: "PENDIENTE DE CONFIRMAR", pena: "PENDIENTE DE CONFIRMAR", elementos: [
       el("intimidacion-1", "Acto, amenaza o manifestación dirigida a causar temor.", "falta", ""),
       el("intimidacion-2", "Temor o afectación en quien lo recibe.", "falta", ""),
       el("intimidacion-3", "Capacidad o contexto para producir el efecto.", "falta", ""),
-      el("intimidacion-4", "Registro fechado del hecho.", "cubre", "El registro fechado aporta al elemento; no lo acredita por completo.")
+      el("intimidacion-4", "Registro fechado del hecho.", "falta", "El registro fechado aporta al elemento; no lo acredita por completo.")
     ] },
     { id: "del-robo", nombre: "Robo", ley: "PENDIENTE DE CONFIRMAR", articulo: "PENDIENTE DE CONFIRMAR", texto: "PENDIENTE DE CONFIRMAR", pena: "PENDIENTE DE CONFIRMAR", elementos: [
       el("robo-1", "Apoderamiento de una cosa.", "falta", ""),
@@ -941,13 +944,13 @@ function delitosBase() {
     { id: "del-lesiones", nombre: "Lesiones", ley: "PENDIENTE DE CONFIRMAR", articulo: "PENDIENTE DE CONFIRMAR", texto: "PENDIENTE DE CONFIRMAR", pena: "PENDIENTE DE CONFIRMAR", elementos: [
       el("lesiones-1", "Alteración o daño a la salud documentado.", "falta", ""),
       el("lesiones-2", "Nexo entre el hecho y la alteración.", "falta", ""),
-      el("lesiones-3", "Mecanismo o instrumento involucrado.", "parcial", "El catálogo de instrumentos puede identificar el mecanismo; falta dictamen."),
+      el("lesiones-3", "Mecanismo o instrumento involucrado.", "falta", "El catálogo de instrumentos puede identificar el mecanismo; falta dictamen. Marque usted la cobertura."),
       el("lesiones-4", "Gravedad y tiempo de sanación (dictamen).", "falta", "")
     ] },
     { id: "del-abuso", nombre: "Abuso de autoridad", ley: "PENDIENTE DE CONFIRMAR", articulo: "PENDIENTE DE CONFIRMAR", texto: "PENDIENTE DE CONFIRMAR", pena: "PENDIENTE DE CONFIRMAR", elementos: [
       el("abuso-1", "Calidad de servidor público o persona con funciones de autoridad.", "falta", ""),
       el("abuso-2", "Ejercicio u ocasión del cargo.", "falta", ""),
-      el("abuso-3", "Acto u omisión arbitrario.", "parcial", "El historial de comunicaciones puede fechar la omisión; falta la calificación."),
+      el("abuso-3", "Acto u omisión arbitrario.", "falta", "El historial de comunicaciones puede fechar la omisión; falta la calificación. Marque usted la cobertura."),
       el("abuso-4", "Afectación a derechos o bienes.", "falta", "")
     ] },
     { id: "del-obstruccion", nombre: "Obstrucción de la justicia", ley: "PENDIENTE DE CONFIRMAR", articulo: "PENDIENTE DE CONFIRMAR", texto: "PENDIENTE DE CONFIRMAR", pena: "PENDIENTE DE CONFIRMAR", elementos: [
@@ -1001,18 +1004,43 @@ function cargar() {
     try { D = JSON.parse(raw); }
     catch (e) { D = null; aviso("El almacenamiento local no se pudo leer. Se empieza un libro nuevo; no se sobrescribe nada hasta que guarde.", "error"); }
   }
-  if (!D || D.version !== VERSION_APP) D = nuevo();
+  if (D && D.version !== VERSION_APP) {
+    try { localStorage.setItem(LLAVE + "_respaldo_v" + String(D.version), raw); } catch (e) {}
+    banner("El libro venia de otra version y esta no lo lee sola. Se guardo una copia intacta en el navegador con el nombre " + LLAVE + "_respaldo_v" + D.version + ". Antes de escribir nada nuevo, exporte el JSON desde la pestana Datos.", "aviso");
+    D = nuevo();
+  }
+  if (!D) D = nuevo();
   normalizar();
+}
+
+function banner(texto, tipo) {
+  var b = document.getElementById("banner-consta");
+  if (!b) {
+    b = document.createElement("div");
+    b.id = "banner-consta";
+    b.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:99999;padding:12px 14px;font-family:inherit;font-size:15px;line-height:1.35;color:#1a101e;box-shadow:0 6px 20px rgba(0,0,0,.45)";
+    document.body.appendChild(b);
+  }
+  b.style.background = (tipo === "error") ? "#e79494" : "#ffd479";
+  b.textContent = texto;
+  b.style.display = "block";
+  document.body.style.paddingTop = "70px";
+}
+function fallaGuardado() {
+  banner("NO SE GUARDO. El almacenamiento del navegador esta lleno o bloqueado. Exporte ahora el JSON desde la pestana Datos y no cierre esta pestana: lo que no se exporte se pierde al cerrarla.", "error");
 }
 
 function guardar() {
   var guardado = false;
+  if (!D.meta || typeof D.meta !== "object") D.meta = {};
+  D.meta.cadena = { n: (D.custodia || []).length, cabeza: ultimaHuella(D.custodia) };
   try {
     localStorage.setItem(LLAVE, JSON.stringify(D));
     guardado = true;
   } catch (e) {
     EN_MEMORIA = true;
   }
+  if (!guardado) fallaGuardado();
   return guardado;
 }
 
@@ -1703,6 +1731,16 @@ async function auditarCadena(cadena) {
       errores.push("Eslabón " + (i + 1) + " (" + r.nombre + "): la huella guardada no coincide con sus campos. Ficha alterada.");
     }
   }
+  var ancla = (D.meta && D.meta.cadena) ? D.meta.cadena : null;
+  if (ancla) {
+    if (Number(ancla.n) !== cadena.length) {
+      errores.push("Ancla de la cadena: habia " + ancla.n + " eslabon(es) sellado(s) y ahora hay " + cadena.length + ". Se borraron o se agregaron eslabones despues del ultimo sello.");
+    }
+    var cab = cadena.length ? cadena[cadena.length - 1].hashActual : CERO64;
+    if (Number(ancla.n) > 0 && ancla.cabeza && ancla.cabeza !== cab) {
+      errores.push("Ancla de la cadena: la cabeza sellada no coincide con la cabeza actual. La cadena fue rehecha.");
+    }
+  }
   return errores;
 }
 
@@ -2356,7 +2394,6 @@ function cuerpoManifiesto() {
   var sinAcuse = D.comunicaciones.filter(function (c) { return !acuseTexto(c); }).length;
 
   add("CONSTA V2 — MANIFIESTO DE HECHOS Y MEDICIONES");
-  add("Generado: " + fmtFechaHora(iso()));
   add("");
   add("1. RESUMEN");
   add("Registros de patrón: " + ps.length);
@@ -2912,8 +2949,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
       n: "Cadena de custodia verificada",
       d: "La cadena se recalculo y no presenta alteracion.",
       f: function(){
-        var e = (typeof ESTADO_CADENA !== "undefined" && ESTADO_CADENA) ? ESTADO_CADENA.estado : "vacia";
-        if (e === "ok") return [true, "La cadena se verifico y esta completa."];
+        var e = (typeof ESTADO_CADENA !== "undefined" && ESTADO_CADENA) ? String(ESTADO_CADENA.estado || "") : "vacia";
+        if (e === "ok" || e === "intacta") return [true, "La cadena se verifico y esta completa."];
         if (e === "rota") return [false, "La cadena presenta una alteracion."];
         if (e === "vacia") return [false, "Todavia no hay archivos en la cadena."];
         return [false, "La cadena aun no se ha verificado."];
@@ -2988,7 +3025,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   ];
 
   function luz(puntos){
-    if (puntos >= 9) return { nombre: "VERDE", color: "#6cf91f", texto: "El registro esta completo para llevarlo a consulta o a una autoridad." };
+    if (puntos >= 9) return { nombre: "VERDE", color: "#6cf91f", texto: "El registro esta completo en forma. Eso no significa que el hecho este probado ni que la denuncia proceda: eso lo decide la autoridad." };
     if (puntos >= 5) return { nombre: "AMARILLO", color: "#e0b070", texto: "El registro va encaminado, pero le faltan piezas para sostenerse." };
     return { nombre: "ROJO", color: "#e79494", texto: "Todavia falta lo basico. Empiece por fecha, lugar y relato." };
   }
@@ -3097,6 +3134,52 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   else enganchar();
   setTimeout(enganchar, 900);
   setTimeout(pintar, 1200);
+})();
+</script>
+
+
+<script>
+/* CARGAR UN RESPALDO, 13 de diciembre de 2026.
+   Comprueba la huella antes de tocar el libro. Si algo no coincide, no carga nada. */
+(function(){
+  function listo(){
+    var b = document.getElementById("b-importar");
+    var f = document.getElementById("f-importar");
+    if (!b || !f || b.__imp) return;
+    b.__imp = true;
+    b.addEventListener("click", function(){ f.click(); });
+    f.addEventListener("change", async function(){
+      var file = f.files && f.files[0];
+      if (!file) return;
+      try {
+        var texto = await file.text();
+        var env = JSON.parse(texto);
+        if (!env || env.app !== "CONSTA V2" || !env.datos) { aviso("El archivo no es un respaldo de CONSTA V2. No se cargo nada.", "error"); return; }
+        if (env.huella && typeof sha256Hex === "function") {
+          var h = await sha256Hex(JSON.stringify(env.datos));
+          if (h.hex !== env.huella) { aviso("La huella del respaldo no coincide con su contenido: el archivo fue modificado. No se cargo nada.", "error"); return; }
+        }
+        var datos = env.datos;
+        if (!Array.isArray(datos.patrones) || !Array.isArray(datos.custodia)) { aviso("El respaldo no tiene la forma esperada. No se cargo nada.", "error"); return; }
+        var ok = confirm("Se va a reemplazar el libro actual por el respaldo, que trae " + datos.patrones.length + " registro(s) y " + datos.custodia.length + " archivo(s). El libro actual queda guardado en el navegador como copia. Continuar?");
+        if (!ok) { f.value = ""; return; }
+        try { var actual = localStorage.getItem(LLAVE); if (actual) localStorage.setItem(LLAVE + "_antes_de_importar", actual); } catch (e) {}
+        D = datos;
+        if (typeof normalizar === "function") normalizar();
+        guardar();
+        aviso("Respaldo cargado con " + datos.patrones.length + " registro(s). Revise el panel y la custodia.");
+        if (typeof renderPanel === "function") renderPanel();
+        if (typeof verificarCadena === "function") verificarCadena(true);
+        if (typeof renderSemaforo === "function") renderSemaforo();
+      } catch (e) {
+        aviso("No se pudo leer el archivo: " + (e && e.message ? e.message : "error desconocido"), "error");
+      }
+      f.value = "";
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", listo);
+  else listo();
+  setTimeout(listo, 900);
 })();
 </script>
 
