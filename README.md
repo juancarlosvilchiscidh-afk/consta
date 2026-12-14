@@ -72,6 +72,35 @@ Sin dinero tambien se ayuda, y hace falta de todo:
 Antes de escribir codigo, lee `CONTRIBUTING.md`. Las tareas marcadas con
 `buen primer paso` estan pensadas para quien llega por primera vez.
 
+
+## Verifica que tu copia es la oficial
+
+La app se puede copiar y modificar: la licencia lo permite. Por eso conviene comprobar la huella.
+
+Huella SHA-256 de la version 2.1 (14 de diciembre de 2026), archivo `app/CONSTA-V2.html`:
+
+```
+5F861EE015625F6629EBA626BB22E5F600E590F35A9098FF46991786A0DD19F9
+```
+
+En Windows: `certutil -hashfile CONSTA-V2.html SHA256`. En Linux o Mac: `sha256sum CONSTA-V2.html`.
+La app muestra su version en la pestana Datos. Si la huella no coincide, no uses esa copia.
+
+## Que protege hoy la app, sin adornos
+
+1. El libro se puede guardar cifrado con una frase suya (AES-GCM, llave derivada con PBKDF2).
+   Si la frase se olvida, el libro no se recupera: por eso la app insiste en exportar el respaldo.
+2. Cada archivo de la cadena de custodia lleva su huella y se encadena con el anterior, y hay un ancla
+   de cantidad y cabeza que delata que borren eslabones o rehagan la cadena.
+3. La libreta completa, o sea los hechos, el cuerpo, las comunicaciones, los delitos y las notas,
+   se sella aparte con una huella propia que se saca del aparato en un archivo de sello.
+4. El respaldo se puede volver a cargar y la app comprueba su huella antes de tocar el libro.
+5. Si el navegador no puede guardar, la app lo dice con una franja roja en lugar de mentir.
+
+Lo que sigue sin resolverse: la huella no lleva llave, asi que quien tenga el aparato puede rehacer
+la cadena. Lo que la vuelve prueba es sacar el sello fuera del aparato con fecha, por correo a otra
+cuenta propia o impreso. Eso lo hace la persona, no la app.
+
 ## Licencia
 
 GNU Affero General Public License, version 3. Ver `LICENSE`.

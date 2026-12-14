@@ -610,6 +610,21 @@ tbody tr:hover{background:color-mix(in srgb,var(--acento) 4%,transparent)}
         <button class="suave" id="b-importar">Cargar un respaldo en JSON</button>
         <input type="file" id="f-importar" accept=".json,application/json" style="display:none">
         <p class="mini" style="margin-top:8px">El respaldo se comprueba antes de cargarse: si la huella no coincide o el archivo no es de CONSTA, no se toca el libro.</p>
+      <h3 style="margin-top:18px">Sello de la libreta y anclaje fuera del aparato</h3>
+      <p class="mini">La huella no lleva llave, así que alguien con el aparato puede rehacer la cadena. Lo que sí la vuelve prueba es sacar la cabeza de la cadena y la huella de la libreta fuera del aparato, con fecha. Pulse el botón, y mande el archivo a otra cuenta suya o imprímalo: ese correo o ese papel con fecha es su ancla.</p>
+      <div id="sellos-lista" class="mini"></div>
+      <div class="derecha" style="justify-content:flex-start">
+        <button class="suave" id="b-sello">Sacar el sello de la libreta</button>
+      </div>
+      <h3 style="margin-top:18px">Clave del libro</h3>
+      <p class="mini">Sin clave, quien tome el aparato abierto lee todo lo que hay en la app. Con clave, el libro se guarda cifrado y se pide la frase al abrir. Si la frase se olvida, el libro no se recupera: exporte el respaldo antes de ponerla.</p>
+      <div class="derecha" style="justify-content:flex-start">
+        <button class="suave" id="b-p-clave">Poner clave del libro</button>
+        <button class="suave" id="b-q-clave">Quitar la clave</button>
+        <button class="suave" id="b-bloquear">Bloquear ahora</button>
+      </div>
+      <p class="mini" id="clave-estado" style="margin-top:8px"></p>
+      <p class="mini" id="version-app" style="margin-top:12px"></p>
       </div>
       <p class="mini" style="margin-top:12px">El JSON lleva la huella calculada sobre el campo <span class="mono">datos</span>. El manifiesto lleva la huella calculada sobre el texto entre sus marcas de inicio y fin. La huella no firma: solo permite detectar cambios.</p>
     </div>
@@ -1013,6 +1028,104 @@ function cargar() {
   normalizar();
 }
 
+
+/* ==================== LA CLAVE DEL LIBRO ====================
+   El libro se guarda cifrado con AES-GCM y la llave sale de una frase suya con PBKDF2.
+   Sin la frase, el contenido del navegador no se puede leer. Si la frase se olvida, el
+   libro no se recupera: por eso la app insiste en exportar el respaldo. */
+var LLAVE_CIFRADO = "consta_v2_libro_cifrado";
+var CLAVE_ACTIVA = null;
+var LIBRO_BLOQUEADO = false;
+
+function b64DeBytes(bytes) {
+  var s = "";
+  for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s);
+}
+function bytesDeB64(txt) {
+  var s = atob(txt);
+  var out = new Uint8Array(s.length);
+  for (var i = 0; i < s.length; i++) out[i] = s.charCodeAt(i);
+  return out;
+}
+async function derivarLlave(frase, sal) {
+  var enc = new TextEncoder();
+  var base = await crypto.subtle.importKey("raw", enc.encode(frase), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: sal, iterations: 210000, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+}
+async function cifrarConLlave(llave, texto) {
+  var iv = crypto.getRandomValues(new Uint8Array(12));
+  var ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, llave, new TextEncoder().encode(texto));
+  var todo = new Uint8Array(12 + ct.byteLength);
+  todo.set(iv, 0);
+  todo.set(new Uint8Array(ct), 12);
+  return b64DeBytes(todo);
+}
+async function descifrarConLlave(llave, paquete) {
+  var todo = bytesDeB64(paquete);
+  var iv = todo.slice(0, 12);
+  var ct = todo.slice(12);
+  var plano = await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, llave, ct);
+  return new TextDecoder().decode(plano);
+}
+function hayClaveLibro() {
+  try { return !!localStorage.getItem(LLAVE_CIFRADO); } catch (e) { return false; }
+}
+function pantallaDeBloqueo() {
+  return new Promise(function (resolver) {
+    var fondo = document.createElement("div");
+    fondo.id = "bloqueo-consta";
+    fondo.style.cssText = "position:fixed;inset:0;z-index:100000;background:#1a101e;color:#f0f0f0;display:flex;align-items:center;justify-content:center;padding:20px;font-family:inherit";
+    fondo.innerHTML = '<div style="max-width:420px;width:100%;background:#241830;border:1px solid #2c1e3a;border-radius:16px;padding:22px">' +
+      '<h2 style="margin:0 0 8px;font-size:19px">El libro esta con clave</h2>' +
+      '<p style="margin:0 0 12px;font-size:14px;color:#b9a8c6">Escriba su frase para abrir. Si la olvida, el contenido no se puede recuperar: por eso conviene exportar el respaldo.</p>' +
+      '<label for="frase-bloqueo" style="display:block;font-size:13px;color:#b9a8c6;margin-bottom:6px">Frase</label>' +
+      '<input id="frase-bloqueo" type="password" autocomplete="current-password" style="width:100%;padding:12px;border-radius:9px;border:1px solid #2c1e3a;background:#1a101e;color:#f0f0f0;font-size:16px">' +
+      '<div id="error-bloqueo" style="color:#e79494;font-size:13px;min-height:18px;margin-top:8px"></div>' +
+      '<button id="abrir-bloqueo" style="width:100%;margin-top:6px;padding:14px;border:0;border-radius:10px;background:#6cf91f;color:#1a101e;font-weight:700;font-size:16px;cursor:pointer">Abrir el libro</button>' +
+      '</div>';
+    document.body.appendChild(fondo);
+    var input = fondo.querySelector("#frase-bloqueo");
+    var boton = fondo.querySelector("#abrir-bloqueo");
+    var error = fondo.querySelector("#error-bloqueo");
+    setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
+    async function intentar() {
+      var frase = input.value;
+      if (!frase) { error.textContent = "Escriba la frase."; return; }
+      boton.disabled = true; error.textContent = "Abriendo...";
+      try {
+        var paquete = localStorage.getItem(LLAVE_CIFRADO);
+        var sal = new Uint8Array(16);
+        var salGuardada = localStorage.getItem(LLAVE + "_sal");
+        if (salGuardada) sal = bytesDeB64(salGuardada);
+        var llave = await derivarLlave(frase, sal);
+        var texto = await descifrarConLlave(llave, paquete);
+        CLAVE_ACTIVA = llave;
+        D = JSON.parse(texto);
+        normalizar();
+        fondo.remove();
+        resolver(true);
+      } catch (e) {
+        error.textContent = "La frase no abre este libro. Revise mayusculas y espacios.";
+        boton.disabled = false;
+        input.select();
+      }
+    }
+    boton.addEventListener("click", intentar);
+    input.addEventListener("keydown", function (ev) { if (ev.key === "Enter") intentar(); });
+  });
+}
+async function cargarLibro() {
+  if (hayClaveLibro()) {
+    try { await pantallaDeBloqueo(); }
+    catch (e) { LIBRO_BLOQUEADO = true; D = nuevo(); normalizar(); }
+    return;
+  }
+  cargar();
+}
+
 function banner(texto, tipo) {
   var b = document.getElementById("banner-consta");
   if (!b) {
@@ -1035,6 +1148,17 @@ function guardar() {
   if (!D.meta || typeof D.meta !== "object") D.meta = {};
   if (!window.__anclaAlterada) {
     D.meta.cadena = { n: (D.custodia || []).length, cabeza: ultimaHuella(D.custodia) };
+  }
+  if (hayClaveLibro()) {
+    if (!CLAVE_ACTIVA) { fallaGuardado(); return false; }
+    var textoPlano = JSON.stringify(D);
+    (async function () {
+      try {
+        var paquete = await cifrarConLlave(CLAVE_ACTIVA, textoPlano);
+        localStorage.setItem(LLAVE_CIFRADO, paquete);
+      } catch (e) { fallaGuardado(); }
+    })();
+    return true;
   }
   try {
     localStorage.setItem(LLAVE, JSON.stringify(D));
@@ -2030,11 +2154,11 @@ function renderInstrumentos() {
       "<h4>" + esc(i.tipo) + "</h4>" +
       '<div id="et-inst-' + esc(i.id) + '">' + etiquetaIdentificacion(i) + "</div>" +
       '<p class="sirve">' + esc(i.sirve) + "</p>" +
-      '<label>Marca</label><input data-inst="marca" data-inst-id="' + esc(i.id) + '" value="' + esc(i.marca) + '" autocomplete="off">' +
-      '<label>Modelo</label><input data-inst="modelo" data-inst-id="' + esc(i.id) + '" value="' + esc(i.modelo) + '" autocomplete="off">' +
-      '<label>Número de serie</label><input data-inst="serie" data-inst-id="' + esc(i.id) + '" value="' + esc(i.serie) + '" autocomplete="off">' +
+      '<label>Marca</label><input aria-label="Marca" data-inst="marca" data-inst-id="' + esc(i.id) + '" value="' + esc(i.marca) + '" autocomplete="off">' +
+      '<label>Modelo</label><input aria-label="Modelo" data-inst="modelo" data-inst-id="' + esc(i.id) + '" value="' + esc(i.modelo) + '" autocomplete="off">' +
+      '<label>Número de serie</label><input aria-label="Número de serie" data-inst="serie" data-inst-id="' + esc(i.id) + '" value="' + esc(i.serie) + '" autocomplete="off">' +
       '<label>Calibración <span class="op">(fecha o referencia)</span></label><input data-inst="calibracion" data-inst-id="' + esc(i.id) + '" value="' + esc(i.calibracion) + '" autocomplete="off">' +
-      '<label>Quién lo usó</label><input data-inst="usuario" data-inst-id="' + esc(i.id) + '" value="' + esc(i.usuario) + '" autocomplete="off">' +
+      '<label>Quién lo usó</label><input aria-label="Quién lo usó" data-inst="usuario" data-inst-id="' + esc(i.id) + '" value="' + esc(i.usuario) + '" autocomplete="off">' +
       '<label>Para qué hecho sirve</label><textarea data-inst="sirve" data-inst-id="' + esc(i.id) + '">' + esc(i.sirve) + "</textarea>" +
       '<div class="foto-caja"><span id="foto-inst-' + esc(i.id) + '">' + foto + "</span>" +
       '<span><label style="margin:0">Foto del aparato</label><input type="file" accept="image/*" data-foto="' + esc(i.id) + '"></span></div>' +
@@ -2078,10 +2202,10 @@ function renderDelitos() {
       '<summary><span class="titulo">' + esc(d.nombre) + "</span><span>" + etCobertura(cob) +
       ' <span class="et et-neu">' + cubiertos + " de " + el.length + " elementos cubiertos</span></span></summary>" +
       '<div class="cuerpo">' + avisoPend +
-      '<div class="fila"><div><label>Ley</label><input data-del-campo="ley" data-del-id="' + esc(d.id) + '" value="' + esc(d.ley) + '"></div>' +
-      '<div><label>Artículo</label><input data-del-campo="articulo" data-del-id="' + esc(d.id) + '" value="' + esc(d.articulo) + '"></div>' +
-      '<div><label>Pena o sanción</label><input data-del-campo="pena" data-del-id="' + esc(d.id) + '" value="' + esc(d.pena) + '"></div></div>' +
-      '<label>Texto literal del artículo</label><textarea data-del-campo="texto" data-del-id="' + esc(d.id) + '">' + esc(d.texto) + "</textarea>" +
+      '<div class="fila"><div><label>Ley</label><input aria-label="Ley" data-del-campo="ley" data-del-id="' + esc(d.id) + '" value="' + esc(d.ley) + '"></div>' +
+      '<div><label>Artículo</label><input aria-label="Artículo" data-del-campo="articulo" data-del-id="' + esc(d.id) + '" value="' + esc(d.articulo) + '"></div>' +
+      '<div><label>Pena o sanción</label><input aria-label="Pena o sanción" data-del-campo="pena" data-del-id="' + esc(d.id) + '" value="' + esc(d.pena) + '"></div></div>' +
+      '<label>Texto literal del artículo</label><textarea aria-label="Texto literal del artículo" data-del-campo="texto" data-del-id="' + esc(d.id) + '">' + esc(d.texto) + "</textarea>" +
       "<h3>Elementos a probar y cobertura documental</h3>" +
       '<div class="elementos">' + el.map(function (x) {
         return '<div class="elemento"><div class="desc">' + esc(x.descripcion) +
@@ -2734,7 +2858,7 @@ function iniciarPaleta() {
 }
 
 async function iniciar() {
-  cargar();
+  await cargarLibro();
   if (porId("p-fecha") && !porId("p-fecha").value) porId("p-fecha").value = hoyLocal();
   if (porId("p-hora") && !porId("p-hora").value) porId("p-hora").value = horaLocal();
   if (porId("com-fecha") && !porId("com-fecha").value) porId("com-fecha").value = hoyLocal();
@@ -3202,6 +3326,191 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", listo);
   else listo();
   setTimeout(listo, 900);
+})();
+</script>
+
+
+<script>
+/* SELLO DE LA LIBRETA Y ANCLAJE FUERA DEL APARATO. 14 de diciembre de 2026.
+   La huella del libro cubre lo que la cadena de custodia no cubre: los hechos, el cuerpo,
+   las comunicaciones, los delitos y las notas. Se sella y se saca del aparato con fecha. */
+(function(){
+  var VERSION_TEXTO = "CONSTA V2 · version 2.1 del 14 de diciembre de 2026";
+
+  function textoLibreta() {
+    var copia = {
+      version: D.version, patrones: D.patrones, cuerpo: D.cuerpo, custodia: D.custodia,
+      autoridades: D.autoridades, comunicaciones: D.comunicaciones, delitos: D.delitos,
+      hipotesis: D.hipotesis, notasLibres: D.notasLibres, instrumentos: D.instrumentos
+    };
+    return JSON.stringify(copia);
+  }
+  async function huellaLibreta() {
+    var h = await sha256Hex(textoLibreta());
+    return h.hex;
+  }
+  function ultimoSello() {
+    var s = (D.meta && D.meta.sellos && D.meta.sellos.length) ? D.meta.sellos[D.meta.sellos.length - 1] : null;
+    return s;
+  }
+  function pintarSellos() {
+    var caja = document.getElementById("sellos-lista");
+    if (!caja) return;
+    var s = (D.meta && D.meta.sellos) ? D.meta.sellos : [];
+    if (!s.length) { caja.textContent = "Todavia no ha sacado ningun sello."; return; }
+    caja.innerHTML = s.slice(-6).reverse().map(function (x) {
+      return '<div style="padding:3px 0">· ' + esc(String(x.ts || "").replace("T"," ").slice(0,19)) +
+        " · eslabones " + esc(String(x.n)) + " · cabeza " + esc(String(x.cabeza || "").slice(0,16)) +
+        "… · libreta " + esc(String(x.libreta || "").slice(0,16)) + "…</div>";
+    }).join("");
+  }
+  async function sacarSello() {
+    try {
+      var h = await huellaLibreta();
+      var n = (D.custodia || []).length;
+      var cabeza = n ? D.custodia[n - 1].hashActual : "sin eslabones";
+      D.meta = D.meta || {};
+      if (!Array.isArray(D.meta.sellos)) D.meta.sellos = [];
+      var ts = (typeof iso === "function") ? iso() : new Date().toISOString();
+      D.meta.sellos.push({ ts: ts, n: n, cabeza: cabeza, libreta: h });
+      while (D.meta.sellos.length > 60) D.meta.sellos.shift();
+      guardar();
+      var L = [];
+      L.push("CONSTA V2 · SELLO DE LA LIBRETA PARA ANCLAR FUERA DEL APARATO");
+      L.push("Fecha del sello: " + ts.replace("T", " ").slice(0, 19));
+      L.push("");
+      L.push("Cadena de custodia:");
+      L.push("  Eslabones: " + n);
+      L.push("  Cabeza: " + cabeza);
+      L.push("");
+      L.push("Libreta completa, que es lo que la cadena no cubre (hechos, cuerpo, comunicaciones,");
+      L.push("delitos, notas, hipotesis, instrumentos y autoridades):");
+      L.push("  Huella SHA-256: " + h);
+      L.push("");
+      L.push("QUE HACER CON ESTE ARCHIVO");
+      L.push("1. Mandelo a otra cuenta de correo suya. El correo con fecha y hora es su ancla externa.");
+      L.push("2. O imprimalo y guardelo con los originales.");
+      L.push("3. Si algun dia alguien cambia la libreta en el aparato, la huella de arriba ya no va a");
+      L.push("   coincidir con la que salga de la app, y usted tendra la fecha del correo o del papel");
+      L.push("   para probar cual era la buena.");
+      L.push("");
+      L.push("Este sello no firma, no afirma causas y no sustituye a un perito. Sirve para que la");
+      L.push("integridad no dependa solo del aparato donde se escribio.");
+      var salida = L.join("\n");
+      try {
+        var hh = await sha256Hex(salida);
+        salida += "\n\nHuella SHA-256 de este mismo archivo: " + hh.hex;
+      } catch (e) {}
+      if (typeof descargar === "function") {
+        descargar("CONSTA-V2-sello-" + new Date().toISOString().replace(/[-:T]/g,"").slice(0,14) + ".txt", salida, "text/plain;charset=utf-8");
+      }
+      pintarSellos();
+      if (typeof aviso === "function") aviso("Sello sacado. Mandelo a otra cuenta suya o imprimalo: ese correo o ese papel con fecha es el ancla.");
+    } catch (e) {
+      if (typeof aviso === "function") aviso("No se pudo sacar el sello: " + (e && e.message ? e.message : "error"), "error");
+    }
+  }
+  async function revisarSellos() {
+    try {
+      var s = ultimoSello();
+      if (!s || !s.libreta) { pintarSellos(); return; }
+      var h = await huellaLibreta();
+      if (h !== s.libreta) {
+        banner("La libreta cambio desde el ultimo sello del " + String(s.ts).replace("T"," ").slice(0,19) +
+               ". Si no fue usted, saque un sello nuevo y compare las fechas de sus correos. Si fue usted, lo hecho se anota con sello nuevo.", "aviso");
+      }
+      pintarSellos();
+    } catch (e) {}
+  }
+  function listo() {
+    var v = document.getElementById("version-app");
+    if (v) v.textContent = VERSION_TEXTO + " · sin cuentas, sin servidores, sin telemetria.";
+    var b = document.getElementById("b-sello");
+    if (b && !b.__sello) { b.__sello = true; b.addEventListener("click", sacarSello); }
+    pintarSellos();
+    setTimeout(revisarSellos, 1500);
+  }
+  window.sacarSelloLibreta = sacarSello;
+  window.huellaLibreta = huellaLibreta;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", listo);
+  else listo();
+  setTimeout(listo, 900);
+})();
+</script>
+
+
+<script>
+/* LOS BOTONES DE LA CLAVE DEL LIBRO. 14 de diciembre de 2026. */
+(function(){
+  function pintarEstado(){
+    var est = document.getElementById("clave-estado");
+    if (!est) return;
+    est.textContent = hayClaveLibro()
+      ? "Estado: el libro esta con clave. Al abrir la app se pide la frase."
+      : "Estado: el libro esta sin clave. Cualquiera que abra la app en este aparato puede leerlo y cambiarlo.";
+  }
+  async function ponerClave(){
+    if (hayClaveLibro()) { aviso("El libro ya tiene clave. Quitela primero si quiere cambiarla.", "error"); return; }
+    var f1 = prompt("Escriba la frase de su libro. No la olvide: sin ella el libro no se recupera.\n\nAntes de ponerla, exporte el respaldo en la pestana Datos.");
+    if (!f1) return;
+    if (f1.length < 8) { aviso("La frase es corta. Use al menos ocho caracteres, y mejor una frase larga que recuerde.", "error"); return; }
+    var f2 = prompt("Escriba la misma frase otra vez.");
+    if (f1 !== f2) { aviso("Las dos frases no coinciden. No se puso la clave.", "error"); return; }
+    try {
+      var sal = crypto.getRandomValues(new Uint8Array(16));
+      var llave = await derivarLlave(f1, sal);
+      var paquete = await cifrarConLlave(llave, JSON.stringify(D));
+      var prueba = await descifrarConLlave(llave, paquete);
+      JSON.parse(prueba);
+      localStorage.setItem(LLAVE + "_sal", b64DeBytes(sal));
+      localStorage.setItem(LLAVE_CIFRADO, paquete);
+      CLAVE_ACTIVA = llave;
+      try { localStorage.removeItem(LLAVE); } catch (e) {}
+      aviso("Clave puesta. El libro quedo cifrado y ya no se lee sin la frase. Guarde la frase en un lugar seguro.");
+      pintarEstado();
+    } catch (e) { aviso("No se pudo poner la clave: " + (e && e.message ? e.message : "error"), "error"); }
+  }
+  async function quitarClave(){
+    if (!hayClaveLibro()) { aviso("El libro no tiene clave.", "error"); return; }
+    var f = prompt("Escriba la frase actual para quitar la clave. El libro quedara sin cifrar en este aparato.");
+    if (!f) return;
+    try {
+      var salGuardada = localStorage.getItem(LLAVE + "_sal");
+      var sal = salGuardada ? bytesDeB64(salGuardada) : new Uint8Array(16);
+      var llave = await derivarLlave(f, sal);
+      var texto = await descifrarConLlave(llave, localStorage.getItem(LLAVE_CIFRADO));
+      var datos = JSON.parse(texto);
+      localStorage.setItem(LLAVE, JSON.stringify(datos));
+      try { localStorage.removeItem(LLAVE_CIFRADO); localStorage.removeItem(LLAVE + "_sal"); } catch (e) {}
+      CLAVE_ACTIVA = null;
+      D = datos;
+      normalizar();
+      guardar();
+      aviso("Clave quitada. El libro quedo sin cifrar.", "error");
+      pintarEstado();
+      if (typeof renderPanel === "function") renderPanel();
+      if (typeof renderSemaforo === "function") renderSemaforo();
+    } catch (e) { aviso("La frase no abre este libro.", "error"); }
+  }
+  function bloquear(){
+    guardar();
+    banner("Libro bloqueado. Se va a pedir la frase al abrir.", "aviso");
+    setTimeout(function () { location.reload(); }, 900);
+  }
+  function listo(){
+    pintarEstado();
+    var bp = document.getElementById("b-p-clave");
+    if (bp && !bp.__c) { bp.__c = true; bp.addEventListener("click", ponerClave); }
+    var bq = document.getElementById("b-q-clave");
+    if (bq && !bq.__c) { bq.__c = true; bq.addEventListener("click", quitarClave); }
+    var bl = document.getElementById("b-bloquear");
+    if (bl && !bl.__c) { bl.__c = true; bl.addEventListener("click", bloquear); }
+  }
+  window.ponerClaveLibro = ponerClave;
+  window.quitarClaveLibro = quitarClave;
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", listo);
+  else listo();
+  setTimeout(listo, 950);
 })();
 </script>
 
