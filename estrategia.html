@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="CONSTA ESTRATEGIA: orientación y estrategia jurídica, aparte de la herramienta. No promete resultados.">
+<meta name="theme-color" content="#1a101e">
+<title>CONSTA ESTRATEGIA · orientación y estrategia, aparte</title>
+<style>
+  :root{
+    --fondo:#1a101e; --caja:#241830; --caja2:#2c1e3a;
+    --texto:#f0f0f0; --tenue:#b9a8c6;
+    --verde:#6cf91f; --cian:#22d3ee; --violeta:#b266ff; --naranja:#ff7a00;
+    --linea:rgba(240,240,240,.14); --acento:#22d3ee; --marca:#22d3ee;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#1a101e;
+    color:var(--texto); font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.6; font-size:17px;
+  }
+  .ancho{max-width:1080px;margin:0 auto;padding:0 22px}
+  header{padding:26px 0 10px}
+  .barra{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  .marca{display:flex;align-items:center;gap:10px}
+  .marca svg{color:var(--marca);display:block;flex:0 0 auto}
+  .marca b{font-size:22px;letter-spacing:.2px;font-weight:650;white-space:nowrap;color:var(--texto)}
+  .marca b .sta{color:var(--verde)}
+  .marca b .v2{font-style:normal;font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--tenue);
+    border:1px solid rgba(240,240,240,.28);padding:1px 7px;border-radius:20px;margin-left:7px;vertical-align:2px}
+  .marca .lema{font-size:11px;letter-spacing:.06em;color:var(--tenue);display:block;margin-top:1px}
+  .marca b .sta{display:inline}
+  nav a{color:var(--tenue);text-decoration:none;margin-left:18px;font-size:14px}
+  nav a:hover{color:var(--acento)}
+
+  .hero{padding:46px 0 30px}
+  .hero h1{font-size:clamp(30px,4.4vw,50px);line-height:1.15;margin:0 0 16px;letter-spacing:-.01em}
+  .hero h1 em{font-style:normal;color:var(--verde)}
+  .hero p{font-size:clamp(17px,2vw,20px);color:var(--tenue);max-width:760px;margin:0 0 26px}
+  .botones{display:flex;gap:12px;flex-wrap:wrap}
+  .boton{display:inline-block;padding:14px 22px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--linea)}
+  .boton.fuerte{background:var(--verde);color:#0d1014;border-color:transparent}
+  .boton.suave{background:var(--caja);color:var(--texto)}
+  .boton:hover{filter:brightness(1.08)}
+
+  section{padding:34px 0;border-top:1px solid var(--linea)}
+  h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 8px}
+  .sub{color:var(--tenue);margin:0 0 22px;max-width:780px}
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .caja{background:var(--caja);border:1px solid var(--linea);border-radius:16px;padding:20px}
+  .caja h3{margin:0 0 8px;font-size:17px;color:var(--acento)}
+  .caja p{margin:0;color:var(--tenue);font-size:15px}
+  .lista{margin:14px 0 0;padding-left:20px;color:var(--tenue)}
+  .lista li{margin-bottom:8px}
+  .paso{display:flex;gap:14px;margin-bottom:16px}
+  .num{flex:0 0 34px;height:34px;border-radius:50%;background:var(--caja2);border:1px solid var(--marca);
+       color:var(--marca);display:flex;align-items:center;justify-content:center;font-weight:700}
+  .paso p{margin:0;color:var(--tenue)}
+  .paso b{color:var(--texto)}
+  .precios .caja.destacada{border-color:var(--acento);box-shadow:0 0 0 1px var(--acento) inset}
+  .precio{font-size:26px;font-weight:700;color:var(--acento);margin:6px 0 10px}
+  .aviso{background:var(--caja2);border:1px solid var(--linea);border-left:4px solid var(--marca);
+         border-radius:12px;padding:16px 18px;color:var(--tenue);font-size:15px}
+  footer{padding:34px 0 46px;border-top:1px solid var(--linea);color:var(--tenue);font-size:13px}
+  footer b{color:var(--texto)}
+  .pie-flex{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+  a{color:var(--acento)}
+
+  h1 em{color:var(--verde)}
+  .boton.fuerte{background:var(--verde);color:#000}
+  a{color:var(--verde)}
+  .caja h3{color:var(--texto)}
+  .num{border-color:var(--verde);color:var(--verde);background:rgba(108,249,31,.10)}
+  .aviso{border-left-color:var(--violeta)}
+  .precio{color:var(--verde)}
+  section{border-top:1px solid rgba(240,240,240,.12)}
+  .caja{background:var(--caja)}
+  .aviso{background:var(--caja2)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="ancho barra">
+    <div class="marca">
+      <svg width="44" height="44" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M50 4 L89 26 L89 74 L50 96 L11 74 L11 26 Z" fill="none" stroke="currentColor" stroke-width="3.2"/>
+        <path d="M50 11 L83 30 L83 70 L50 89 L17 70 L17 30 Z" fill="none" stroke="currentColor" stroke-width="0.9" opacity=".5"/>
+        <text x="50" y="83" text-anchor="middle" font-family="'Courier New',monospace" font-size="15" font-weight="900" fill="currentColor">E</text>
+      </svg>
+      <div>
+        <b>CONST<span class="sta">A</span><i class="v2">ESTRATEGIA</i></b>
+        <span class="lema">PRODUCTO APARTE DE LA HERRAMIENTA</span>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">Volver a CONSTA</a>
+      <a href="#que">Qué es</a>
+      <a href="#propina">Propina</a>
+      <a href="#terminal">Terminal</a>
+    </nav>
+  </div>
+</header>
+
+<div class="ancho hero">
+  <h1>La herramienta junta la prueba. <em>Aquí se decide qué hacer con ella.</em></h1>
+  <p>Esta es la aplicación aparte: la de orientación y estrategia. Se separó de la página de CONSTA
+  para que allá solo exista una promesa, que la herramienta es gratis, y aquí exista la otra, que la
+  orientación se pide y se sostiene aparte.</p>
+  <div class="botones">
+    <a class="boton fuerte" href="app/CONSTA-V2.html">Traer mi registro de CONSTA</a>
+    <a class="boton suave" href="#que">Ver qué es y qué no</a>
+  </div>
+</div>
+
+<section id="que">
+  <div class="ancho">
+    <h2>Qué es esto y qué no</h2>
+    <div class="rejilla">
+      <div class="caja">
+        <h3>Sí es</h3>
+        <ul class="lista">
+          <li>Orientación sobre la vía que conviene: laboral, administrativa, penal o familiar.</li>
+          <li>El plan: a quién se le pide, con qué artículo, en qué orden y con qué plazos.</li>
+          <li>La lista de lo que falta por probar y cómo se consigue.</li>
+          <li>La lectura honesta de lo que ya tienes registrado, sin inflarla.</li>
+        </ul>
+      </div>
+      <div class="caja">
+        <h3>No es</h3>
+        <ul class="lista">
+          <li>No promete resultado de ningún juicio. Nadie puede prometerlo.</li>
+          <li>No sustituye una defensa profesional ni a un perito.</li>
+          <li>No es un despacho ni una autoridad.</li>
+          <li>No recibe el expediente completo: no lo mandes por correo.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="propina">
+  <div class="ancho">
+    <h2>La propina simbólica</h2>
+    <div class="aviso">
+      <b>Voluntaria, proporcional, y sin tarifa.</b> La app de CONSTA es gratis y lo seguirá siendo.
+      Este trabajo de estrategia es aparte y se sostiene con propina simbólica: quien pueda, aporta;
+      quien no pueda, no aporta y recibe lo mismo. El aporte va a mantener el proyecto, nada más.
+      No hay contrato de servicios, no hay promesa de resultado y no hay honorarios fijos.
+    </div>
+    <div class="rejilla" style="margin-top:18px">
+      <div class="caja"><h3>Paso uno</h3><p>Llena tu registro en CONSTA y saca el semáforo de las diez reglas.</p></div>
+      <div class="caja"><h3>Paso dos</h3><p>Escribe contando el resultado, sin adjuntar el expediente.</p></div>
+      <div class="caja"><h3>Paso tres</h3><p>Se acuerda la propina en ese momento, y se entrega el plan por escrito.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="terminal">
+  <div class="ancho">
+    <h2>La terminal de trabajo</h2>
+    <p class="sub">Aquí va a vivir la consola para armar escritos y consultar el expediente. Se está
+    construyendo con reglas fijas: lista cerrada de comandos, sin borrado, y cada acción que escriba
+    queda en bitácora. Nada de eso toca los datos que están en la app de CONSTA.</p>
+    <div class="aviso calido">
+      <b>Todavía no está encendida.</b> Esta sección es el lugar donde se va a colocar. Mientras tanto,
+      lo que funciona es la app de CONSTA y esta orientación.
+    </div>
+    <div class="botones" style="margin-top:18px">
+      <a class="boton suave" href="index.html">Volver a la página de CONSTA</a>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="ancho pie-flex">
+    <div>
+      <b>CONSTA ESTRATEGIA</b> · producto aparte, ligado a la herramienta.<br>
+      Proyecto en construcción, nacido de un caso real en la sierra de Oaxaca.
+    </div>
+    <div>
+      Contacto: <a href="mailto:juancarlos.cidh@pm.me">juancarlos.cidh@pm.me</a><br>
+      Aviso: esta página no recibe datos. La aplicación de registro funciona sin conexión.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
