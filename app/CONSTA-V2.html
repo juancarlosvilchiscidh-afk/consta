@@ -1033,7 +1033,9 @@ function fallaGuardado() {
 function guardar() {
   var guardado = false;
   if (!D.meta || typeof D.meta !== "object") D.meta = {};
-  D.meta.cadena = { n: (D.custodia || []).length, cabeza: ultimaHuella(D.custodia) };
+  if (!window.__anclaAlterada) {
+    D.meta.cadena = { n: (D.custodia || []).length, cabeza: ultimaHuella(D.custodia) };
+  }
   try {
     localStorage.setItem(LLAVE, JSON.stringify(D));
     guardado = true;
@@ -1734,10 +1736,12 @@ async function auditarCadena(cadena) {
   var ancla = (D.meta && D.meta.cadena) ? D.meta.cadena : null;
   if (ancla) {
     if (Number(ancla.n) !== cadena.length) {
+      window.__anclaAlterada = true;
       errores.push("Ancla de la cadena: habia " + ancla.n + " eslabon(es) sellado(s) y ahora hay " + cadena.length + ". Se borraron o se agregaron eslabones despues del ultimo sello.");
     }
     var cab = cadena.length ? cadena[cadena.length - 1].hashActual : CERO64;
     if (Number(ancla.n) > 0 && ancla.cabeza && ancla.cabeza !== cab) {
+      window.__anclaAlterada = true;
       errores.push("Ancla de la cadena: la cabeza sellada no coincide con la cabeza actual. La cadena fue rehecha.");
     }
   }
@@ -3161,16 +3165,34 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
         }
         var datos = env.datos;
         if (!Array.isArray(datos.patrones) || !Array.isArray(datos.custodia)) { aviso("El respaldo no tiene la forma esperada. No se cargo nada.", "error"); return; }
+        // limpieza: nada de llaves que toquen el prototipo, y cada registro debe ser objeto
+        var MALAS = { "__proto__": 1, "constructor": 1, "prototype": 1 };
+        var sucio = false;
+        function limpiar(v, prof) {
+          if (prof > 12 || v === null || typeof v !== "object") return v;
+          if (Array.isArray(v)) return v.map(function (x) { return limpiar(x, prof + 1); });
+          var o = {};
+          Object.keys(v).forEach(function (k) {
+            if (MALAS[k]) { sucio = true; return; }
+            o[k] = limpiar(v[k], prof + 1);
+          });
+          return o;
+        }
+        datos = limpiar(datos, 0);
+        if (sucio) { aviso("El respaldo trae llaves no permitidas. No se cargo nada.", "error"); return; }
+        var malaForma = datos.patrones.some(function (x) { return !x || typeof x !== "object" || Array.isArray(x); }) ||
+                        datos.custodia.some(function (x) { return !x || typeof x !== "object" || Array.isArray(x); });
+        if (malaForma) { aviso("El respaldo trae registros con forma invalida. No se cargo nada.", "error"); return; }
         var ok = confirm("Se va a reemplazar el libro actual por el respaldo, que trae " + datos.patrones.length + " registro(s) y " + datos.custodia.length + " archivo(s). El libro actual queda guardado en el navegador como copia. Continuar?");
         if (!ok) { f.value = ""; return; }
         try { var actual = localStorage.getItem(LLAVE); if (actual) localStorage.setItem(LLAVE + "_antes_de_importar", actual); } catch (e) {}
         D = datos;
-        if (typeof normalizar === "function") normalizar();
+        try { if (typeof normalizar === "function") normalizar(); } catch (e) {}
         guardar();
         aviso("Respaldo cargado con " + datos.patrones.length + " registro(s). Revise el panel y la custodia.");
-        if (typeof renderPanel === "function") renderPanel();
-        if (typeof verificarCadena === "function") verificarCadena(true);
-        if (typeof renderSemaforo === "function") renderSemaforo();
+        try { if (typeof renderPanel === "function") renderPanel(); } catch (e) {}
+        try { if (typeof verificarCadena === "function") verificarCadena(true); } catch (e) {}
+        try { if (typeof renderSemaforo === "function") renderSemaforo(); } catch (e) {}
       } catch (e) {
         aviso("No se pudo leer el archivo: " + (e && e.message ? e.message : "error desconocido"), "error");
       }
