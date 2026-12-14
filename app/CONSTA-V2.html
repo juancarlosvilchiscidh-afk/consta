@@ -271,7 +271,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--acento) 4%,transparent)}
       <span class="grupo"><label for="col-acento">Acento</label><input type="color" id="col-acento" value="#6cb9d8"></span>
     </div>
   </header>
-  <div class="aviso-fijo" role="note">
+  <div class="aviso-fijo" role="complementary" aria-label="Aviso permanente">
     <span><strong>Aviso permanente</strong>
     Esta aplicación no afirma causas, no clasifica delitos como ciertos, no firma y no manda nada a internet.
     Documenta hechos y mediciones; la calificación y la firma corresponden a la autoridad y a quien tenga derecho.</span>
@@ -381,7 +381,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--acento) 4%,transparent)}
     </div>
 
     <h3>Registros fechados</h3>
-    <div class="tabla-scroll">
+    <div class="tabla-scroll" tabindex="0">
       <table>
         <thead><tr><th>Fecha</th><th>Hora</th><th>Lugar</th><th>Min</th><th>Int.</th><th>Zona</th><th>Repite</th><th>Lo registrado</th></tr></thead>
         <tbody id="tbody-patrones"></tbody>
@@ -452,7 +452,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--acento) 4%,transparent)}
     </div>
 
     <h3>Índice encadenado</h3>
-    <div class="tabla-scroll">
+    <div class="tabla-scroll" tabindex="0">
       <table style="min-width:980px">
         <thead><tr><th>#</th><th>Fecha y hora</th><th>Archivo</th><th>Bytes</th><th>Tipo</th><th>SHA-256 del archivo</th><th>Huella encadenada (anterior → actual)</th><th>Actor</th></tr></thead>
         <tbody id="tbody-custodia"></tbody>
@@ -474,7 +474,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--acento) 4%,transparent)}
     <h2>Delitos probables, con su base</h2>
     <p class="mini">Esta tabla no dice cuál es el delito. Muestra figuras que podrían caber, con lo que exige cada una, y marca lo que falta. La calificación final es de la autoridad.</p>
     <div class="aviso calido"><b>Ley, artículo, texto literal y pena:</b> no se inventan. Se dejan con la marca PENDIENTE DE CONFIRMAR hasta transcribirlos de la fuente oficial vigente. La app no valida ni interpreta la ley.</div>
-    <div class="tabla-scroll">
+    <div class="tabla-scroll" tabindex="0">
       <table style="min-width:980px">
         <thead><tr><th>Figura</th><th>Ley</th><th>Artículo</th><th>Texto literal</th><th>Pena</th><th>Cobertura</th><th>Elementos cubiertos</th></tr></thead>
         <tbody id="tbody-delitos"></tbody>
@@ -532,7 +532,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--acento) 4%,transparent)}
     </div>
 
     <h3>Historial de comunicaciones</h3>
-    <div class="tabla-scroll">
+    <div class="tabla-scroll" tabindex="0">
       <table style="min-width:980px">
         <thead><tr><th>Fecha</th><th>Autoridad</th><th>Tipo</th><th>Asunto</th><th>Folio</th><th>Acuse</th><th>Plazo</th><th>Estado</th></tr></thead>
         <tbody id="tbody-comunicaciones"></tbody>
@@ -567,7 +567,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--acento) 4%,transparent)}
     </div>
 
     <h3>Hipótesis registradas</h3>
-    <div class="tabla-scroll">
+    <div class="tabla-scroll" tabindex="0">
       <table style="min-width:900px">
         <thead><tr><th>Fecha</th><th>Tecnología</th><th>Qué la sustenta</th><th>Qué la descartaría</th><th>Estado</th><th>Notas</th></tr></thead>
         <tbody id="tbody-hipotesis"></tbody>
@@ -588,7 +588,7 @@ tbody tr:hover{background:color-mix(in srgb,var(--acento) 4%,transparent)}
     </div>
 
     <h3>Notas registradas</h3>
-    <div class="tabla-scroll">
+    <div class="tabla-scroll" tabindex="0">
       <table style="min-width:760px">
         <thead><tr><th>Fecha</th><th>Título</th><th>Texto</th><th>Voz alta</th></tr></thead>
         <tbody id="tbody-notas"></tbody>
@@ -1509,7 +1509,7 @@ function construirFormulariosCuerpo() {
         '<p class="mini" style="margin-top:8px"><b>Nota:</b> ' + esc(NOTA_CUERPO) + "</p>" +
         '<button class="accion" data-guardar-cuerpo="' + tp.k + '">Guardar ' + esc(tp.n.toLowerCase()) + "</button>" +
         "<h3>Registros de " + esc(tp.n.toLowerCase()) + "</h3>" +
-        '<div class="tabla-scroll"><table><thead><tr><th>Fecha</th><th>Hora</th><th>Lugar</th><th>Int.</th><th>Lo medido y observado</th><th>Texto</th><th>Notas</th></tr></thead><tbody id="tbody-cye-' + tp.k + '"></tbody></table></div>' +
+        '<div class="tabla-scroll" tabindex="0"><table><thead><tr><th>Fecha</th><th>Hora</th><th>Lugar</th><th>Int.</th><th>Lo medido y observado</th><th>Texto</th><th>Notas</th></tr></thead><tbody id="tbody-cye-' + tp.k + '"></tbody></table></div>' +
         '<div id="vacio-cye-' + tp.k + '" class="vacio">Sin registros de este tipo.</div>' +
       "</div>" +
     "</details>";
@@ -2151,17 +2151,17 @@ function renderInstrumentos() {
       ? '<img src="' + esc(i.foto) + '" alt="Foto del instrumento ' + esc(i.tipo) + '" loading="lazy">'
       : '<span class="sinfoto">Sin foto</span>';
     return '<div class="aparato" data-inst-card="' + esc(i.id) + '">' +
-      "<h4>" + esc(i.tipo) + "</h4>" +
+      "<h3>" + esc(i.tipo) + "</h3>" +
       '<div id="et-inst-' + esc(i.id) + '">' + etiquetaIdentificacion(i) + "</div>" +
       '<p class="sirve">' + esc(i.sirve) + "</p>" +
       '<label>Marca</label><input aria-label="Marca" data-inst="marca" data-inst-id="' + esc(i.id) + '" value="' + esc(i.marca) + '" autocomplete="off">' +
       '<label>Modelo</label><input aria-label="Modelo" data-inst="modelo" data-inst-id="' + esc(i.id) + '" value="' + esc(i.modelo) + '" autocomplete="off">' +
       '<label>Número de serie</label><input aria-label="Número de serie" data-inst="serie" data-inst-id="' + esc(i.id) + '" value="' + esc(i.serie) + '" autocomplete="off">' +
-      '<label>Calibración <span class="op">(fecha o referencia)</span></label><input data-inst="calibracion" data-inst-id="' + esc(i.id) + '" value="' + esc(i.calibracion) + '" autocomplete="off">' +
+      '<label>Calibración <span class="op">(fecha o referencia)</span></label><input aria-label="Calibración o verificación" data-inst="calibracion" data-inst-id="' + esc(i.id) + '" value="' + esc(i.calibracion) + '" autocomplete="off">' +
       '<label>Quién lo usó</label><input aria-label="Quién lo usó" data-inst="usuario" data-inst-id="' + esc(i.id) + '" value="' + esc(i.usuario) + '" autocomplete="off">' +
-      '<label>Para qué hecho sirve</label><textarea data-inst="sirve" data-inst-id="' + esc(i.id) + '">' + esc(i.sirve) + "</textarea>" +
+      '<label>Para qué hecho sirve</label><textarea aria-label="Para qué hecho sirve" data-inst="sirve" data-inst-id="' + esc(i.id) + '">' + esc(i.sirve) + "</textarea>" +
       '<div class="foto-caja"><span id="foto-inst-' + esc(i.id) + '">' + foto + "</span>" +
-      '<span><label style="margin:0">Foto del aparato</label><input type="file" accept="image/*" data-foto="' + esc(i.id) + '"></span></div>' +
+      '<span><label style="margin:0">Foto del aparato</label><input aria-label="Foto del aparato" type="file" accept="image/*" data-foto="' + esc(i.id) + '"></span></div>' +
       "</div>";
   }).join("");
   INST_DIBUJADO = true;
