@@ -80,7 +80,7 @@ La app se puede copiar y modificar: la licencia lo permite. Por eso conviene com
 Huella SHA-256 de la version 2.1 (14 de diciembre de 2026), archivo `app/CONSTA-V2.html`:
 
 ```
-5F861EE015625F6629EBA626BB22E5F600E590F35A9098FF46991786A0DD19F9
+3F797D0839D663AFE50CD09A70433370AE6ECF7A98CA742726E304BA6DD70CAC
 ```
 
 En Windows: `certutil -hashfile CONSTA-V2.html SHA256`. En Linux o Mac: `sha256sum CONSTA-V2.html`.
